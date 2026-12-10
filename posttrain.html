@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex,nofollow">
   <title>后训练评测 · 下游看板</title>
   <link rel="stylesheet" href="./posttrain/dashboard.css?v=2">
-  <script src="./posttrain/dashboard.js?v=2" defer></script>
+  <script src="./posttrain/dashboard.js?v=3" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -18,7 +18,7 @@
   <main class="dashboard">
     <div class="page-heading">
       <h1>后训练评测</h1>
-      <p>按训练 step 查看每项基准的 checkpoint 成绩及公开基线。</p>
+      <p>按训练 step 查看每项基准的 checkpoint 成绩及官方基线。</p>
     </div>
 
     <p id="load-status" class="panel" role="status">正在加载基准数据…</p>
@@ -37,7 +37,7 @@
         </section>
 
         <section class="panel" aria-labelledby="baseline-heading">
-          <h2 id="baseline-heading">公开基线</h2>
+          <h2 id="baseline-heading">官方基线</h2>
           <div id="baseline-filters" class="series-list"></div>
         </section>
       </aside>
@@ -63,7 +63,7 @@
               <option value="both">两条基线均有分数</option>
               <option value="base">Base 基线有分数</option>
               <option value="post">后训练版基线有分数</option>
-              <option value="missing">暂无公开基线</option>
+              <option value="missing">暂无官方基线</option>
             </select>
           </label>
         </div>

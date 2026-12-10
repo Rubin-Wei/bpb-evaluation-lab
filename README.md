@@ -6,13 +6,13 @@ Open the GitHub Pages website and obtain the access password from the report own
 
 ## 后训练评测
 
-解锁首页后选择「后训练评测」。每项基准用一张卡片展示，横向虚线表示 Qwen3.5-9B-Base 和 Qwen3.5-9B 的公开基线，散点表示 checkpoint 在对应训练 step 的成绩。可按基准名称、能力领域和分数覆盖筛选。
+解锁首页后选择「后训练评测」。每项基准用一张卡片展示，横向虚线表示已收录的官方基线，散点表示 checkpoint 在对应训练 step 的成绩。可按基准名称、能力领域和分数覆盖筛选。
 
 逐项分数、来源优先级和评测配置见 [后训练基线评测口径](posttrain/METHODOLOGY.md)。
 
 ### 导入 checkpoint 成绩
 
-在「训练实验」中选择「导入 checkpoint」，打开包含成绩记录数组的 JSON 文件。浏览器在当前页面读取文件，刷新后需要重新导入。站点默认显示公开基线。
+在「训练实验」中选择「导入 checkpoint」，打开包含成绩记录数组的 JSON 文件。浏览器在当前页面读取文件，刷新后需要重新导入。站点默认显示官方基线。
 
 下面是两条记录的格式示例。
 

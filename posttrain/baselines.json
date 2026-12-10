@@ -11,32 +11,16 @@
   },
   "sources": {
     "qwen": {"label": "Qwen 官方模型卡", "url": "https://huggingface.co/Qwen/Qwen3.5-9B#benchmark-results", "tier": "qwen"},
-    "openbmb": {"label": "OpenBMB 对照表", "url": "https://openbmb.cn/model/minicpm5-15b", "tier": "openbmb"},
-    "k2": {"label": "K2-Horizon 表 9（补充）", "url": "https://arxiv.org/html/2611.21003v1#S3.T9", "tier": "supplement"},
-    "k2Agent": {"label": "K2-Horizon 表 34（补充）", "url": "https://arxiv.org/html/2611.21003v1#S7.T34", "tier": "supplement"},
-    "pcss": {"label": "PCSS 公开评测（补充）", "url": "https://huggingface.co/tamewild/PCSS-Qwen3.5-9B#benchmark-results", "tier": "supplement"},
-    "constella": {"label": "Constella 表 5（补充）", "url": "https://arxiv.org/html/2611.36163v1#S4.T5", "tier": "supplement"},
-    "evalscope": {"label": "EvalScope 复评（补充）", "url": "https://huggingface.co/wflying/Qwen3.5-9B-RL-IF-MATH-LOGIC#evaluation-results", "tier": "supplement"},
-    "socratic": {"label": "Socratic-SWE 表 1（补充）", "url": "https://arxiv.org/html/2606.07412v1#S4.T1", "tier": "supplement"},
-    "comet": {"label": "Comet-9B 表 1（补充）", "url": "https://arxiv.org/html/2609.34359v1#S4.T1", "tier": "supplement"},
-    "lfm": {"label": "LFM3 表 12（补充）", "url": "https://arxiv.org/html/2612.00514v1#S7.T12", "tier": "supplement"},
-    "camg": {"label": "CAMG 表 3（补充）", "url": "https://arxiv.org/html/2609.34422v1#S6.T3", "tier": "supplement"},
-    "benchflow": {"label": "BenchFlow 评测（补充）", "url": "https://www.benchflow.ai/news/improving-skillsbench-with-env0", "tier": "supplement"},
-    "falca": {"label": "FALCA 表 1（补充）", "url": "https://arxiv.org/html/2610.28361v1#S3.T1", "tier": "supplement"},
-    "cowork": {"label": "Cowork-Gym 表 2（补充）", "url": "https://arxiv.org/html/2610.17670v1#S5.T2", "tier": "supplement"},
-    "mimo": {"label": "小米 MiMo 模型卡（补充）", "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B#evaluation", "tier": "supplement"},
-    "nanbeige": {"label": "Nanbeige4.2 模型卡（补充）", "url": "https://huggingface.co/Nanbeige/Nanbeige4.2-3B/blob/fab06df20f278e1d8afe2a64f0f8b38b7cae03ee/README.md#general-and-agentic-capabilities", "tier": "supplement"}
+    "openbmb": {"label": "OpenBMB 对照表", "url": "https://openbmb.cn/model/minicpm5-15b", "tier": "openbmb"}
   },
   "benchmarks": [
     {"name": "MMLU-Pro", "category": "knowledge", "runs": [
       {"source": "qwen", "post": 82.5},
-      {"source": "openbmb", "post": 81.6, "protocol": "Think 模式"},
-      {"source": "k2", "base": 80.7, "post": 82.3, "protocol": "MMLU-Pro 总分"}
+      {"source": "openbmb", "post": 81.6, "protocol": "Think 模式"}
     ]},
     {"name": "MMLU-Redux", "category": "knowledge", "runs": [
       {"source": "qwen", "post": 91.1},
-      {"source": "openbmb", "post": 90.9, "protocol": "Think 模式"},
-      {"source": "pcss", "base": 89.32, "post": 90.15, "protocol": "零样本 CoT · pass@1 · 最多 16,384 输出 token"}
+      {"source": "openbmb", "post": 90.9, "protocol": "Think 模式"}
     ]},
     {"name": "C-Eval", "category": "knowledge", "runs": [
       {"source": "qwen", "post": 88.2}
@@ -46,16 +30,11 @@
     ]},
     {"name": "GPQA Diamond", "category": "knowledge", "runs": [
       {"source": "qwen", "post": 81.7, "protocol": "Diamond 子集"},
-      {"source": "openbmb", "post": 80.6, "protocol": "Diamond 子集 · Think 模式"},
-      {"source": "k2", "base": 75.9, "post": 80.5, "protocol": "Diamond 子集"}
+      {"source": "openbmb", "post": 80.6, "protocol": "Diamond 子集 · Think 模式"}
     ]},
     {"name": "HLE", "category": "knowledge", "variants": [
-      {"name": "AA-HLE-Diamond", "note": "OpenBMB 对照表采用 AA-HLE-Diamond 子集。", "runs": [
-        {"source": "openbmb", "post": 4.8, "protocol": "Artificial Analysis 发布值"}
-      ]},
-      {"name": "HLE（无工具）", "note": "K2-Horizon 的补充口径。", "runs": [
-        {"source": "k2Agent", "post": 14.9, "protocol": "无工具配置"}
-      ]}
+      {"name": "AA-HLE-Diamond", "runs": []},
+      {"name": "HLE（无工具）", "runs": []}
     ]},
     {"name": "HMMT Feb 25", "category": "knowledge", "runs": [
       {"source": "qwen", "post": 83.2, "protocol": "2025 年 2 月场"}
@@ -64,8 +43,7 @@
       {"source": "qwen", "post": 82.9, "protocol": "2025 年 11 月场"}
     ]},
     {"name": "IFEval", "category": "instruction", "runs": [
-      {"source": "qwen", "post": 91.5, "protocol": "模型卡总分"},
-      {"source": "k2", "base": 80.4, "post": 89.9, "protocol": "IFEval Avg · Prompt 与 Instruction 两项平均"}
+      {"source": "qwen", "post": 91.5, "protocol": "模型卡总分"}
     ]},
     {"name": "IFBench", "category": "instruction", "runs": [
       {"source": "qwen", "post": 64.5},
@@ -76,8 +54,7 @@
       {"source": "openbmb", "post": 56, "protocol": "Think 模式"}
     ]},
     {"name": "AA-LCR", "category": "instruction", "runs": [
-      {"source": "qwen", "post": 63},
-      {"source": "openbmb", "post": 70, "protocol": "v1.1 · Artificial Analysis 发布值"}
+      {"source": "qwen", "post": 63}
     ]},
     {"name": "LongBench v2", "category": "instruction", "runs": [
       {"source": "qwen", "post": 55.2, "protocol": "v2 总分"},
@@ -90,23 +67,14 @@
     {"name": "OJBench", "category": "code", "runs": [
       {"source": "qwen", "post": 29.2}
     ]},
-    {"name": "Terminal-Bench 2.0", "category": "code", "note": "OpenBMB 对照表中的 Terminal-Bench 采用 2.1。", "runs": [
-      {"source": "nanbeige", "post": 29.2, "protocol": "Terminus 2 · 2.0"},
-      {"source": "socratic", "post": 10.11, "protocol": "little-coder · 2.0 · 通过率"}
-    ]},
-    {"name": "SWE-bench Pro", "category": "code", "unit": "%", "note": "SWE-Bench Pro Verified 的结果见独立基准。", "runs": [
-      {"source": "comet", "base": 1.23, "post": 24.35, "protocol": "mini-SWE-agent · 731 道公开任务 · 解决率"}
-    ]},
-    {"name": "SWE-bench Multilingual", "category": "code", "unit": "%", "runs": [
-      {"source": "lfm", "post": 35, "protocol": "OpenCode · 解决率"}
-    ]},
+    {"name": "Terminal-Bench 2.0", "category": "code", "note": "OpenBMB 对照表中的 Terminal-Bench 采用 2.1。", "runs": []},
+    {"name": "SWE-bench Pro", "category": "code", "unit": "%", "note": "SWE-Bench Pro Verified 的结果见独立基准。", "runs": []},
+    {"name": "SWE-bench Multilingual", "category": "code", "unit": "%", "runs": []},
     {"name": "NL2Repo-Bench", "category": "code", "runs": [
       {"source": "openbmb", "post": 15.8, "protocol": "NL2Repo · codex-0.142.1 · Think 模式"}
     ]},
     {"name": "PaperBench", "category": "code", "runs": []},
-    {"name": "MLE-bench Lite", "category": "code", "unit": "%", "runs": [
-      {"source": "camg", "post": 4.5, "protocol": "22 场比赛 · Any Medal 率"}
-    ]},
+    {"name": "MLE-bench Lite", "category": "code", "unit": "%", "runs": []},
     {"name": "SciCode", "category": "code", "runs": [
       {"source": "openbmb", "post": 28.8, "protocol": "含题目背景（wbg）· Think 模式"}
     ]},
@@ -114,49 +82,30 @@
       {"source": "openbmb", "post": 4.3, "protocol": "v1.0.6 · Think 模式"}
     ]},
     {"name": "CyberGym", "category": "agent", "runs": []},
-    {"name": "SkillsBench", "category": "agent", "unit": "%", "note": "发布时为初步结果。", "runs": [
-      {"source": "benchflow", "post": 7.01, "protocol": "v1.1 · OpenHands + SGLang · with-skill · 通过率"}
-    ]},
-    {"name": "WideSearch", "category": "agent", "unit": "%", "runs": [
-      {"source": "falca", "post": 17.5, "protocol": "WideSearch-en · 默认检索框架 · Item-F1"}
-    ]},
+    {"name": "SkillsBench", "category": "agent", "unit": "%", "runs": []},
+    {"name": "WideSearch", "category": "agent", "unit": "%", "runs": []},
     {"name": "Workspace-Bench-Lite", "category": "agent", "runs": []},
-    {"name": "Workspace-Bench", "category": "agent", "runs": [
-      {"source": "cowork", "post": 23.72, "protocol": "OpenClaw · 平均评分 × 100（原值 0.2372）"}
-    ]},
-    {"name": "JobBench", "category": "agent", "runs": [
-      {"source": "mimo", "post": 2.6, "protocol": "avg@1"}
-    ]},
+    {"name": "Workspace-Bench", "category": "agent", "runs": []},
+    {"name": "JobBench", "category": "agent", "runs": []},
     {"name": "τ³-bench Banking", "category": "agent", "runs": [
       {"source": "openbmb", "post": 7.2, "protocol": "v1.0.1 · Banking · Think 模式"}
     ]},
     {"name": "BFCL V4", "category": "agent", "runs": [
       {"source": "qwen", "post": 66.1, "protocol": "V4 总分"}
     ]},
-    {"name": "DeepSearchQA", "category": "agent", "unit": "%", "runs": [
-      {"source": "falca", "post": 65.5, "protocol": "默认检索框架 · F1"}
-    ]},
-    {"name": "OfficeQA Pro", "category": "agent", "runs": [
-      {"source": "nanbeige", "post": 15.8, "protocol": "发布方自建框架 · 提供全部原始 PDF"}
-    ]},
-    {"name": "BrowseComp", "category": "agent", "unit": "%", "runs": [
-      {"source": "falca", "post": 34.2, "protocol": "默认检索框架 · 准确率"}
-    ]},
+    {"name": "DeepSearchQA", "category": "agent", "unit": "%", "runs": []},
+    {"name": "OfficeQA Pro", "category": "agent", "runs": []},
+    {"name": "BrowseComp", "category": "agent", "unit": "%", "runs": []},
     {"name": "RBench", "category": "knowledge", "runs": [
       {"source": "openbmb", "post": 76.2, "protocol": "Think 模式"}
     ]},
     {"name": "AIME24/25/26", "category": "knowledge", "variants": [
-      {"name": "AIME 2024", "unit": "%", "runs": [
-        {"source": "constella", "base": 41.67, "protocol": "avg@4 · temperature 0.6"},
-        {"source": "evalscope", "post": 70.83, "protocol": "EvalScope · 关闭 Thinking · temperature 0.6"}
-      ]},
+      {"name": "AIME 2024", "unit": "%", "runs": []},
       {"name": "AIME 2025", "unit": "%", "runs": [
-        {"source": "openbmb", "post": 86.3, "protocol": "Think 模式"},
-        {"source": "pcss", "base": 49.44, "post": 60.56, "protocol": "零样本 CoT · pass@1 · 最多 16,384 输出 token"}
+        {"source": "openbmb", "post": 86.3, "protocol": "Think 模式"}
       ]},
       {"name": "AIME 2026", "unit": "%", "runs": [
-        {"source": "openbmb", "post": 87.9, "protocol": "Think 模式"},
-        {"source": "k2", "base": 85.1, "post": 87.9, "protocol": "K2-Horizon AIME 2026 总分"}
+        {"source": "openbmb", "post": 87.9, "protocol": "Think 模式"}
       ]}
     ]},
     {"name": "HMMT Feb 2026", "category": "knowledge", "runs": [
@@ -204,9 +153,7 @@
     {"name": "QwenClaw", "category": "agent", "runs": [
       {"source": "openbmb", "post": 44.2, "protocol": "Think 模式"}
     ]},
-    {"name": "AA-briefcase v1.1", "category": "agent", "note": "OpenBMB 表格将低于 500 Elo 的记录显示为 0.0。", "runs": [
-      {"source": "openbmb", "post": 0, "protocol": "v1.1 · Artificial Analysis 发布值"}
-    ]},
+    {"name": "AA-briefcase v1.1", "category": "agent", "runs": []},
     {"name": "GDPval-AA v2.1", "category": "agent", "runs": [
       {"source": "openbmb", "post": 11.3, "protocol": "v2.1 · OpenBMB 内部对齐 AA 口径"}
     ]}

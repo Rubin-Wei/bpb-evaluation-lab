@@ -164,7 +164,7 @@
       if (run.protocol) item.append(' · ' + run.protocol);
       items.append(item);
     }
-    details.append(element('summary', '', '查看其他公开评测'), items);
+    details.append(element('summary', '', '查看其他官方评测'), items);
     return details;
   }
 
@@ -272,7 +272,7 @@
     const points = checkpoint.results.get(measure) ?? [];
     chart.append(renderPlot(measure, primary, checkpoint, points));
     const legend = element('ul', 'baseline-legend');
-    legend.setAttribute('aria-label', '横向虚线 · 公开基线');
+    legend.setAttribute('aria-label', '横向虚线 · 官方基线');
     for (const { modelId, label, run } of primary) {
       const row = element('li', 'baseline-entry model-' + modelId + (run ? '' : ' missing'));
       const key = element('i', 'baseline-key');
@@ -324,6 +324,7 @@
         && variants.find(({ name }) => searchable(name).includes(term)))
       || variants.find(({ name }) => name === selectedVariants.get(benchmark.name))
       || variants.find((variant) => checkpoint.results.has(variant))
+      || variants.find((variant) => models.some(([id]) => hasScore(variant, id)))
       || variants[0];
     const control = element('label', 'variant-control');
     const select = element('select');
@@ -488,7 +489,7 @@
 
   if (window.frameElement?.id === 'board') byId('back').setAttribute('href', '#');
 
-  fetch('./posttrain/baselines.json', { credentials: 'omit' })
+  fetch('./posttrain/baselines.json?v=3', { credentials: 'omit' })
     .then((response) => {
       if (!response.ok) throw new Error('Could not load the post-training baselines');
       return response.json();
