@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T06:53:25+08:00",
+  "updated_at": "2026-12-11T06:54:17+08:00",
   "records": [
     {
       "experiment": "NCP-Midtrain-Base",
@@ -415,6 +415,16 @@
       "status": "completed",
       "samples": 180,
       "protocol": "FP32 SSM · No-Think 模式 · ultrafast · 180 题 · 截断率 1.1% (trunc=1.1%)"
+    },
+    {
+      "experiment": "NCP-Midtrain-Base (No-Think, FP32)",
+      "checkpoint": "midtrain-hf-22000",
+      "step": 0,
+      "benchmark": "LiveCodeBench v6",
+      "score": 28.0,
+      "status": "completed",
+      "samples": 50,
+      "protocol": "FP32 SSM · No-Think 模式 · ultrafast · 50 题 · 截断率 0.0% (trunc=0.0%)"
     },
     {
       "experiment": "Qwen3.5-9B-Base (No-Think, FP32)",
