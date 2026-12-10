@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T04:12:45+08:00",
+  "updated_at": "2026-12-11T04:27:41+08:00",
   "models": {
     "self_post": {
       "label": "Qwen3.5-9B (自测)",
@@ -276,8 +276,13 @@
         {
           "source": "ncp_eval",
           "self_base": 41.0,
-          "self_post": 67.67,
-          "protocol": "sandbox_free · Think 模式 · prompt_level_loose · 300 题"
+          "self_post": 69.67,
+          "protocol": "FP32 SSM · Think 模式 · ultrafast · 300 题 · 截断率 5.7% (trunc=5.7%)",
+          "previous_self_post": {
+            "score": 67.67,
+            "protocol": "sandbox_free · Think 模式 · prompt_level_loose · 300 题"
+          },
+          "self_base_protocol": "sandbox_free · Think 模式 · prompt_level_loose · 300 题"
         }
       ]
     },
