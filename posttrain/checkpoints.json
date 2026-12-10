@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T22:05:00+08:00",
+  "updated_at": "2026-12-11T01:49:03+08:00",
   "records": [
     {
       "experiment": "NCP-Midtrain-Base",
@@ -384,6 +384,492 @@
       "score": 26.79,
       "samples": 26529,
       "protocol": "sandbox_free · Think 模式 · 26,529 题 · No-Think · midtrain step-22000"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-cleaned",
+      "checkpoint": "ep1-hf-1500",
+      "step": 1500,
+      "benchmark": "AA-LCR",
+      "score": null,
+      "status": "incomplete",
+      "samples": 100,
+      "protocol": "sandbox_free · Think 模式 · 100 题 · 待补评/未完整 (99/100)"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-cleaned",
+      "checkpoint": "ep1-hf-1500",
+      "step": 1500,
+      "benchmark": "AIME24/25/26",
+      "variant": "AIME 2024",
+      "score": 23.12,
+      "status": "completed",
+      "samples": 30,
+      "protocol": "sandbox_free · Think 模式 · avg@32 · 30 题"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-cleaned",
+      "checkpoint": "ep1-hf-1500",
+      "step": 1500,
+      "benchmark": "AIME24/25/26",
+      "variant": "AIME 2025",
+      "score": 18.54,
+      "status": "completed",
+      "samples": 30,
+      "protocol": "sandbox_free · Think 模式 · avg@32 · 30 题"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-cleaned",
+      "checkpoint": "ep1-hf-1500",
+      "step": 1500,
+      "benchmark": "AIME24/25/26",
+      "variant": "AIME 2026",
+      "score": 21.88,
+      "status": "completed",
+      "samples": 30,
+      "protocol": "sandbox_free · Think 模式 · avg@32 · 30 题"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-cleaned",
+      "checkpoint": "ep1-hf-1500",
+      "step": 1500,
+      "benchmark": "BFCL V4",
+      "samples": 4441,
+      "score": null,
+      "status": "pending",
+      "protocol": "AgentCompass (BFCL) · Fast 17 项 · 4,441 题 · 等待调度 (FAILED)"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-cleaned",
+      "checkpoint": "ep1-hf-1500",
+      "step": 1500,
+      "benchmark": "C-Eval",
+      "score": 74.15,
+      "status": "completed",
+      "samples": 1346,
+      "protocol": "sandbox_free · Think 模式 · 1,346 题"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-cleaned",
+      "checkpoint": "ep1-hf-1500",
+      "step": 1500,
+      "benchmark": "DeepSearchQA",
+      "samples": 100,
+      "score": null,
+      "status": "pending",
+      "protocol": "AgentCompass (naive_search_agent) · compact100 · 100 题 · 等待调度 (FAILED)"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-cleaned",
+      "checkpoint": "ep1-hf-1500",
+      "step": 1500,
+      "benchmark": "GPQA Diamond",
+      "score": 26.26,
+      "status": "completed",
+      "samples": 198,
+      "protocol": "sandbox_free · Think 模式 · 198 题"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-cleaned",
+      "checkpoint": "ep1-hf-1500",
+      "step": 1500,
+      "benchmark": "GraphWalks 128k",
+      "score": 29.54,
+      "status": "completed",
+      "samples": 750,
+      "protocol": "sandbox_free · Think 模式 · F1 · 750 题"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-cleaned",
+      "checkpoint": "ep1-hf-1500",
+      "step": 1500,
+      "benchmark": "HMMT Feb 2026",
+      "score": 9.47,
+      "status": "completed",
+      "samples": 33,
+      "protocol": "sandbox_free · Think 模式 · avg@32 · 33 题"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-cleaned",
+      "checkpoint": "ep1-hf-1500",
+      "step": 1500,
+      "benchmark": "IFBench",
+      "score": 22.33,
+      "status": "completed",
+      "samples": 300,
+      "protocol": "sandbox_free · Think 模式 · prompt_level_loose · 300 题"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-cleaned",
+      "checkpoint": "ep1-hf-1500",
+      "step": 1500,
+      "benchmark": "IFEval",
+      "score": 49.35,
+      "status": "completed",
+      "samples": 541,
+      "protocol": "sandbox_free · Think 模式 · prompt_level_strict · 541 题"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-cleaned",
+      "checkpoint": "ep1-hf-1500",
+      "step": 1500,
+      "benchmark": "IMO-AnswerBench",
+      "score": 4.25,
+      "status": "completed",
+      "samples": 400,
+      "protocol": "sandbox_free · Think 模式 · 400 题"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-cleaned",
+      "checkpoint": "ep1-hf-1500",
+      "step": 1500,
+      "benchmark": "LongBench v2",
+      "score": 25.84,
+      "status": "completed",
+      "samples": 503,
+      "protocol": "sandbox_free · Think 模式 · 503 题"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-cleaned",
+      "checkpoint": "ep1-hf-1500",
+      "step": 1500,
+      "benchmark": "MultiChallenge",
+      "score": null,
+      "status": "incomplete",
+      "samples": 266,
+      "protocol": "sandbox_free · Think 模式 · 266 题 · 待补评/未完整 (84/266)"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-cleaned",
+      "checkpoint": "ep1-hf-1500",
+      "step": 1500,
+      "benchmark": "SWE-Bench Pro Verified",
+      "samples": 120,
+      "score": null,
+      "status": "pending",
+      "protocol": "AgentCompass (mini_swe_agent) · 分层 120 题 · 等待调度 (FAILED)"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-cleaned",
+      "checkpoint": "ep1-hf-1500",
+      "step": 1500,
+      "benchmark": "SciCode",
+      "samples": 80,
+      "score": null,
+      "status": "pending",
+      "protocol": "AgentCompass (scicode_tool_use) · subproblem_correctness · 80 题 / 338 子题 · 等待调度 (FAILED)"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-cleaned",
+      "checkpoint": "ep1-hf-1500",
+      "step": 1500,
+      "benchmark": "SkillsBench",
+      "samples": 87,
+      "score": null,
+      "status": "pending",
+      "protocol": "AgentCompass (mini_swe_agent) · v1.1 · 87 题 · 等待调度 (FAILED)"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-cleaned",
+      "checkpoint": "ep1-hf-1500",
+      "step": 1500,
+      "benchmark": "Terminal-Bench 2.0",
+      "samples": 89,
+      "score": null,
+      "status": "pending",
+      "protocol": "AgentCompass (mini_swe_agent) · 89 题 · 等待调度 (FAILED)"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-cleaned",
+      "checkpoint": "ep1-hf-1500",
+      "step": 1500,
+      "benchmark": "Workspace-Bench-Lite",
+      "samples": 100,
+      "score": null,
+      "status": "pending",
+      "protocol": "AgentCompass (mini_swe_agent) · Lite · 100 题 · 等待调度 (FAILED)"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-cleaned",
+      "checkpoint": "ep2-hf-3208",
+      "step": 3208,
+      "benchmark": "AA-LCR",
+      "score": null,
+      "status": "incomplete",
+      "samples": 100,
+      "protocol": "sandbox_free · Think 模式 · 100 题 · 待补评/未完整 (99/100)"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-cleaned",
+      "checkpoint": "ep2-hf-3208",
+      "step": 3208,
+      "benchmark": "AIME24/25/26",
+      "variant": "AIME 2024",
+      "score": 28.75,
+      "status": "completed",
+      "samples": 30,
+      "protocol": "sandbox_free · Think 模式 · avg@32 · 30 题"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-cleaned",
+      "checkpoint": "ep2-hf-3208",
+      "step": 3208,
+      "benchmark": "AIME24/25/26",
+      "variant": "AIME 2025",
+      "score": 24.06,
+      "status": "completed",
+      "samples": 30,
+      "protocol": "sandbox_free · Think 模式 · avg@32 · 30 题"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-cleaned",
+      "checkpoint": "ep2-hf-3208",
+      "step": 3208,
+      "benchmark": "AIME24/25/26",
+      "variant": "AIME 2026",
+      "score": 26.98,
+      "status": "completed",
+      "samples": 30,
+      "protocol": "sandbox_free · Think 模式 · avg@32 · 30 题"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-cleaned",
+      "checkpoint": "ep2-hf-3208",
+      "step": 3208,
+      "benchmark": "BFCL V4",
+      "samples": 4441,
+      "score": null,
+      "status": "pending",
+      "protocol": "AgentCompass (BFCL) · Fast 17 项 · 4,441 题 · 等待调度 (FAILED)"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-cleaned",
+      "checkpoint": "ep2-hf-3208",
+      "step": 3208,
+      "benchmark": "C-Eval",
+      "score": 75.56,
+      "status": "completed",
+      "samples": 1346,
+      "protocol": "sandbox_free · Think 模式 · 1,346 题"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-cleaned",
+      "checkpoint": "ep2-hf-3208",
+      "step": 3208,
+      "benchmark": "DeepSearchQA",
+      "samples": 100,
+      "score": null,
+      "status": "pending",
+      "protocol": "AgentCompass (naive_search_agent) · compact100 · 100 题 · 等待调度 (FAILED)"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-cleaned",
+      "checkpoint": "ep2-hf-3208",
+      "step": 3208,
+      "benchmark": "GPQA Diamond",
+      "score": 30.81,
+      "status": "completed",
+      "samples": 198,
+      "protocol": "sandbox_free · Think 模式 · 198 题"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-cleaned",
+      "checkpoint": "ep2-hf-3208",
+      "step": 3208,
+      "benchmark": "GraphWalks 128k",
+      "score": 29.73,
+      "status": "completed",
+      "samples": 750,
+      "protocol": "sandbox_free · Think 模式 · F1 · 750 题"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-cleaned",
+      "checkpoint": "ep2-hf-3208",
+      "step": 3208,
+      "benchmark": "HMMT Feb 2026",
+      "score": 12.31,
+      "status": "completed",
+      "samples": 33,
+      "protocol": "sandbox_free · Think 模式 · avg@32 · 33 题"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-cleaned",
+      "checkpoint": "ep2-hf-3208",
+      "step": 3208,
+      "benchmark": "IFBench",
+      "score": 22.0,
+      "status": "completed",
+      "samples": 300,
+      "protocol": "sandbox_free · Think 模式 · prompt_level_loose · 300 题"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-cleaned",
+      "checkpoint": "ep2-hf-3208",
+      "step": 3208,
+      "benchmark": "IFEval",
+      "score": 45.29,
+      "status": "completed",
+      "samples": 541,
+      "protocol": "sandbox_free · Think 模式 · prompt_level_strict · 541 题"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-cleaned",
+      "checkpoint": "ep2-hf-3208",
+      "step": 3208,
+      "benchmark": "IMO-AnswerBench",
+      "score": 3.5,
+      "status": "completed",
+      "samples": 400,
+      "protocol": "sandbox_free · Think 模式 · 400 题"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-cleaned",
+      "checkpoint": "ep2-hf-3208",
+      "step": 3208,
+      "benchmark": "LongBench v2",
+      "score": 22.07,
+      "status": "completed",
+      "samples": 503,
+      "protocol": "sandbox_free · Think 模式 · 503 题"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-cleaned",
+      "checkpoint": "ep2-hf-3208",
+      "step": 3208,
+      "benchmark": "MultiChallenge",
+      "score": null,
+      "status": "incomplete",
+      "samples": 266,
+      "protocol": "sandbox_free · Think 模式 · 266 题 · 待补评/未完整 (182/266)"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-cleaned",
+      "checkpoint": "ep2-hf-3208",
+      "step": 3208,
+      "benchmark": "SWE-Bench Pro Verified",
+      "samples": 120,
+      "score": null,
+      "status": "pending",
+      "protocol": "AgentCompass (mini_swe_agent) · 分层 120 题 · 等待调度 (FAILED)"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-cleaned",
+      "checkpoint": "ep2-hf-3208",
+      "step": 3208,
+      "benchmark": "SciCode",
+      "samples": 80,
+      "score": null,
+      "status": "pending",
+      "protocol": "AgentCompass (scicode_tool_use) · subproblem_correctness · 80 题 / 338 子题 · 等待调度 (FAILED)"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-cleaned",
+      "checkpoint": "ep2-hf-3208",
+      "step": 3208,
+      "benchmark": "SkillsBench",
+      "samples": 87,
+      "score": null,
+      "status": "pending",
+      "protocol": "AgentCompass (mini_swe_agent) · v1.1 · 87 题 · 等待调度 (FAILED)"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-cleaned",
+      "checkpoint": "ep2-hf-3208",
+      "step": 3208,
+      "benchmark": "Terminal-Bench 2.0",
+      "samples": 89,
+      "score": null,
+      "status": "pending",
+      "protocol": "AgentCompass (mini_swe_agent) · 89 题 · 等待调度 (FAILED)"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-cleaned",
+      "checkpoint": "ep2-hf-3208",
+      "step": 3208,
+      "benchmark": "Workspace-Bench-Lite",
+      "samples": 100,
+      "score": null,
+      "status": "pending",
+      "protocol": "AgentCompass (mini_swe_agent) · Lite · 100 题 · 等待调度 (FAILED)"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-cleaned (Claude Code)",
+      "checkpoint": "ep1-hf-1500",
+      "step": 1500,
+      "benchmark": "SWE-Bench Pro Verified",
+      "samples": 120,
+      "score": null,
+      "status": "running",
+      "protocol": "AgentCompass (claude_code) · 分层 120 题 · 进行中 (3/120)"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-cleaned (Claude Code)",
+      "checkpoint": "ep1-hf-1500",
+      "step": 1500,
+      "benchmark": "SkillsBench",
+      "samples": 87,
+      "score": null,
+      "status": "running",
+      "protocol": "AgentCompass (claude_code) · v1.1 · 87 题 · 进行中 (2/87)"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-cleaned (Claude Code)",
+      "checkpoint": "ep1-hf-1500",
+      "step": 1500,
+      "benchmark": "Terminal-Bench 2.0",
+      "samples": 89,
+      "score": null,
+      "status": "pending",
+      "protocol": "AgentCompass (claude_code) · 89 题 · 等待调度 (RUNNING)"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-cleaned (Claude Code)",
+      "checkpoint": "ep1-hf-1500",
+      "step": 1500,
+      "benchmark": "Workspace-Bench-Lite",
+      "samples": 100,
+      "score": null,
+      "status": "pending",
+      "protocol": "AgentCompass (claude_code) · Lite · 100 题 · 等待调度 (RUNNING)"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-cleaned (Claude Code)",
+      "checkpoint": "ep2-hf-3208",
+      "step": 3208,
+      "benchmark": "SWE-Bench Pro Verified",
+      "samples": 120,
+      "score": null,
+      "status": "running",
+      "protocol": "AgentCompass (claude_code) · 分层 120 题 · 进行中 (3/120)"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-cleaned (Claude Code)",
+      "checkpoint": "ep2-hf-3208",
+      "step": 3208,
+      "benchmark": "SkillsBench",
+      "samples": 87,
+      "score": null,
+      "status": "running",
+      "protocol": "AgentCompass (claude_code) · v1.1 · 87 题 · 进行中 (7/87)"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-cleaned (Claude Code)",
+      "checkpoint": "ep2-hf-3208",
+      "step": 3208,
+      "benchmark": "Terminal-Bench 2.0",
+      "samples": 89,
+      "score": null,
+      "status": "pending",
+      "protocol": "AgentCompass (claude_code) · 89 题 · 等待调度 (RUNNING)"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-cleaned (Claude Code)",
+      "checkpoint": "ep2-hf-3208",
+      "step": 3208,
+      "benchmark": "Workspace-Bench-Lite",
+      "samples": 100,
+      "score": null,
+      "status": "pending",
+      "protocol": "AgentCompass (claude_code) · Lite · 100 题 · 等待调度 (RUNNING)"
     },
     {
       "experiment": "Sage-SFT-v2-Reshuffled",
