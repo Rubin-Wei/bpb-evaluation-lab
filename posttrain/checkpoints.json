@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T03:50:39+08:00",
+  "updated_at": "2026-12-11T03:52:07+08:00",
   "records": [
     {
       "experiment": "NCP-Midtrain-Base",
@@ -808,8 +808,8 @@
       "benchmark": "SWE-Bench Pro Verified",
       "samples": 120,
       "score": null,
-      "status": "running",
-      "protocol": "AgentCompass (claude_code) · 分层 120 题 · 进行中 (28/120)"
+      "status": "incomplete",
+      "protocol": "AgentCompass (claude_code) · 分层 120 题 · 未完整完成"
     },
     {
       "experiment": "Sage-SFT-full-v3-cleaned (Claude Code)",
@@ -818,8 +818,8 @@
       "benchmark": "SkillsBench",
       "samples": 87,
       "score": null,
-      "status": "running",
-      "protocol": "AgentCompass (claude_code) · v1.1 · 87 题 · 进行中 (26/87)"
+      "status": "incomplete",
+      "protocol": "AgentCompass (claude_code) · v1.1 · 87 题 · 未完整完成"
     },
     {
       "experiment": "Sage-SFT-full-v3-cleaned (Claude Code)",
@@ -828,8 +828,8 @@
       "benchmark": "Terminal-Bench 2.0",
       "samples": 89,
       "score": null,
-      "status": "pending",
-      "protocol": "AgentCompass (claude_code) · 89 题 · 等待调度 (RUNNING)"
+      "status": "running",
+      "protocol": "AgentCompass (claude_code) · 89 题 · 进行中 (74/89)"
     },
     {
       "experiment": "Sage-SFT-full-v3-cleaned (Claude Code)",
@@ -848,8 +848,8 @@
       "benchmark": "SWE-Bench Pro Verified",
       "samples": 120,
       "score": null,
-      "status": "running",
-      "protocol": "AgentCompass (claude_code) · 分层 120 题 · 进行中 (23/120)"
+      "status": "incomplete",
+      "protocol": "AgentCompass (claude_code) · 分层 120 题 · 未完整完成"
     },
     {
       "experiment": "Sage-SFT-full-v3-cleaned (Claude Code)",
@@ -858,8 +858,8 @@
       "benchmark": "SkillsBench",
       "samples": 87,
       "score": null,
-      "status": "running",
-      "protocol": "AgentCompass (claude_code) · v1.1 · 87 题 · 进行中 (40/87)"
+      "status": "incomplete",
+      "protocol": "AgentCompass (claude_code) · v1.1 · 87 题 · 未完整完成"
     },
     {
       "experiment": "Sage-SFT-full-v3-cleaned (Claude Code)",
@@ -868,8 +868,8 @@
       "benchmark": "Terminal-Bench 2.0",
       "samples": 89,
       "score": null,
-      "status": "pending",
-      "protocol": "AgentCompass (claude_code) · 89 题 · 等待调度 (RUNNING)"
+      "status": "running",
+      "protocol": "AgentCompass (claude_code) · 89 题 · 进行中 (84/89)"
     },
     {
       "experiment": "Sage-SFT-full-v3-cleaned (Claude Code)",
