@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T04:22:43+08:00",
+  "updated_at": "2026-12-11T04:58:22+08:00",
   "records": [
     {
       "experiment": "NCP-Midtrain-Base",
@@ -389,11 +389,32 @@
       "experiment": "Qwen3.5-9B-Base (No-Think, FP32)",
       "checkpoint": "base",
       "step": 0,
+      "benchmark": "AIME24/25/26",
+      "score": 82.92,
+      "status": "completed",
+      "samples": 30,
+      "protocol": "FP32 SSM · No-Think 模式 · ultrafast · 30 题 · n=16 · 截断率 5.4% (trunc=5.4%)",
+      "variant": "AIME 2025"
+    },
+    {
+      "experiment": "Qwen3.5-9B-Base (No-Think, FP32)",
+      "checkpoint": "base",
+      "step": 0,
       "benchmark": "BFCL V4",
       "score": 21.62,
       "status": "completed",
       "samples": 800,
       "protocol": "FP32 SSM · No-Think 模式 · ultrafast · 800 题 · 截断率 0.0% (trunc=0.0%) · 轮数/上下文上限=404/800题 · 响应记录覆盖=796/800题"
+    },
+    {
+      "experiment": "Qwen3.5-9B-Base (No-Think, FP32)",
+      "checkpoint": "base",
+      "step": 0,
+      "benchmark": "HMMT Feb 2026",
+      "score": 67.8,
+      "status": "completed",
+      "samples": 33,
+      "protocol": "FP32 SSM · No-Think 模式 · ultrafast · 33 题 · n=16 · 截断率 10.6% (trunc=10.6%)"
     },
     {
       "experiment": "Qwen3.5-9B-Base (No-Think, FP32)",
