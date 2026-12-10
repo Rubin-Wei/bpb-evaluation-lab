@@ -5,44 +5,70 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <title>后训练评测 · 下游看板</title>
-  <link rel="stylesheet" href="./posttrain/dashboard.css">
-  <script src="./posttrain/dashboard.js" defer></script>
+  <link rel="stylesheet" href="./posttrain/dashboard.css?v=2">
+  <script src="./posttrain/dashboard.js?v=2" defer></script>
 </head>
 <body>
-  <main class="dashboard">
-    <header class="page-header">
+  <header class="site-header">
+    <nav class="header-content" aria-label="看板导航">
       <a id="back" class="back" href="./">← 下游看板</a>
+      <a href="https://github.com/Rubin-Wei/bpb-evaluation-lab/blob/master/posttrain/METHODOLOGY.md" target="_blank" rel="noopener noreferrer">评测口径 ↗</a>
+    </nav>
+  </header>
+  <main class="dashboard">
+    <div class="page-heading">
       <h1>后训练评测</h1>
-      <p>Qwen3.5-9B-Base 与 Qwen3.5-9B 的公开基线</p>
-    </header>
+      <p>按训练 step 查看每项基准的 checkpoint 成绩及公开基线。</p>
+    </div>
 
     <p id="load-status" class="panel" role="status">正在加载基准数据…</p>
-    <div id="content" hidden>
-      <dl id="coverage" class="coverage" aria-label="基准覆盖率"></dl>
+    <div id="content" class="workspace" hidden>
+      <aside class="sidebar" aria-label="图表系列">
+        <section class="panel" aria-labelledby="experiment-heading">
+          <h2 id="experiment-heading">训练实验</h2>
+          <div class="import-actions">
+            <button id="import-checkpoints" type="button">导入 checkpoint</button>
+            <input id="checkpoint-file" type="file" accept=".json,application/json" hidden>
+            <button id="clear-checkpoints" class="text-button" type="button" hidden>清空</button>
+          </div>
+          <p id="checkpoint-status" class="checkpoint-status" role="status">暂无 checkpoint 成绩。</p>
+          <div id="experiment-filters" class="series-list"></div>
+          <a class="format-link" href="https://github.com/Rubin-Wei/bpb-evaluation-lab#导入-checkpoint-成绩" target="_blank" rel="noopener noreferrer">查看 JSON 格式 ↗</a>
+        </section>
 
-      <section class="panel toolbar" aria-label="筛选基准">
-        <label>基准名称
-          <input id="search" type="search" placeholder="搜索基准，例如 GPQA" autocomplete="off">
-        </label>
-        <label>评测能力
-          <select id="category"><option value="">全部能力</option></select>
-        </label>
-        <label>分数覆盖
-          <select id="availability">
-            <option value="">全部基准</option>
-            <option value="both">两款均有</option>
-            <option value="base">Base 版有分数</option>
-            <option value="post">后训练版有分数</option>
-            <option value="missing">两款均缺</option>
-          </select>
-        </label>
+        <section class="panel" aria-labelledby="baseline-heading">
+          <h2 id="baseline-heading">公开基线</h2>
+          <div id="baseline-filters" class="series-list"></div>
+        </section>
+      </aside>
+
+      <section class="explorer" aria-labelledby="explorer-heading">
+        <div class="explorer-heading">
+          <h2 id="explorer-heading">逐项看能力</h2>
+          <p id="match-count" role="status"></p>
+        </div>
+
+        <div class="toolbar" role="group" aria-label="筛选基准">
+          <label>搜索 benchmark
+            <input id="search" type="search" placeholder="例如 MMLU、GPQA、AIME" autocomplete="off">
+          </label>
+          <label>能力领域
+            <select id="category"><option value="">全部领域</option></select>
+          </label>
+          <label>分数覆盖
+            <select id="availability">
+              <option value="">全部基准</option>
+              <option value="scored">仅看已有分数</option>
+              <option value="checkpoint">已有 checkpoint 成绩</option>
+              <option value="both">两条基线均有分数</option>
+              <option value="base">Base 基线有分数</option>
+              <option value="post">后训练版基线有分数</option>
+              <option value="missing">暂无公开基线</option>
+            </select>
+          </label>
+        </div>
+        <div id="benchmarks"></div>
       </section>
-
-      <div class="results-header">
-        <p id="match-count" role="status"></p>
-        <p>Qwen 官方结果优先，其次为 OpenBMB 对照表。条形使用 0–100 刻度。</p>
-      </div>
-      <div id="benchmarks"></div>
     </div>
   </main>
 </body>
