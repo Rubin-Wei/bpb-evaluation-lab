@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T04:12:45+08:00",
+  "updated_at": "2026-12-11T04:20:41+08:00",
   "records": [
     {
       "experiment": "NCP-Midtrain-Base",
@@ -384,6 +384,16 @@
       "score": 26.79,
       "samples": 26529,
       "protocol": "sandbox_free · Think 模式 · 26,529 题 · No-Think · midtrain step-22000"
+    },
+    {
+      "experiment": "Qwen3.5-9B-Base (No-Think, FP32)",
+      "checkpoint": "base",
+      "step": 0,
+      "benchmark": "BFCL V4",
+      "score": 21.62,
+      "status": "completed",
+      "samples": 800,
+      "protocol": "FP32 SSM · No-Think 模式 · ultrafast · 800 题 · 截断率 0.0% (trunc=0.0%) · 轮数/上下文上限=404/800题 · 响应记录覆盖=796/800题"
     },
     {
       "experiment": "Qwen3.5-9B-Base (No-Think, FP32)",
