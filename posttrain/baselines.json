@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T22:05:00+08:00",
+  "updated_at": "2026-12-11T04:12:45+08:00",
   "models": {
     "self_post": {
       "label": "Qwen3.5-9B (自测)",
@@ -878,7 +878,13 @@
       "category": "code",
       "metric": "pass@1",
       "unit": "%",
-      "runs": []
+      "runs": [
+        {
+          "source": "ncp_eval",
+          "self_post": 67.78,
+          "protocol": "FP32 SSM · Think 模式 · ultrafast · 180 题 · 截断率 30.0% (trunc=30.0%)"
+        }
+      ]
     }
   ]
 }
