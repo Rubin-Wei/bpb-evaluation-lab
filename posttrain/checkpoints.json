@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T03:52:07+08:00",
+  "updated_at": "2026-12-11T03:58:54+08:00",
   "records": [
     {
       "experiment": "NCP-Midtrain-Base",
@@ -394,6 +394,16 @@
       "status": "completed",
       "samples": 300,
       "protocol": "FP32 SSM · No-Think 模式 · ultrafast · 300 题 · 截断率 0.0% (trunc=0.0%)"
+    },
+    {
+      "experiment": "Qwen3.5-9B-Base (No-Think, FP32)",
+      "checkpoint": "base",
+      "step": 0,
+      "benchmark": "LeetCode",
+      "score": 45.56,
+      "status": "completed",
+      "samples": 180,
+      "protocol": "FP32 SSM · No-Think 模式 · ultrafast · 180 题 · 截断率 0.0% (trunc=0.0%)"
     },
     {
       "experiment": "Sage-SFT-full-v3-cleaned",
