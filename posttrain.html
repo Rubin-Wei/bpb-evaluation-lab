@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>后训练评测 · 下游看板</title>
+  <link rel="stylesheet" href="./posttrain/dashboard.css">
+  <script src="./posttrain/dashboard.js" defer></script>
+</head>
+<body>
+  <main class="dashboard">
+    <header class="page-header">
+      <a id="back" class="back" href="./">← 下游看板</a>
+      <h1>后训练评测</h1>
+      <p>Qwen3.5-9B-Base 与 Qwen3.5-9B 的公开基线</p>
+    </header>
+
+    <p id="load-status" class="panel" role="status">正在加载基准数据…</p>
+    <div id="content" hidden>
+      <dl id="coverage" class="coverage" aria-label="基准覆盖率"></dl>
+
+      <section class="panel toolbar" aria-label="筛选基准">
+        <label>基准名称
+          <input id="search" type="search" placeholder="搜索基准，例如 GPQA" autocomplete="off">
+        </label>
+        <label>评测能力
+          <select id="category"><option value="">全部能力</option></select>
+        </label>
+        <label>分数覆盖
+          <select id="availability">
+            <option value="">全部基准</option>
+            <option value="both">两款均有</option>
+            <option value="base">Base 版有分数</option>
+            <option value="post">后训练版有分数</option>
+            <option value="missing">两款均缺</option>
+          </select>
+        </label>
+      </section>
+
+      <div class="results-header">
+        <p id="match-count" role="status"></p>
+        <p>Qwen 官方结果优先，其次为 OpenBMB 对照表。条形使用 0–100 刻度。</p>
+      </div>
+      <div id="benchmarks"></div>
+    </div>
+  </main>
+</body>
+</html>
