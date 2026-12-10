@@ -9,6 +9,8 @@
   --link: #234cbd;
   --base: #40537a;
   --post: #047868;
+  --self-base: #c26a1b;
+  --self-post: #b4235a;
   --plot-left: 2.15rem;
   --plot-right: .65rem;
   font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
@@ -24,6 +26,8 @@ button, summary, select, input[type="checkbox"] { cursor: pointer; }
 h1, h2, h3, h4, p, dl, dd, figure { margin: 0; }
 .model-base { --series-color: var(--base); }
 .model-post { --series-color: var(--post); }
+.model-self_base { --series-color: var(--self-base); }
+.model-self_post { --series-color: var(--self-post); }
 
 .site-header { border-bottom: 1px solid var(--border); background: var(--surface); }
 .header-content, .dashboard { width: min(100% - 56px, 1520px); margin: 0 auto; }

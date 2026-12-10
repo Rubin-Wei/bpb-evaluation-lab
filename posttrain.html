@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <title>后训练评测 · 下游看板</title>
-  <link rel="stylesheet" href="./posttrain/dashboard.css?v=2">
-  <script src="./posttrain/dashboard.js?v=3" defer></script>
+  <link rel="stylesheet" href="./posttrain/dashboard.css?v=4">
+  <script src="./posttrain/dashboard.js?v=4" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -36,6 +36,11 @@
           <a class="format-link" href="https://github.com/Rubin-Wei/bpb-evaluation-lab#导入-checkpoint-成绩" target="_blank" rel="noopener noreferrer">查看 JSON 格式 ↗</a>
         </section>
 
+        <section class="panel" aria-labelledby="self-baseline-heading">
+          <h2 id="self-baseline-heading">自有基线</h2>
+          <div id="self-baseline-filters" class="series-list"></div>
+        </section>
+
         <section class="panel" aria-labelledby="baseline-heading">
           <h2 id="baseline-heading">官方基线</h2>
           <div id="baseline-filters" class="series-list"></div>
@@ -60,6 +65,7 @@
               <option value="">全部基准</option>
               <option value="scored">仅看已有分数</option>
               <option value="checkpoint">已有 checkpoint 成绩</option>
+              <option value="self">已有自有基线</option>
               <option value="both">两条基线均有分数</option>
               <option value="base">Base 基线有分数</option>
               <option value="post">后训练版基线有分数</option>

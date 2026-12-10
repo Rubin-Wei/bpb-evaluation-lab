@@ -22,6 +22,7 @@
   }
 
   function sourceLink(source) {
+    if (!source?.url) return element('span', '', source?.label ?? '');
     const link = element('a', '', source.label);
     link.href = source.url;
     link.target = '_blank';
@@ -272,7 +273,7 @@
     const points = checkpoint.results.get(measure) ?? [];
     chart.append(renderPlot(measure, primary, checkpoint, points));
     const legend = element('ul', 'baseline-legend');
-    legend.setAttribute('aria-label', '横向虚线 · 官方基线');
+    legend.setAttribute('aria-label', '横向虚线 · 基线对比');
     for (const { modelId, label, run } of primary) {
       const row = element('li', 'baseline-entry model-' + modelId + (run ? '' : ' missing'));
       const key = element('i', 'baseline-key');
@@ -295,9 +296,10 @@
     }
     if (primary.length) chart.append(legend);
 
-    const [first, second] = primary.map(({ run }) => run);
-    if (first && second && first !== second) {
-      chart.append(element('p', 'protocol', '两条基线来自不同的评测记录。'));
+    const baseRun = primary.find(({ modelId }) => modelId === 'base')?.run;
+    const postRun = primary.find(({ modelId }) => modelId === 'post')?.run;
+    if (baseRun && postRun && baseRun !== postRun) {
+      chart.append(element('p', 'protocol', '两条官方基线来自不同的评测记录。'));
     }
     if (measure.note) chart.append(element('p', 'protocol', measure.note));
     const alternatives = measure.runs.filter((run) =>
@@ -347,17 +349,26 @@
     return card;
   }
 
-  function init({ models, categories, sources, benchmarks }) {
+  function init({ models, modelGroups, categories, sources, benchmarks }, defaultCheckpointRows = []) {
     const modelEntries = Object.entries(models);
     const categoryEntries = Object.entries(categories);
     const benchmarksByName = new Map(benchmarks.map((benchmark) => [benchmark.name, benchmark]));
-    const baselineCoverage = new Map(benchmarks.map((bench) => [bench, {
-      base: hasScore(bench, 'base'),
-      post: hasScore(bench, 'post'),
-    }]));
+    const baselineCoverage = new Map(benchmarks.map((bench) => [
+      bench,
+      Object.fromEntries(modelEntries.map(([id]) => [id, hasScore(bench, id)])),
+    ]));
     const visibleBaselines = new Set(Object.keys(models));
     const selectedVariants = new Map();
     const selectedExperiments = new Set();
+    let defaultExperiments = new Map();
+    try {
+      if (Array.isArray(defaultCheckpointRows) && defaultCheckpointRows.length) {
+        defaultExperiments = parseCheckpoints(defaultCheckpointRows, benchmarksByName);
+      }
+    } catch (error) {
+      console.error('Failed to parse online checkpoints:', error);
+    }
+    let isCustomCheckpoints = false;
     let experiments = new Map();
     let checkpoints = selectedCheckpoints(experiments, selectedExperiments);
     let importVersion = 0;
@@ -375,9 +386,10 @@
         switch (availability.value) {
           case 'scored': return hasPoints || activeModels.some(([id]) => coverage[id]);
           case 'checkpoint': return hasPoints;
-          case 'both': return coverage.base && coverage.post;
-          case 'base': return coverage.base;
-          case 'post': return coverage.post;
+          case 'self': return Boolean(coverage.self_base || coverage.self_post);
+          case 'both': return Boolean(coverage.base && coverage.post);
+          case 'base': return Boolean(coverage.base);
+          case 'post': return Boolean(coverage.post);
           case 'missing': return !coverage.base && !coverage.post;
           default: return true;
         }
@@ -427,15 +439,21 @@
       const status = byId('checkpoint-status');
       status.classList.remove('error');
       status.textContent = total
-        ? '已导入 ' + experiments.size + ' 个实验，' + total + ' 个 checkpoint。'
+        ? (isCustomCheckpoints ? '已导入 ' : '已加载线上 ') + experiments.size + ' 个实验，' + total + ' 个 checkpoint。'
         : '暂无 checkpoint 成绩。';
-      byId('clear-checkpoints').hidden = !total;
+      const clearBtn = byId('clear-checkpoints');
+      clearBtn.textContent = isCustomCheckpoints && defaultExperiments.size ? '恢复默认' : '清空';
+      clearBtn.hidden = isCustomCheckpoints ? false : !total;
       refreshCheckpoints();
     }
 
+    const selfIds = new Set(modelGroups?.self ?? ['self_base', 'self_post']);
+    const selfContainer = byId('self-baseline-filters');
+    const officialContainer = byId('baseline-filters');
     for (const [id, label] of modelEntries) {
       const count = [...baselineCoverage.values()].filter((coverage) => coverage[id]).length;
-      byId('baseline-filters').append(seriesToggle(label, count + ' / ' + benchmarks.length + ' 项基准', {
+      const container = (selfIds.has(id) && selfContainer) ? selfContainer : officialContainer;
+      container.append(seriesToggle(label, count + ' / ' + benchmarks.length + ' 项基准', {
         style: 'baseline',
         className: 'model-' + id,
         onChange: (checked) => {
@@ -454,7 +472,13 @@
     byId('import-checkpoints').addEventListener('click', () => fileInput.click());
     byId('clear-checkpoints').addEventListener('click', () => {
       importVersion++;
-      updateExperiments(new Map());
+      if (isCustomCheckpoints && defaultExperiments.size) {
+        isCustomCheckpoints = false;
+        updateExperiments(defaultExperiments);
+      } else {
+        isCustomCheckpoints = Boolean(defaultExperiments.size);
+        updateExperiments(new Map());
+      }
     });
     fileInput.addEventListener('change', async () => {
       const file = fileInput.files[0];
@@ -470,7 +494,9 @@
         } catch {
           throw new Error('请选择有效的 JSON 文件。');
         }
-        updateExperiments(parseCheckpoints(rows, benchmarksByName));
+        const parsed = parseCheckpoints(rows, benchmarksByName);
+        isCustomCheckpoints = true;
+        updateExperiments(parsed);
       } catch (error) {
         if (version !== importVersion) return;
         const status = byId('checkpoint-status');
@@ -482,19 +508,28 @@
     search.addEventListener('input', renderResults);
     category.addEventListener('change', renderResults);
     availability.addEventListener('change', renderResults);
-    renderResults();
+    if (defaultExperiments.size) {
+      updateExperiments(defaultExperiments);
+    } else {
+      renderResults();
+    }
     byId('load-status').hidden = true;
     byId('content').hidden = false;
   }
 
   if (window.frameElement?.id === 'board') byId('back').setAttribute('href', '#');
 
-  fetch('./posttrain/baselines.json?v=3', { credentials: 'omit' })
-    .then((response) => {
-      if (!response.ok) throw new Error('Could not load the post-training baselines');
-      return response.json();
-    })
-    .then(init)
+  Promise.all([
+    fetch('./posttrain/baselines.json?v=4', { credentials: 'omit', cache: 'no-store' })
+      .then((response) => {
+        if (!response.ok) throw new Error('Could not load the post-training baselines');
+        return response.json();
+      }),
+    fetch('./posttrain/checkpoints.json?v=4', { credentials: 'omit', cache: 'no-store' })
+      .then((response) => (response.ok ? response.json() : []))
+      .catch(() => []),
+  ])
+    .then(([baselines, checkpointRows]) => init(baselines, checkpointRows))
     .catch(() => {
       byId('load-status').textContent = '基准数据加载失败，请刷新后重试。';
     });

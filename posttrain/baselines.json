@@ -1,7 +1,9 @@
 {
   "models": {
     "base": "Qwen3.5-9B-Base",
-    "post": "Qwen3.5-9B"
+    "post": "Qwen3.5-9B",
+    "self_base": "Qwen3.5-9B-Base（自有基线）",
+    "self_post": "Qwen3.5-9B（自有基线）"
   },
   "categories": {
     "knowledge": "知识、数学与科学推理",
@@ -10,152 +12,745 @@
     "agent": "Agent、搜索、工具调用与办公"
   },
   "sources": {
-    "qwen": {"label": "Qwen 官方模型卡", "url": "https://huggingface.co/Qwen/Qwen3.5-9B#benchmark-results", "tier": "qwen"},
-    "openbmb": {"label": "OpenBMB 对照表", "url": "https://openbmb.cn/model/minicpm5-15b", "tier": "openbmb"}
+    "qwen": {
+      "label": "Qwen 官方模型卡",
+      "url": "https://huggingface.co/Qwen/Qwen3.5-9B#benchmark-results",
+      "tier": "qwen"
+    },
+    "openbmb": {
+      "label": "OpenBMB 对照表",
+      "url": "https://openbmb.cn/model/minicpm5-15b",
+      "tier": "openbmb"
+    },
+    "ncp_eval": {
+      "label": "自有评测（NCP_SFT_Eval）",
+      "url": "https://github.com/Rubin-Wei/bpb-evaluation-lab/blob/master/posttrain/METHODOLOGY.md#自有基线评测口径",
+      "tier": "self"
+    }
   },
   "benchmarks": [
-    {"name": "MMLU-Pro", "category": "knowledge", "runs": [
-      {"source": "qwen", "post": 82.5},
-      {"source": "openbmb", "post": 81.6, "protocol": "Think 模式"}
-    ]},
-    {"name": "MMLU-Redux", "category": "knowledge", "runs": [
-      {"source": "qwen", "post": 91.1},
-      {"source": "openbmb", "post": 90.9, "protocol": "Think 模式"}
-    ]},
-    {"name": "C-Eval", "category": "knowledge", "runs": [
-      {"source": "qwen", "post": 88.2}
-    ]},
-    {"name": "SuperGPQA", "category": "knowledge", "runs": [
-      {"source": "qwen", "post": 58.2}
-    ]},
-    {"name": "GPQA Diamond", "category": "knowledge", "runs": [
-      {"source": "qwen", "post": 81.7, "protocol": "Diamond 子集"},
-      {"source": "openbmb", "post": 80.6, "protocol": "Diamond 子集 · Think 模式"}
-    ]},
-    {"name": "HLE", "category": "knowledge", "variants": [
-      {"name": "AA-HLE-Diamond", "runs": []},
-      {"name": "HLE（无工具）", "runs": []}
-    ]},
-    {"name": "HMMT Feb 25", "category": "knowledge", "runs": [
-      {"source": "qwen", "post": 83.2, "protocol": "2025 年 2 月场"}
-    ]},
-    {"name": "HMMT Nov 25", "category": "knowledge", "runs": [
-      {"source": "qwen", "post": 82.9, "protocol": "2025 年 11 月场"}
-    ]},
-    {"name": "IFEval", "category": "instruction", "runs": [
-      {"source": "qwen", "post": 91.5, "protocol": "模型卡总分"}
-    ]},
-    {"name": "IFBench", "category": "instruction", "runs": [
-      {"source": "qwen", "post": 64.5},
-      {"source": "openbmb", "post": 65.3, "protocol": "0830 版 · Think 模式"}
-    ]},
-    {"name": "MultiChallenge", "category": "instruction", "runs": [
-      {"source": "qwen", "post": 54.5},
-      {"source": "openbmb", "post": 56, "protocol": "Think 模式"}
-    ]},
-    {"name": "AA-LCR", "category": "instruction", "runs": [
-      {"source": "qwen", "post": 63}
-    ]},
-    {"name": "LongBench v2", "category": "instruction", "runs": [
-      {"source": "qwen", "post": 55.2, "protocol": "v2 总分"},
-      {"source": "openbmb", "post": 56.1, "protocol": "v2 · 128K · Think 模式"}
-    ]},
-    {"name": "LiveCodeBench v6", "category": "code", "runs": [
-      {"source": "qwen", "post": 65.6, "protocol": "v6"},
-      {"source": "openbmb", "post": 65.1, "protocol": "v6 · Think 模式"}
-    ]},
-    {"name": "OJBench", "category": "code", "runs": [
-      {"source": "qwen", "post": 29.2}
-    ]},
-    {"name": "Terminal-Bench 2.0", "category": "code", "note": "OpenBMB 对照表中的 Terminal-Bench 采用 2.1。", "runs": []},
-    {"name": "SWE-bench Pro", "category": "code", "unit": "%", "note": "SWE-Bench Pro Verified 的结果见独立基准。", "runs": []},
-    {"name": "SWE-bench Multilingual", "category": "code", "unit": "%", "runs": []},
-    {"name": "NL2Repo-Bench", "category": "code", "runs": [
-      {"source": "openbmb", "post": 15.8, "protocol": "NL2Repo · codex-0.142.1 · Think 模式"}
-    ]},
-    {"name": "PaperBench", "category": "code", "runs": []},
-    {"name": "MLE-bench Lite", "category": "code", "unit": "%", "runs": []},
-    {"name": "SciCode", "category": "code", "runs": [
-      {"source": "openbmb", "post": 28.8, "protocol": "含题目背景（wbg）· Think 模式"}
-    ]},
-    {"name": "AutomationBench", "category": "agent", "runs": [
-      {"source": "openbmb", "post": 4.3, "protocol": "v1.0.6 · Think 模式"}
-    ]},
-    {"name": "CyberGym", "category": "agent", "runs": []},
-    {"name": "SkillsBench", "category": "agent", "unit": "%", "runs": []},
-    {"name": "WideSearch", "category": "agent", "unit": "%", "runs": []},
-    {"name": "Workspace-Bench-Lite", "category": "agent", "runs": []},
-    {"name": "Workspace-Bench", "category": "agent", "runs": []},
-    {"name": "JobBench", "category": "agent", "runs": []},
-    {"name": "τ³-bench Banking", "category": "agent", "runs": [
-      {"source": "openbmb", "post": 7.2, "protocol": "v1.0.1 · Banking · Think 模式"}
-    ]},
-    {"name": "BFCL V4", "category": "agent", "runs": [
-      {"source": "qwen", "post": 66.1, "protocol": "V4 总分"}
-    ]},
-    {"name": "DeepSearchQA", "category": "agent", "unit": "%", "runs": []},
-    {"name": "OfficeQA Pro", "category": "agent", "runs": []},
-    {"name": "BrowseComp", "category": "agent", "unit": "%", "runs": []},
-    {"name": "RBench", "category": "knowledge", "runs": [
-      {"source": "openbmb", "post": 76.2, "protocol": "Think 模式"}
-    ]},
-    {"name": "AIME24/25/26", "category": "knowledge", "variants": [
-      {"name": "AIME 2024", "unit": "%", "runs": []},
-      {"name": "AIME 2025", "unit": "%", "runs": [
-        {"source": "openbmb", "post": 86.3, "protocol": "Think 模式"}
-      ]},
-      {"name": "AIME 2026", "unit": "%", "runs": [
-        {"source": "openbmb", "post": 87.9, "protocol": "Think 模式"}
-      ]}
-    ]},
-    {"name": "HMMT Feb 2026", "category": "knowledge", "runs": [
-      {"source": "openbmb", "post": 71.6, "protocol": "2026 年 2 月场 · Think 模式"}
-    ]},
-    {"name": "HMMT Nov 2026", "category": "knowledge", "runs": [
-      {"source": "openbmb", "post": 86.7, "protocol": "2026 年 11 月场 · Think 模式"}
-    ]},
-    {"name": "IMO-AnswerBench", "category": "knowledge", "runs": [
-      {"source": "openbmb", "post": 71, "protocol": "答案得分 · Think 模式"}
-    ]},
-    {"name": "IMO-ProofBench", "category": "knowledge", "runs": [
-      {"source": "openbmb", "post": 22.7, "protocol": "证明得分 · Think 模式"}
-    ]},
-    {"name": "LCB-Pro 25Q2(Easy)", "category": "code", "runs": [
-      {"source": "openbmb", "post": 66.7, "protocol": "25Q2 · Easy 子集 · Think 模式"}
-    ]},
-    {"name": "LCB-Pro 25Q2(Medium)", "category": "code", "runs": [
-      {"source": "openbmb", "post": 10.7, "protocol": "25Q2 · Medium 子集 · Think 模式"}
-    ]},
-    {"name": "Multi-IF", "category": "instruction", "runs": [
-      {"source": "openbmb", "post": 78.2, "protocol": "Think 模式"}
-    ]},
-    {"name": "GraphWalks 128k", "category": "instruction", "runs": [
-      {"source": "openbmb", "post": 93.5, "protocol": "128K · Think 模式"}
-    ]},
-    {"name": "τ³-bench Telecom", "category": "agent", "runs": [
-      {"source": "openbmb", "post": 90.4, "protocol": "v1.0.1 · Telecom · Think 模式"}
-    ]},
-    {"name": "τ³-bench Airline", "category": "agent", "runs": [
-      {"source": "openbmb", "post": 80.5, "protocol": "v1.0.1 · Airline · Think 模式"}
-    ]},
-    {"name": "τ³-bench Retail", "category": "agent", "runs": [
-      {"source": "openbmb", "post": 79.6, "protocol": "v1.0.1 · Retail · Think 模式"}
-    ]},
-    {"name": "SWE-Bench Verified", "category": "agent", "runs": [
-      {"source": "openbmb", "post": 59.8, "protocol": "Verified · mswe-2.4.6 · Think 模式"}
-    ]},
-    {"name": "SWE-Bench Pro Verified", "category": "agent", "runs": [
-      {"source": "openbmb", "post": 35.2, "protocol": "Pro Verified · mswe-2.4.6 · Think 模式"}
-    ]},
-    {"name": "Claw-Gym", "category": "agent", "runs": [
-      {"source": "openbmb", "post": 56.5, "protocol": "Think 模式"}
-    ]},
-    {"name": "QwenClaw", "category": "agent", "runs": [
-      {"source": "openbmb", "post": 44.2, "protocol": "Think 模式"}
-    ]},
-    {"name": "AA-briefcase v1.1", "category": "agent", "runs": []},
-    {"name": "GDPval-AA v2.1", "category": "agent", "runs": [
-      {"source": "openbmb", "post": 11.3, "protocol": "v2.1 · OpenBMB 内部对齐 AA 口径"}
-    ]}
-  ]
+    {
+      "name": "MMLU-Pro",
+      "category": "knowledge",
+      "runs": [
+        {
+          "source": "qwen",
+          "post": 82.5
+        },
+        {
+          "source": "openbmb",
+          "post": 81.6,
+          "protocol": "Think 模式"
+        },
+        {
+          "source": "ncp_eval",
+          "self_base": 81.37,
+          "self_post": 82.8,
+          "protocol": "sandbox_free · Think 模式 · 12,032 题"
+        }
+      ]
+    },
+    {
+      "name": "MMLU-Redux",
+      "category": "knowledge",
+      "runs": [
+        {
+          "source": "qwen",
+          "post": 91.1
+        },
+        {
+          "source": "openbmb",
+          "post": 90.9,
+          "protocol": "Think 模式"
+        },
+        {
+          "source": "ncp_eval",
+          "self_base": 91.76,
+          "self_post": 92.55,
+          "protocol": "sandbox_free · Think 模式 · 5,330 题"
+        }
+      ]
+    },
+    {
+      "name": "C-Eval",
+      "category": "knowledge",
+      "runs": [
+        {
+          "source": "qwen",
+          "post": 88.2
+        },
+        {
+          "source": "ncp_eval",
+          "self_base": 88.78,
+          "self_post": 87.82,
+          "protocol": "sandbox_free · Think 模式 · 1,346 题"
+        }
+      ]
+    },
+    {
+      "name": "SuperGPQA",
+      "category": "knowledge",
+      "runs": [
+        {
+          "source": "qwen",
+          "post": 58.2
+        },
+        {
+          "source": "ncp_eval",
+          "self_base": 54.83,
+          "self_post": 55.86,
+          "protocol": "sandbox_free · Think 模式 · 26,529 题"
+        }
+      ]
+    },
+    {
+      "name": "GPQA Diamond",
+      "category": "knowledge",
+      "runs": [
+        {
+          "source": "qwen",
+          "post": 81.7,
+          "protocol": "Diamond 子集"
+        },
+        {
+          "source": "openbmb",
+          "post": 80.6,
+          "protocol": "Diamond 子集 · Think 模式"
+        },
+        {
+          "source": "ncp_eval",
+          "self_base": 77.27,
+          "self_post": 80.81,
+          "protocol": "sandbox_free · Think 模式 · 198 题"
+        }
+      ]
+    },
+    {
+      "name": "HLE",
+      "category": "knowledge",
+      "variants": [
+        {
+          "name": "AA-HLE-Diamond",
+          "runs": []
+        },
+        {
+          "name": "HLE（无工具）",
+          "runs": []
+        }
+      ]
+    },
+    {
+      "name": "HMMT Feb 25",
+      "category": "knowledge",
+      "runs": [
+        {
+          "source": "qwen",
+          "post": 83.2,
+          "protocol": "2025 年 2 月场"
+        },
+        {
+          "source": "ncp_eval",
+          "self_base": 76.04,
+          "self_post": 50.83,
+          "protocol": "sandbox_free · Think 模式 · avg@32 · 30 题"
+        }
+      ]
+    },
+    {
+      "name": "HMMT Nov 25",
+      "category": "knowledge",
+      "runs": [
+        {
+          "source": "qwen",
+          "post": 82.9,
+          "protocol": "2025 年 11 月场"
+        },
+        {
+          "source": "ncp_eval",
+          "self_base": 77.6,
+          "self_post": 51.56,
+          "protocol": "sandbox_free · Think 模式 · avg@32 · 30 题"
+        }
+      ]
+    },
+    {
+      "name": "IFEval",
+      "category": "instruction",
+      "runs": [
+        {
+          "source": "qwen",
+          "post": 91.5,
+          "protocol": "模型卡总分"
+        },
+        {
+          "source": "ncp_eval",
+          "self_base": 80.96,
+          "self_post": 91.13,
+          "protocol": "sandbox_free · Think 模式 · prompt_level_strict · 541 题"
+        }
+      ]
+    },
+    {
+      "name": "IFBench",
+      "category": "instruction",
+      "runs": [
+        {
+          "source": "qwen",
+          "post": 64.5
+        },
+        {
+          "source": "openbmb",
+          "post": 65.3,
+          "protocol": "0830 版 · Think 模式"
+        },
+        {
+          "source": "ncp_eval",
+          "self_base": 41.0,
+          "self_post": 67.67,
+          "protocol": "sandbox_free · Think 模式 · prompt_level_loose · 300 题"
+        }
+      ]
+    },
+    {
+      "name": "MultiChallenge",
+      "category": "instruction",
+      "runs": [
+        {
+          "source": "qwen",
+          "post": 54.5
+        },
+        {
+          "source": "openbmb",
+          "post": 56,
+          "protocol": "Think 模式"
+        },
+        {
+          "source": "ncp_eval",
+          "self_base": 29.7,
+          "self_post": 58.65,
+          "protocol": "sandbox_free · Think 模式 · 266 题"
+        }
+      ]
+    },
+    {
+      "name": "AA-LCR",
+      "category": "instruction",
+      "runs": [
+        {
+          "source": "qwen",
+          "post": 63
+        },
+        {
+          "source": "ncp_eval",
+          "self_base": 30.0,
+          "self_post": 74.0,
+          "protocol": "sandbox_free · Think 模式 · 100 题"
+        }
+      ]
+    },
+    {
+      "name": "LongBench v2",
+      "category": "instruction",
+      "runs": [
+        {
+          "source": "qwen",
+          "post": 55.2,
+          "protocol": "v2 总分"
+        },
+        {
+          "source": "openbmb",
+          "post": 56.1,
+          "protocol": "v2 · 128K · Think 模式"
+        },
+        {
+          "source": "ncp_eval",
+          "self_base": 46.72,
+          "self_post": 55.47,
+          "protocol": "sandbox_free · Think 模式 · 503 题"
+        }
+      ]
+    },
+    {
+      "name": "LiveCodeBench v6",
+      "category": "code",
+      "runs": [
+        {
+          "source": "qwen",
+          "post": 65.6,
+          "protocol": "v6"
+        },
+        {
+          "source": "openbmb",
+          "post": 65.1,
+          "protocol": "v6 · Think 模式"
+        }
+      ]
+    },
+    {
+      "name": "OJBench",
+      "category": "code",
+      "runs": [
+        {
+          "source": "qwen",
+          "post": 29.2
+        }
+      ]
+    },
+    {
+      "name": "Terminal-Bench 2.0",
+      "category": "code",
+      "note": "OpenBMB 对照表中的 Terminal-Bench 采用 2.1。",
+      "runs": []
+    },
+    {
+      "name": "SWE-bench Pro",
+      "category": "code",
+      "unit": "%",
+      "note": "SWE-Bench Pro Verified 的结果见独立基准。",
+      "runs": []
+    },
+    {
+      "name": "SWE-bench Multilingual",
+      "category": "code",
+      "unit": "%",
+      "runs": []
+    },
+    {
+      "name": "NL2Repo-Bench",
+      "category": "code",
+      "runs": [
+        {
+          "source": "openbmb",
+          "post": 15.8,
+          "protocol": "NL2Repo · codex-0.142.1 · Think 模式"
+        }
+      ]
+    },
+    {
+      "name": "PaperBench",
+      "category": "code",
+      "runs": []
+    },
+    {
+      "name": "MLE-bench Lite",
+      "category": "code",
+      "unit": "%",
+      "runs": []
+    },
+    {
+      "name": "SciCode",
+      "category": "code",
+      "runs": [
+        {
+          "source": "openbmb",
+          "post": 28.8,
+          "protocol": "含题目背景（wbg）· Think 模式"
+        },
+        {
+          "source": "ncp_eval",
+          "self_base": 24.56,
+          "self_post": 28.11,
+          "protocol": "AgentCompass (scicode_tool_use) · subproblem_correctness · 80 题 / 338 子题"
+        }
+      ]
+    },
+    {
+      "name": "AutomationBench",
+      "category": "agent",
+      "runs": [
+        {
+          "source": "openbmb",
+          "post": 4.3,
+          "protocol": "v1.0.6 · Think 模式"
+        }
+      ]
+    },
+    {
+      "name": "CyberGym",
+      "category": "agent",
+      "runs": []
+    },
+    {
+      "name": "SkillsBench",
+      "category": "agent",
+      "unit": "%",
+      "runs": []
+    },
+    {
+      "name": "WideSearch",
+      "category": "agent",
+      "unit": "%",
+      "runs": []
+    },
+    {
+      "name": "Workspace-Bench-Lite",
+      "category": "agent",
+      "runs": [
+        {
+          "source": "ncp_eval",
+          "self_post": 42.17,
+          "protocol": "AgentCompass (mini_swe_agent) · Lite · 100 题"
+        }
+      ]
+    },
+    {
+      "name": "Workspace-Bench",
+      "category": "agent",
+      "runs": []
+    },
+    {
+      "name": "JobBench",
+      "category": "agent",
+      "runs": []
+    },
+    {
+      "name": "τ³-bench Banking",
+      "category": "agent",
+      "runs": [
+        {
+          "source": "openbmb",
+          "post": 7.2,
+          "protocol": "v1.0.1 · Banking · Think 模式"
+        }
+      ]
+    },
+    {
+      "name": "BFCL V4",
+      "category": "agent",
+      "runs": [
+        {
+          "source": "qwen",
+          "post": 66.1,
+          "protocol": "V4 总分"
+        }
+      ]
+    },
+    {
+      "name": "DeepSearchQA",
+      "category": "agent",
+      "unit": "%",
+      "runs": [
+        {
+          "source": "ncp_eval",
+          "self_base": 6.0,
+          "self_post": 12.0,
+          "protocol": "AgentCompass (naive_search_agent) · compact100 · 100 题"
+        }
+      ]
+    },
+    {
+      "name": "OfficeQA Pro",
+      "category": "agent",
+      "runs": []
+    },
+    {
+      "name": "BrowseComp",
+      "category": "agent",
+      "unit": "%",
+      "runs": []
+    },
+    {
+      "name": "RBench",
+      "category": "knowledge",
+      "runs": [
+        {
+          "source": "openbmb",
+          "post": 76.2,
+          "protocol": "Think 模式"
+        },
+        {
+          "source": "ncp_eval",
+          "self_base": 73.58,
+          "self_post": 70.84,
+          "protocol": "sandbox_free · Think 模式 · 2,188 题"
+        }
+      ]
+    },
+    {
+      "name": "AIME24/25/26",
+      "category": "knowledge",
+      "variants": [
+        {
+          "name": "AIME 2024",
+          "unit": "%",
+          "runs": [
+            {
+              "source": "ncp_eval",
+              "self_base": 85.21,
+              "self_post": 70.83,
+              "protocol": "sandbox_free · Think 模式 · avg@32 · 30 题"
+            }
+          ]
+        },
+        {
+          "name": "AIME 2025",
+          "unit": "%",
+          "runs": [
+            {
+              "source": "openbmb",
+              "post": 86.3,
+              "protocol": "Think 模式"
+            },
+            {
+              "source": "ncp_eval",
+              "self_base": 83.65,
+              "self_post": 62.4,
+              "protocol": "sandbox_free · Think 模式 · avg@32 · 30 题"
+            }
+          ]
+        },
+        {
+          "name": "AIME 2026",
+          "unit": "%",
+          "runs": [
+            {
+              "source": "openbmb",
+              "post": 87.9,
+              "protocol": "Think 模式"
+            },
+            {
+              "source": "ncp_eval",
+              "self_base": 88.23,
+              "self_post": 61.88,
+              "protocol": "sandbox_free · Think 模式 · avg@32 · 30 题"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "HMMT Feb 2026",
+      "category": "knowledge",
+      "runs": [
+        {
+          "source": "openbmb",
+          "post": 71.6,
+          "protocol": "2026 年 2 月场 · Think 模式"
+        },
+        {
+          "source": "ncp_eval",
+          "self_base": 70.08,
+          "self_post": 42.8,
+          "protocol": "sandbox_free · Think 模式 · avg@32 · 33 题"
+        }
+      ]
+    },
+    {
+      "name": "HMMT Nov 2026",
+      "category": "knowledge",
+      "runs": [
+        {
+          "source": "openbmb",
+          "post": 86.7,
+          "protocol": "2026 年 11 月场 · Think 模式"
+        }
+      ]
+    },
+    {
+      "name": "IMO-AnswerBench",
+      "category": "knowledge",
+      "runs": [
+        {
+          "source": "openbmb",
+          "post": 71,
+          "protocol": "答案得分 · Think 模式"
+        },
+        {
+          "source": "ncp_eval",
+          "self_base": 55.0,
+          "self_post": 31.5,
+          "protocol": "sandbox_free · Think 模式 · 400 题"
+        }
+      ]
+    },
+    {
+      "name": "IMO-ProofBench",
+      "category": "knowledge",
+      "runs": [
+        {
+          "source": "openbmb",
+          "post": 22.7,
+          "protocol": "证明得分 · Think 模式"
+        },
+        {
+          "source": "ncp_eval",
+          "self_base": 31.19,
+          "self_post": 26.9,
+          "protocol": "sandbox_free · Think 模式 · score_0_1 · 60 题"
+        }
+      ]
+    },
+    {
+      "name": "LCB-Pro 25Q2(Easy)",
+      "category": "code",
+      "runs": [
+        {
+          "source": "openbmb",
+          "post": 66.7,
+          "protocol": "25Q2 · Easy 子集 · Think 模式"
+        }
+      ]
+    },
+    {
+      "name": "LCB-Pro 25Q2(Medium)",
+      "category": "code",
+      "runs": [
+        {
+          "source": "openbmb",
+          "post": 10.7,
+          "protocol": "25Q2 · Medium 子集 · Think 模式"
+        }
+      ]
+    },
+    {
+      "name": "Multi-IF",
+      "category": "instruction",
+      "runs": [
+        {
+          "source": "openbmb",
+          "post": 78.2,
+          "protocol": "Think 模式"
+        },
+        {
+          "source": "ncp_eval",
+          "self_base": 63.21,
+          "self_post": 84.72,
+          "protocol": "sandbox_free · Think 模式 · overall · 4,501 题"
+        }
+      ]
+    },
+    {
+      "name": "GraphWalks 128k",
+      "category": "instruction",
+      "runs": [
+        {
+          "source": "openbmb",
+          "post": 93.5,
+          "protocol": "128K · Think 模式"
+        },
+        {
+          "source": "ncp_eval",
+          "self_base": 48.15,
+          "self_post": 90.75,
+          "protocol": "sandbox_free · Think 模式 · F1 · 750 题"
+        }
+      ]
+    },
+    {
+      "name": "τ³-bench Telecom",
+      "category": "agent",
+      "runs": [
+        {
+          "source": "openbmb",
+          "post": 90.4,
+          "protocol": "v1.0.1 · Telecom · Think 模式"
+        }
+      ]
+    },
+    {
+      "name": "τ³-bench Airline",
+      "category": "agent",
+      "runs": [
+        {
+          "source": "openbmb",
+          "post": 80.5,
+          "protocol": "v1.0.1 · Airline · Think 模式"
+        }
+      ]
+    },
+    {
+      "name": "τ³-bench Retail",
+      "category": "agent",
+      "runs": [
+        {
+          "source": "openbmb",
+          "post": 79.6,
+          "protocol": "v1.0.1 · Retail · Think 模式"
+        }
+      ]
+    },
+    {
+      "name": "SWE-Bench Verified",
+      "category": "agent",
+      "runs": [
+        {
+          "source": "openbmb",
+          "post": 59.8,
+          "protocol": "Verified · mswe-2.4.6 · Think 模式"
+        }
+      ]
+    },
+    {
+      "name": "SWE-Bench Pro Verified",
+      "category": "agent",
+      "runs": [
+        {
+          "source": "openbmb",
+          "post": 35.2,
+          "protocol": "Pro Verified · mswe-2.4.6 · Think 模式"
+        },
+        {
+          "source": "ncp_eval",
+          "self_base": 19.17,
+          "self_post": 35.0,
+          "protocol": "AgentCompass (mini_swe_agent) · 分层 120 题"
+        }
+      ]
+    },
+    {
+      "name": "Claw-Gym",
+      "category": "agent",
+      "runs": [
+        {
+          "source": "openbmb",
+          "post": 56.5,
+          "protocol": "Think 模式"
+        }
+      ]
+    },
+    {
+      "name": "QwenClaw",
+      "category": "agent",
+      "runs": [
+        {
+          "source": "openbmb",
+          "post": 44.2,
+          "protocol": "Think 模式"
+        }
+      ]
+    },
+    {
+      "name": "AA-briefcase v1.1",
+      "category": "agent",
+      "runs": [
+        {
+          "source": "ncp_eval",
+          "self_base": 10.04,
+          "self_post": 7.77,
+          "protocol": "AgentCompass (mini_swe_agent) · Lite 4 题"
+        }
+      ]
+    },
+    {
+      "name": "GDPval-AA v2.1",
+      "category": "agent",
+      "runs": [
+        {
+          "source": "openbmb",
+          "post": 11.3,
+          "protocol": "v2.1 · OpenBMB 内部对齐 AA 口径"
+        }
+      ]
+    }
+  ],
+  "modelGroups": {
+    "official": [
+      "base",
+      "post"
+    ],
+    "self": [
+      "self_base",
+      "self_post"
+    ]
+  }
 }

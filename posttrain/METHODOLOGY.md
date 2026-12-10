@@ -98,5 +98,17 @@
 | AA-briefcase v1.1 | — | — | 暂无官方分数 | — |
 | GDPval-AA v2.1 | — | 11.3 | v2.1 · OpenBMB 内部对齐 AA 口径 | [OpenBMB][openbmb] |
 
+## 自有基线评测口径
+
+除 Qwen 官方模型卡与 OpenBMB 对照表外，看板中的「自有基线」（`Qwen3.5-9B（自有基线）` 与 `Qwen3.5-9B-Base（自有基线）`）以及各训练实验 Checkpoint 散点均在同一自测框架与统一参数口径下产出，以保证横向虚线与训练散点严格可比：
+
+1. **无沙盒推理与知识/长文/指令基准（`sandbox_free`）**
+   - 统一采用 Think 模式（`enable_thinking=true`、`max_tokens=81920`），若标记 `No-Think` 则为对照消融口径。
+   - 数学竞赛（`AIME24/25/26`、`HMMT Feb 25`、`HMMT Nov 25`、`HMMT Feb 2026`）按 32 次采样 `avg@32` 计算；`IMO-ProofBench` 统一换算为 `score_0_1 × 100`（0–100 刻度）。
+   - 指令遵循中 `IFEval` 取 `prompt_level_strict`，`IFBench` 取 `prompt_level_loose`，`Multi-IF` 取 `overall` 四项均值；`GraphWalks 128k` 取集合 `F1 × 100`。
+2. **代码与 Agent 基准（`AgentCompass`）**
+   - 主评测链路采用 `mini_swe_agent`、`scicode_tool_use` 与 `naive_search_agent`；若使用 Claude Code harness（`Claude Code`），均在独立实验系列中单独标注，不混入主线系列。
+   - `SciCode` 统一采用子题通过率 `subproblem_correctness × 100`（80 题 / 338 子题），与 OpenBMB 对照表口径对齐；`SWE-Bench Pro Verified` 为分层 120 题；`Workspace-Bench-Lite` 为英文 Lite 100 题 `rubric_pass_rate_macro × 100`；`AA-briefcase v1.1` 为开源 Lite 4 题。
+
 [qwen]: https://huggingface.co/Qwen/Qwen3.5-9B#benchmark-results
 [openbmb]: https://openbmb.cn/model/minicpm5-15b
