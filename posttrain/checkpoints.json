@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T02:51:02+08:00",
+  "updated_at": "2026-12-11T03:21:37+08:00",
   "records": [
     {
       "experiment": "NCP-Midtrain-Base",
@@ -799,7 +799,7 @@
       "samples": 120,
       "score": null,
       "status": "running",
-      "protocol": "AgentCompass (claude_code) · 分层 120 题 · 进行中 (21/120)"
+      "protocol": "AgentCompass (claude_code) · 分层 120 题 · 进行中 (28/120)"
     },
     {
       "experiment": "Sage-SFT-full-v3-cleaned (Claude Code)",
@@ -809,7 +809,7 @@
       "samples": 87,
       "score": null,
       "status": "running",
-      "protocol": "AgentCompass (claude_code) · v1.1 · 87 题 · 进行中 (22/87)"
+      "protocol": "AgentCompass (claude_code) · v1.1 · 87 题 · 进行中 (26/87)"
     },
     {
       "experiment": "Sage-SFT-full-v3-cleaned (Claude Code)",
@@ -839,7 +839,7 @@
       "samples": 120,
       "score": null,
       "status": "running",
-      "protocol": "AgentCompass (claude_code) · 分层 120 题 · 进行中 (16/120)"
+      "protocol": "AgentCompass (claude_code) · 分层 120 题 · 进行中 (23/120)"
     },
     {
       "experiment": "Sage-SFT-full-v3-cleaned (Claude Code)",
@@ -849,7 +849,7 @@
       "samples": 87,
       "score": null,
       "status": "running",
-      "protocol": "AgentCompass (claude_code) · v1.1 · 87 题 · 进行中 (26/87)"
+      "protocol": "AgentCompass (claude_code) · v1.1 · 87 题 · 进行中 (40/87)"
     },
     {
       "experiment": "Sage-SFT-full-v3-cleaned (Claude Code)",
