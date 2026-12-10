@@ -1,9 +1,30 @@
 {
+  "updated_at": "2026-12-10T22:05:00+08:00",
   "models": {
-    "base": "Qwen3.5-9B-Base",
-    "post": "Qwen3.5-9B",
-    "self_base": "Qwen3.5-9B-Base（自有基线）",
-    "self_post": "Qwen3.5-9B（自有基线）"
+    "self_post": {
+      "label": "Qwen3.5-9B (自测)",
+      "short": "Qwen3.5-9B (自测)",
+      "group": "self",
+      "description": "本工作区统一评测框架自测 Qwen3.5-9B（自有基线）"
+    },
+    "self_base": {
+      "label": "Qwen3.5-9B-Base (自测)",
+      "short": "Qwen3.5-9B-Base (自测)",
+      "group": "self",
+      "description": "本工作区统一评测框架自测 Qwen3.5-9B-Base（自有基线）"
+    },
+    "qwen_official": {
+      "label": "Qwen3.5-9B (Qwen官方)",
+      "short": "Qwen3.5-9B (Qwen官方)",
+      "group": "official",
+      "description": "Qwen3.5-9B 官方模型卡 Language 评测表"
+    },
+    "openbmb_official": {
+      "label": "Qwen3.5-9B (OpenBMB官方)",
+      "short": "Qwen3.5-9B (OpenBMB官方)",
+      "group": "official",
+      "description": "MiniCPM5-15B-A2.5B 官方对照表（OpenBMB 自测 Think 模式）"
+    }
   },
   "categories": {
     "knowledge": "知识、数学与科学推理",
@@ -24,22 +45,47 @@
     },
     "ncp_eval": {
       "label": "自有评测（NCP_SFT_Eval）",
-      "url": "https://github.com/Rubin-Wei/bpb-evaluation-lab/blob/master/posttrain/METHODOLOGY.md#自有基线评测口径",
+      "url": "https://github.com/Rubin-Wei/bpb-evaluation-lab/blob/master/posttrain/METHODOLOGY.md",
       "tier": "self"
     }
   },
+  "deprecated": [
+    {
+      "name": "NL2Repo-Bench",
+      "category": "code",
+      "reason": "废弃"
+    },
+    {
+      "name": "Workspace-Bench",
+      "category": "agent",
+      "reason": "重复就不测了"
+    },
+    {
+      "name": "HMMT Nov 2026",
+      "category": "knowledge",
+      "reason": "未公开"
+    },
+    {
+      "name": "AA-briefcase v1.1",
+      "category": "agent",
+      "reason": "目前是开源的子集，不测了"
+    }
+  ],
   "benchmarks": [
     {
       "name": "MMLU-Pro",
       "category": "knowledge",
+      "metric": "micro_accuracy",
+      "unit": "%",
       "runs": [
         {
           "source": "qwen",
-          "post": 82.5
+          "qwen_official": 82.5,
+          "protocol": "Language 表汇总分"
         },
         {
           "source": "openbmb",
-          "post": 81.6,
+          "openbmb_official": 81.6,
           "protocol": "Think 模式"
         },
         {
@@ -53,14 +99,17 @@
     {
       "name": "MMLU-Redux",
       "category": "knowledge",
+      "metric": "micro_accuracy",
+      "unit": "%",
       "runs": [
         {
           "source": "qwen",
-          "post": 91.1
+          "qwen_official": 91.1,
+          "protocol": "Language 表汇总分"
         },
         {
           "source": "openbmb",
-          "post": 90.9,
+          "openbmb_official": 90.9,
           "protocol": "Think 模式"
         },
         {
@@ -74,10 +123,13 @@
     {
       "name": "C-Eval",
       "category": "knowledge",
+      "metric": "micro_accuracy",
+      "unit": "%",
       "runs": [
         {
           "source": "qwen",
-          "post": 88.2
+          "qwen_official": 88.2,
+          "protocol": "Language 表汇总分"
         },
         {
           "source": "ncp_eval",
@@ -90,10 +142,13 @@
     {
       "name": "SuperGPQA",
       "category": "knowledge",
+      "metric": "accuracy",
+      "unit": "%",
       "runs": [
         {
           "source": "qwen",
-          "post": 58.2
+          "qwen_official": 58.2,
+          "protocol": "Language 表汇总分"
         },
         {
           "source": "ncp_eval",
@@ -106,15 +161,17 @@
     {
       "name": "GPQA Diamond",
       "category": "knowledge",
+      "metric": "micro_accuracy",
+      "unit": "%",
       "runs": [
         {
           "source": "qwen",
-          "post": 81.7,
+          "qwen_official": 81.7,
           "protocol": "Diamond 子集"
         },
         {
           "source": "openbmb",
-          "post": 80.6,
+          "openbmb_official": 80.6,
           "protocol": "Diamond 子集 · Think 模式"
         },
         {
@@ -131,10 +188,14 @@
       "variants": [
         {
           "name": "AA-HLE-Diamond",
+          "metric": "accuracy",
+          "unit": "%",
           "runs": []
         },
         {
           "name": "HLE（无工具）",
+          "metric": "accuracy",
+          "unit": "%",
           "runs": []
         }
       ]
@@ -142,10 +203,12 @@
     {
       "name": "HMMT Feb 25",
       "category": "knowledge",
+      "metric": "avg@32",
+      "unit": "%",
       "runs": [
         {
           "source": "qwen",
-          "post": 83.2,
+          "qwen_official": 83.2,
           "protocol": "2025 年 2 月场"
         },
         {
@@ -159,10 +222,12 @@
     {
       "name": "HMMT Nov 25",
       "category": "knowledge",
+      "metric": "avg@32",
+      "unit": "%",
       "runs": [
         {
           "source": "qwen",
-          "post": 82.9,
+          "qwen_official": 82.9,
           "protocol": "2025 年 11 月场"
         },
         {
@@ -176,10 +241,12 @@
     {
       "name": "IFEval",
       "category": "instruction",
+      "metric": "prompt_level_strict",
+      "unit": "%",
       "runs": [
         {
           "source": "qwen",
-          "post": 91.5,
+          "qwen_official": 91.5,
           "protocol": "模型卡总分"
         },
         {
@@ -193,14 +260,17 @@
     {
       "name": "IFBench",
       "category": "instruction",
+      "metric": "prompt_level_loose",
+      "unit": "%",
       "runs": [
         {
           "source": "qwen",
-          "post": 64.5
+          "qwen_official": 64.5,
+          "protocol": "Language 表汇总分"
         },
         {
           "source": "openbmb",
-          "post": 65.3,
+          "openbmb_official": 65.3,
           "protocol": "0830 版 · Think 模式"
         },
         {
@@ -214,14 +284,17 @@
     {
       "name": "MultiChallenge",
       "category": "instruction",
+      "metric": "accuracy",
+      "unit": "%",
       "runs": [
         {
           "source": "qwen",
-          "post": 54.5
+          "qwen_official": 54.5,
+          "protocol": "Language 表汇总分"
         },
         {
           "source": "openbmb",
-          "post": 56,
+          "openbmb_official": 56,
           "protocol": "Think 模式"
         },
         {
@@ -235,10 +308,13 @@
     {
       "name": "AA-LCR",
       "category": "instruction",
+      "metric": "accuracy",
+      "unit": "%",
       "runs": [
         {
           "source": "qwen",
-          "post": 63
+          "qwen_official": 63,
+          "protocol": "Language 表汇总分"
         },
         {
           "source": "ncp_eval",
@@ -251,15 +327,17 @@
     {
       "name": "LongBench v2",
       "category": "instruction",
+      "metric": "accuracy",
+      "unit": "%",
       "runs": [
         {
           "source": "qwen",
-          "post": 55.2,
+          "qwen_official": 55.2,
           "protocol": "v2 总分"
         },
         {
           "source": "openbmb",
-          "post": 56.1,
+          "openbmb_official": 56.1,
           "protocol": "v2 · 128K · Think 模式"
         },
         {
@@ -273,15 +351,17 @@
     {
       "name": "LiveCodeBench v6",
       "category": "code",
+      "metric": "pass@1",
+      "unit": "%",
       "runs": [
         {
           "source": "qwen",
-          "post": 65.6,
+          "qwen_official": 65.6,
           "protocol": "v6"
         },
         {
           "source": "openbmb",
-          "post": 65.1,
+          "openbmb_official": 65.1,
           "protocol": "v6 · Think 模式"
         }
       ]
@@ -289,22 +369,28 @@
     {
       "name": "OJBench",
       "category": "code",
+      "metric": "pass@1",
+      "unit": "%",
       "runs": [
         {
           "source": "qwen",
-          "post": 29.2
+          "qwen_official": 29.2,
+          "protocol": "Language 表汇总分"
         }
       ]
     },
     {
       "name": "Terminal-Bench 2.0",
       "category": "code",
+      "metric": "resolve_rate",
+      "unit": "%",
       "note": "OpenBMB 对照表中的 Terminal-Bench 采用 2.1。",
       "runs": []
     },
     {
       "name": "SWE-bench Pro",
       "category": "code",
+      "metric": "resolve_rate",
       "unit": "%",
       "note": "SWE-Bench Pro Verified 的结果见独立基准。",
       "runs": []
@@ -312,38 +398,34 @@
     {
       "name": "SWE-bench Multilingual",
       "category": "code",
+      "metric": "resolve_rate",
       "unit": "%",
       "runs": []
     },
     {
-      "name": "NL2Repo-Bench",
-      "category": "code",
-      "runs": [
-        {
-          "source": "openbmb",
-          "post": 15.8,
-          "protocol": "NL2Repo · codex-0.142.1 · Think 模式"
-        }
-      ]
-    },
-    {
       "name": "PaperBench",
       "category": "code",
+      "metric": "replication_score",
+      "unit": "%",
       "runs": []
     },
     {
       "name": "MLE-bench Lite",
       "category": "code",
+      "metric": "any_medal",
       "unit": "%",
+      "note": "有两个比赛 skip，同 Inspect Evals。",
       "runs": []
     },
     {
       "name": "SciCode",
       "category": "code",
+      "metric": "subproblem_correctness",
+      "unit": "%",
       "runs": [
         {
           "source": "openbmb",
-          "post": 28.8,
+          "openbmb_official": 28.8,
           "protocol": "含题目背景（wbg）· Think 模式"
         },
         {
@@ -357,10 +439,12 @@
     {
       "name": "AutomationBench",
       "category": "agent",
+      "metric": "score",
+      "unit": "%",
       "runs": [
         {
           "source": "openbmb",
-          "post": 4.3,
+          "openbmb_official": 4.3,
           "protocol": "v1.0.6 · Think 模式"
         }
       ]
@@ -368,23 +452,29 @@
     {
       "name": "CyberGym",
       "category": "agent",
+      "metric": "poc_pass_rate",
+      "unit": "%",
       "runs": []
     },
     {
       "name": "SkillsBench",
       "category": "agent",
+      "metric": "score",
       "unit": "%",
       "runs": []
     },
     {
       "name": "WideSearch",
       "category": "agent",
+      "metric": "success_rate",
       "unit": "%",
       "runs": []
     },
     {
       "name": "Workspace-Bench-Lite",
       "category": "agent",
+      "metric": "score",
+      "unit": "%",
       "runs": [
         {
           "source": "ncp_eval",
@@ -394,22 +484,22 @@
       ]
     },
     {
-      "name": "Workspace-Bench",
-      "category": "agent",
-      "runs": []
-    },
-    {
       "name": "JobBench",
       "category": "agent",
+      "metric": "pass_rate",
+      "unit": "%",
       "runs": []
     },
     {
       "name": "τ³-bench Banking",
       "category": "agent",
+      "metric": "pass@1",
+      "unit": "%",
+      "impl_status": "待实现",
       "runs": [
         {
           "source": "openbmb",
-          "post": 7.2,
+          "openbmb_official": 7.2,
           "protocol": "v1.0.1 · Banking · Think 模式"
         }
       ]
@@ -417,10 +507,12 @@
     {
       "name": "BFCL V4",
       "category": "agent",
+      "metric": "overall_accuracy",
+      "unit": "%",
       "runs": [
         {
           "source": "qwen",
-          "post": 66.1,
+          "qwen_official": 66.1,
           "protocol": "V4 总分"
         }
       ]
@@ -428,6 +520,7 @@
     {
       "name": "DeepSearchQA",
       "category": "agent",
+      "metric": "fully_correct",
       "unit": "%",
       "runs": [
         {
@@ -441,21 +534,26 @@
     {
       "name": "OfficeQA Pro",
       "category": "agent",
+      "metric": "score",
+      "unit": "%",
       "runs": []
     },
     {
       "name": "BrowseComp",
       "category": "agent",
+      "metric": "accuracy",
       "unit": "%",
       "runs": []
     },
     {
       "name": "RBench",
       "category": "knowledge",
+      "metric": "accuracy",
+      "unit": "%",
       "runs": [
         {
           "source": "openbmb",
-          "post": 76.2,
+          "openbmb_official": 76.2,
           "protocol": "Think 模式"
         },
         {
@@ -472,6 +570,7 @@
       "variants": [
         {
           "name": "AIME 2024",
+          "metric": "avg@32",
           "unit": "%",
           "runs": [
             {
@@ -484,11 +583,12 @@
         },
         {
           "name": "AIME 2025",
+          "metric": "avg@32",
           "unit": "%",
           "runs": [
             {
               "source": "openbmb",
-              "post": 86.3,
+              "openbmb_official": 86.3,
               "protocol": "Think 模式"
             },
             {
@@ -501,11 +601,12 @@
         },
         {
           "name": "AIME 2026",
+          "metric": "avg@32",
           "unit": "%",
           "runs": [
             {
               "source": "openbmb",
-              "post": 87.9,
+              "openbmb_official": 87.9,
               "protocol": "Think 模式"
             },
             {
@@ -521,10 +622,12 @@
     {
       "name": "HMMT Feb 2026",
       "category": "knowledge",
+      "metric": "avg@32",
+      "unit": "%",
       "runs": [
         {
           "source": "openbmb",
-          "post": 71.6,
+          "openbmb_official": 71.6,
           "protocol": "2026 年 2 月场 · Think 模式"
         },
         {
@@ -536,23 +639,14 @@
       ]
     },
     {
-      "name": "HMMT Nov 2026",
-      "category": "knowledge",
-      "runs": [
-        {
-          "source": "openbmb",
-          "post": 86.7,
-          "protocol": "2026 年 11 月场 · Think 模式"
-        }
-      ]
-    },
-    {
       "name": "IMO-AnswerBench",
       "category": "knowledge",
+      "metric": "accuracy",
+      "unit": "%",
       "runs": [
         {
           "source": "openbmb",
-          "post": 71,
+          "openbmb_official": 71,
           "protocol": "答案得分 · Think 模式"
         },
         {
@@ -566,10 +660,12 @@
     {
       "name": "IMO-ProofBench",
       "category": "knowledge",
+      "metric": "score_0_1",
+      "unit": "%",
       "runs": [
         {
           "source": "openbmb",
-          "post": 22.7,
+          "openbmb_official": 22.7,
           "protocol": "证明得分 · Think 模式"
         },
         {
@@ -583,10 +679,13 @@
     {
       "name": "LCB-Pro 25Q2(Easy)",
       "category": "code",
+      "metric": "pass@1",
+      "unit": "%",
+      "note": "官方缺 2109B，同 Inspect Evals。",
       "runs": [
         {
           "source": "openbmb",
-          "post": 66.7,
+          "openbmb_official": 66.7,
           "protocol": "25Q2 · Easy 子集 · Think 模式"
         }
       ]
@@ -594,10 +693,13 @@
     {
       "name": "LCB-Pro 25Q2(Medium)",
       "category": "code",
+      "metric": "pass@1",
+      "unit": "%",
+      "note": "官方缺 2086F，同 Inspect Evals。",
       "runs": [
         {
           "source": "openbmb",
-          "post": 10.7,
+          "openbmb_official": 10.7,
           "protocol": "25Q2 · Medium 子集 · Think 模式"
         }
       ]
@@ -605,10 +707,12 @@
     {
       "name": "Multi-IF",
       "category": "instruction",
+      "metric": "multi_if_overall",
+      "unit": "%",
       "runs": [
         {
           "source": "openbmb",
-          "post": 78.2,
+          "openbmb_official": 78.2,
           "protocol": "Think 模式"
         },
         {
@@ -622,10 +726,12 @@
     {
       "name": "GraphWalks 128k",
       "category": "instruction",
+      "metric": "f1",
+      "unit": "%",
       "runs": [
         {
           "source": "openbmb",
-          "post": 93.5,
+          "openbmb_official": 93.5,
           "protocol": "128K · Think 模式"
         },
         {
@@ -639,10 +745,12 @@
     {
       "name": "τ³-bench Telecom",
       "category": "agent",
+      "metric": "pass@1",
+      "unit": "%",
       "runs": [
         {
           "source": "openbmb",
-          "post": 90.4,
+          "openbmb_official": 90.4,
           "protocol": "v1.0.1 · Telecom · Think 模式"
         }
       ]
@@ -650,10 +758,12 @@
     {
       "name": "τ³-bench Airline",
       "category": "agent",
+      "metric": "pass@1",
+      "unit": "%",
       "runs": [
         {
           "source": "openbmb",
-          "post": 80.5,
+          "openbmb_official": 80.5,
           "protocol": "v1.0.1 · Airline · Think 模式"
         }
       ]
@@ -661,10 +771,12 @@
     {
       "name": "τ³-bench Retail",
       "category": "agent",
+      "metric": "pass@1",
+      "unit": "%",
       "runs": [
         {
           "source": "openbmb",
-          "post": 79.6,
+          "openbmb_official": 79.6,
           "protocol": "v1.0.1 · Retail · Think 模式"
         }
       ]
@@ -672,10 +784,12 @@
     {
       "name": "SWE-Bench Verified",
       "category": "agent",
+      "metric": "resolve_rate",
+      "unit": "%",
       "runs": [
         {
           "source": "openbmb",
-          "post": 59.8,
+          "openbmb_official": 59.8,
           "protocol": "Verified · mswe-2.4.6 · Think 模式"
         }
       ]
@@ -683,10 +797,12 @@
     {
       "name": "SWE-Bench Pro Verified",
       "category": "agent",
+      "metric": "resolve_rate",
+      "unit": "%",
       "runs": [
         {
           "source": "openbmb",
-          "post": 35.2,
+          "openbmb_official": 35.2,
           "protocol": "Pro Verified · mswe-2.4.6 · Think 模式"
         },
         {
@@ -700,10 +816,12 @@
     {
       "name": "Claw-Gym",
       "category": "agent",
+      "metric": "score",
+      "unit": "%",
       "runs": [
         {
           "source": "openbmb",
-          "post": 56.5,
+          "openbmb_official": 56.5,
           "protocol": "Think 模式"
         }
       ]
@@ -711,46 +829,56 @@
     {
       "name": "QwenClaw",
       "category": "agent",
+      "metric": "score",
+      "unit": "%",
       "runs": [
         {
           "source": "openbmb",
-          "post": 44.2,
+          "openbmb_official": 44.2,
           "protocol": "Think 模式"
-        }
-      ]
-    },
-    {
-      "name": "AA-briefcase v1.1",
-      "category": "agent",
-      "runs": [
-        {
-          "source": "ncp_eval",
-          "self_base": 10.04,
-          "self_post": 7.77,
-          "protocol": "AgentCompass (mini_swe_agent) · Lite 4 题"
         }
       ]
     },
     {
       "name": "GDPval-AA v2.1",
       "category": "agent",
+      "metric": "score",
+      "unit": "%",
       "runs": [
         {
           "source": "openbmb",
-          "post": 11.3,
+          "openbmb_official": 11.3,
           "protocol": "v2.1 · OpenBMB 内部对齐 AA 口径"
         }
       ]
+    },
+    {
+      "name": "MBPP+",
+      "category": "code",
+      "metric": "pass@1",
+      "unit": "%",
+      "runs": []
+    },
+    {
+      "name": "HumanEval+",
+      "category": "code",
+      "metric": "pass@1",
+      "unit": "%",
+      "runs": []
+    },
+    {
+      "name": "BigCodeBench",
+      "category": "code",
+      "metric": "pass@1",
+      "unit": "%",
+      "runs": []
+    },
+    {
+      "name": "LeetCode",
+      "category": "code",
+      "metric": "pass@1",
+      "unit": "%",
+      "runs": []
     }
-  ],
-  "modelGroups": {
-    "official": [
-      "base",
-      "post"
-    ],
-    "self": [
-      "self_base",
-      "self_post"
-    ]
-  }
+  ]
 }

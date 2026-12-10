@@ -1,614 +1,599 @@
-[
-  {
-    "experiment": "NCP-Midtrain-Base",
-    "checkpoint": "midtrain-hf-22000",
-    "step": 0,
-    "benchmark": "AA-LCR",
-    "score": 6.0,
-    "samples": 100,
-    "protocol": "sandbox_free · Think 模式 · 100 题 · midtrain step-22000"
-  },
-  {
-    "experiment": "NCP-Midtrain-Base",
-    "checkpoint": "midtrain-hf-22000",
-    "step": 0,
-    "benchmark": "AA-briefcase v1.1",
-    "score": 0.0,
-    "samples": 4,
-    "protocol": "AgentCompass (mini_swe_agent) · Lite 4 题 · midtrain step-22000"
-  },
-  {
-    "experiment": "NCP-Midtrain-Base",
-    "checkpoint": "midtrain-hf-22000",
-    "step": 0,
-    "benchmark": "AIME24/25/26",
-    "score": 40.83,
-    "samples": 30,
-    "protocol": "sandbox_free · Think 模式 · avg@32 · 30 题 · midtrain step-22000",
-    "variant": "AIME 2024"
-  },
-  {
-    "experiment": "NCP-Midtrain-Base",
-    "checkpoint": "midtrain-hf-22000",
-    "step": 0,
-    "benchmark": "AIME24/25/26",
-    "score": 35.83,
-    "samples": 30,
-    "protocol": "sandbox_free · Think 模式 · avg@32 · 30 题 · midtrain step-22000",
-    "variant": "AIME 2025"
-  },
-  {
-    "experiment": "NCP-Midtrain-Base",
-    "checkpoint": "midtrain-hf-22000",
-    "step": 0,
-    "benchmark": "AIME24/25/26",
-    "score": 35.62,
-    "samples": 30,
-    "protocol": "sandbox_free · Think 模式 · avg@32 · 30 题 · midtrain step-22000",
-    "variant": "AIME 2026"
-  },
-  {
-    "experiment": "NCP-Midtrain-Base",
-    "checkpoint": "midtrain-hf-22000",
-    "step": 0,
-    "benchmark": "C-Eval",
-    "score": 74.07,
-    "samples": 1346,
-    "protocol": "sandbox_free · Think 模式 · 1,346 题 · midtrain step-22000"
-  },
-  {
-    "experiment": "NCP-Midtrain-Base",
-    "checkpoint": "midtrain-hf-22000",
-    "step": 0,
-    "benchmark": "DeepSearchQA",
-    "score": 2.0,
-    "samples": 100,
-    "protocol": "AgentCompass (naive_search_agent) · compact100 · 100 题 · midtrain step-22000"
-  },
-  {
-    "experiment": "NCP-Midtrain-Base",
-    "checkpoint": "midtrain-hf-22000",
-    "step": 0,
-    "benchmark": "GPQA Diamond",
-    "score": 44.95,
-    "samples": 198,
-    "protocol": "sandbox_free · Think 模式 · 198 题 · midtrain step-22000"
-  },
-  {
-    "experiment": "NCP-Midtrain-Base",
-    "checkpoint": "midtrain-hf-22000",
-    "step": 0,
-    "benchmark": "GraphWalks 128k",
-    "score": 35.97,
-    "samples": 750,
-    "protocol": "sandbox_free · Think 模式 · F1 · 750 题 · midtrain step-22000"
-  },
-  {
-    "experiment": "NCP-Midtrain-Base",
-    "checkpoint": "midtrain-hf-22000",
-    "step": 0,
-    "benchmark": "HMMT Feb 2026",
-    "score": 21.31,
-    "samples": 33,
-    "protocol": "sandbox_free · Think 模式 · avg@32 · 33 题 · midtrain step-22000"
-  },
-  {
-    "experiment": "NCP-Midtrain-Base",
-    "checkpoint": "midtrain-hf-22000",
-    "step": 0,
-    "benchmark": "HMMT Feb 25",
-    "score": 18.96,
-    "samples": 30,
-    "protocol": "sandbox_free · Think 模式 · avg@32 · 30 题 · midtrain step-22000"
-  },
-  {
-    "experiment": "NCP-Midtrain-Base",
-    "checkpoint": "midtrain-hf-22000",
-    "step": 0,
-    "benchmark": "HMMT Nov 25",
-    "score": 23.75,
-    "samples": 30,
-    "protocol": "sandbox_free · Think 模式 · avg@32 · 30 题 · midtrain step-22000"
-  },
-  {
-    "experiment": "NCP-Midtrain-Base",
-    "checkpoint": "midtrain-hf-22000",
-    "step": 0,
-    "benchmark": "IFBench",
-    "score": 20.0,
-    "samples": 300,
-    "protocol": "sandbox_free · Think 模式 · prompt_level_loose · 300 题 · midtrain step-22000"
-  },
-  {
-    "experiment": "NCP-Midtrain-Base",
-    "checkpoint": "midtrain-hf-22000",
-    "step": 0,
-    "benchmark": "IFEval",
-    "score": 40.85,
-    "samples": 541,
-    "protocol": "sandbox_free · Think 模式 · prompt_level_strict · 541 题 · midtrain step-22000"
-  },
-  {
-    "experiment": "NCP-Midtrain-Base",
-    "checkpoint": "midtrain-hf-22000",
-    "step": 0,
-    "benchmark": "IMO-AnswerBench",
-    "score": 21.0,
-    "samples": 400,
-    "protocol": "sandbox_free · Think 模式 · 400 题 · midtrain step-22000"
-  },
-  {
-    "experiment": "NCP-Midtrain-Base",
-    "checkpoint": "midtrain-hf-22000",
-    "step": 0,
-    "benchmark": "IMO-ProofBench",
-    "score": 12.38,
-    "samples": 60,
-    "protocol": "sandbox_free · Think 模式 · score_0_1 · 60 题 · midtrain step-22000"
-  },
-  {
-    "experiment": "NCP-Midtrain-Base",
-    "checkpoint": "midtrain-hf-22000",
-    "step": 0,
-    "benchmark": "LongBench v2",
-    "score": 18.09,
-    "samples": 503,
-    "protocol": "sandbox_free · Think 模式 · 503 题 · midtrain step-22000"
-  },
-  {
-    "experiment": "NCP-Midtrain-Base",
-    "checkpoint": "midtrain-hf-22000",
-    "step": 0,
-    "benchmark": "MMLU-Pro",
-    "score": 63.41,
-    "samples": 12032,
-    "protocol": "sandbox_free · Think 模式 · 12,032 题 · midtrain step-22000"
-  },
-  {
-    "experiment": "NCP-Midtrain-Base",
-    "checkpoint": "midtrain-hf-22000",
-    "step": 0,
-    "benchmark": "MMLU-Redux",
-    "score": 77.69,
-    "samples": 5330,
-    "protocol": "sandbox_free · Think 模式 · 5,330 题 · midtrain step-22000"
-  },
-  {
-    "experiment": "NCP-Midtrain-Base",
-    "checkpoint": "midtrain-hf-22000",
-    "step": 0,
-    "benchmark": "Multi-IF",
-    "score": 24.06,
-    "samples": 4501,
-    "protocol": "sandbox_free · Think 模式 · overall · 4,501 题 · midtrain step-22000"
-  },
-  {
-    "experiment": "NCP-Midtrain-Base",
-    "checkpoint": "midtrain-hf-22000",
-    "step": 0,
-    "benchmark": "MultiChallenge",
-    "score": 16.17,
-    "samples": 266,
-    "protocol": "sandbox_free · Think 模式 · 266 题 · midtrain step-22000"
-  },
-  {
-    "experiment": "NCP-Midtrain-Base",
-    "checkpoint": "midtrain-hf-22000",
-    "step": 0,
-    "benchmark": "RBench",
-    "score": 42.82,
-    "samples": 2188,
-    "protocol": "sandbox_free · Think 模式 · 2,188 题 · midtrain step-22000"
-  },
-  {
-    "experiment": "NCP-Midtrain-Base",
-    "checkpoint": "midtrain-hf-22000",
-    "step": 0,
-    "benchmark": "SWE-Bench Pro Verified",
-    "score": 19.17,
-    "samples": 120,
-    "protocol": "AgentCompass (mini_swe_agent) · 分层 120 题 · midtrain step-22000"
-  },
-  {
-    "experiment": "NCP-Midtrain-Base",
-    "checkpoint": "midtrain-hf-22000",
-    "step": 0,
-    "benchmark": "SciCode",
-    "score": 9.17,
-    "samples": 80,
-    "protocol": "AgentCompass (scicode_tool_use) · subproblem_correctness · 80 题 / 338 子题 · midtrain step-22000"
-  },
-  {
-    "experiment": "NCP-Midtrain-Base",
-    "checkpoint": "midtrain-hf-22000",
-    "step": 0,
-    "benchmark": "SuperGPQA",
-    "score": 36.85,
-    "samples": 26529,
-    "protocol": "sandbox_free · Think 模式 · 26,529 题 · midtrain step-22000"
-  },
-  {
-    "experiment": "NCP-Midtrain-Base (No-Think)",
-    "checkpoint": "midtrain-hf-22000",
-    "step": 0,
-    "benchmark": "AA-LCR",
-    "score": 8.0,
-    "samples": 100,
-    "protocol": "sandbox_free · Think 模式 · 100 题 · No-Think · midtrain step-22000"
-  },
-  {
-    "experiment": "NCP-Midtrain-Base (No-Think)",
-    "checkpoint": "midtrain-hf-22000",
-    "step": 0,
-    "benchmark": "AIME24/25/26",
-    "score": 5.0,
-    "samples": 30,
-    "protocol": "sandbox_free · Think 模式 · avg@32 · 30 题 · No-Think · midtrain step-22000",
-    "variant": "AIME 2024"
-  },
-  {
-    "experiment": "NCP-Midtrain-Base (No-Think)",
-    "checkpoint": "midtrain-hf-22000",
-    "step": 0,
-    "benchmark": "AIME24/25/26",
-    "score": 4.06,
-    "samples": 30,
-    "protocol": "sandbox_free · Think 模式 · avg@32 · 30 题 · No-Think · midtrain step-22000",
-    "variant": "AIME 2025"
-  },
-  {
-    "experiment": "NCP-Midtrain-Base (No-Think)",
-    "checkpoint": "midtrain-hf-22000",
-    "step": 0,
-    "benchmark": "AIME24/25/26",
-    "score": 3.65,
-    "samples": 30,
-    "protocol": "sandbox_free · Think 模式 · avg@32 · 30 题 · No-Think · midtrain step-22000",
-    "variant": "AIME 2026"
-  },
-  {
-    "experiment": "NCP-Midtrain-Base (No-Think)",
-    "checkpoint": "midtrain-hf-22000",
-    "step": 0,
-    "benchmark": "C-Eval",
-    "score": 69.47,
-    "samples": 1346,
-    "protocol": "sandbox_free · Think 模式 · 1,346 题 · No-Think · midtrain step-22000"
-  },
-  {
-    "experiment": "NCP-Midtrain-Base (No-Think)",
-    "checkpoint": "midtrain-hf-22000",
-    "step": 0,
-    "benchmark": "GPQA Diamond",
-    "score": 32.32,
-    "samples": 198,
-    "protocol": "sandbox_free · Think 模式 · 198 题 · No-Think · midtrain step-22000"
-  },
-  {
-    "experiment": "NCP-Midtrain-Base (No-Think)",
-    "checkpoint": "midtrain-hf-22000",
-    "step": 0,
-    "benchmark": "HMMT Feb 2026",
-    "score": 1.14,
-    "samples": 33,
-    "protocol": "sandbox_free · Think 模式 · avg@32 · 33 题 · No-Think · midtrain step-22000"
-  },
-  {
-    "experiment": "NCP-Midtrain-Base (No-Think)",
-    "checkpoint": "midtrain-hf-22000",
-    "step": 0,
-    "benchmark": "HMMT Feb 25",
-    "score": 1.15,
-    "samples": 30,
-    "protocol": "sandbox_free · Think 模式 · avg@32 · 30 题 · No-Think · midtrain step-22000"
-  },
-  {
-    "experiment": "NCP-Midtrain-Base (No-Think)",
-    "checkpoint": "midtrain-hf-22000",
-    "step": 0,
-    "benchmark": "HMMT Nov 25",
-    "score": 1.77,
-    "samples": 30,
-    "protocol": "sandbox_free · Think 模式 · avg@32 · 30 题 · No-Think · midtrain step-22000"
-  },
-  {
-    "experiment": "NCP-Midtrain-Base (No-Think)",
-    "checkpoint": "midtrain-hf-22000",
-    "step": 0,
-    "benchmark": "IFBench",
-    "score": 24.67,
-    "samples": 300,
-    "protocol": "sandbox_free · Think 模式 · prompt_level_loose · 300 题 · No-Think · midtrain step-22000"
-  },
-  {
-    "experiment": "NCP-Midtrain-Base (No-Think)",
-    "checkpoint": "midtrain-hf-22000",
-    "step": 0,
-    "benchmark": "IFEval",
-    "score": 60.81,
-    "samples": 541,
-    "protocol": "sandbox_free · Think 模式 · prompt_level_strict · 541 题 · No-Think · midtrain step-22000"
-  },
-  {
-    "experiment": "NCP-Midtrain-Base (No-Think)",
-    "checkpoint": "midtrain-hf-22000",
-    "step": 0,
-    "benchmark": "IMO-AnswerBench",
-    "score": 2.5,
-    "samples": 400,
-    "protocol": "sandbox_free · Think 模式 · 400 题 · No-Think · midtrain step-22000"
-  },
-  {
-    "experiment": "NCP-Midtrain-Base (No-Think)",
-    "checkpoint": "midtrain-hf-22000",
-    "step": 0,
-    "benchmark": "IMO-ProofBench",
-    "score": 4.05,
-    "samples": 60,
-    "protocol": "sandbox_free · Think 模式 · score_0_1 · 60 题 · No-Think · midtrain step-22000"
-  },
-  {
-    "experiment": "NCP-Midtrain-Base (No-Think)",
-    "checkpoint": "midtrain-hf-22000",
-    "step": 0,
-    "benchmark": "LongBench v2",
-    "score": 29.82,
-    "samples": 503,
-    "protocol": "sandbox_free · Think 模式 · 503 题 · No-Think · midtrain step-22000"
-  },
-  {
-    "experiment": "NCP-Midtrain-Base (No-Think)",
-    "checkpoint": "midtrain-hf-22000",
-    "step": 0,
-    "benchmark": "MMLU-Pro",
-    "score": 54.32,
-    "samples": 12032,
-    "protocol": "sandbox_free · Think 模式 · 12,032 题 · No-Think · midtrain step-22000"
-  },
-  {
-    "experiment": "NCP-Midtrain-Base (No-Think)",
-    "checkpoint": "midtrain-hf-22000",
-    "step": 0,
-    "benchmark": "MMLU-Redux",
-    "score": 76.14,
-    "samples": 5330,
-    "protocol": "sandbox_free · Think 模式 · 5,330 题 · No-Think · midtrain step-22000"
-  },
-  {
-    "experiment": "NCP-Midtrain-Base (No-Think)",
-    "checkpoint": "midtrain-hf-22000",
-    "step": 0,
-    "benchmark": "RBench",
-    "score": 35.51,
-    "samples": 2188,
-    "protocol": "sandbox_free · Think 模式 · 2,188 题 · No-Think · midtrain step-22000"
-  },
-  {
-    "experiment": "NCP-Midtrain-Base (No-Think)",
-    "checkpoint": "midtrain-hf-22000",
-    "step": 0,
-    "benchmark": "SuperGPQA",
-    "score": 26.79,
-    "samples": 26529,
-    "protocol": "sandbox_free · Think 模式 · 26,529 题 · No-Think · midtrain step-22000"
-  },
-  {
-    "experiment": "Sage-SFT-v2-Reshuffled",
-    "checkpoint": "hf-1786",
-    "step": 1786,
-    "benchmark": "AA-LCR",
-    "score": 17.0,
-    "samples": 100,
-    "protocol": "sandbox_free · Think 模式 · 100 题"
-  },
-  {
-    "experiment": "Sage-SFT-v2-Reshuffled",
-    "checkpoint": "hf-1786",
-    "step": 1786,
-    "benchmark": "AA-briefcase v1.1",
-    "score": 2.08,
-    "samples": 4,
-    "protocol": "AgentCompass (mini_swe_agent) · Lite 4 题"
-  },
-  {
-    "experiment": "Sage-SFT-v2-Reshuffled",
-    "checkpoint": "hf-1786",
-    "step": 1786,
-    "benchmark": "AIME24/25/26",
-    "score": 33.65,
-    "samples": 30,
-    "protocol": "sandbox_free · Think 模式 · avg@32 · 30 题",
-    "variant": "AIME 2024"
-  },
-  {
-    "experiment": "Sage-SFT-v2-Reshuffled",
-    "checkpoint": "hf-1786",
-    "step": 1786,
-    "benchmark": "AIME24/25/26",
-    "score": 27.92,
-    "samples": 30,
-    "protocol": "sandbox_free · Think 模式 · avg@32 · 30 题",
-    "variant": "AIME 2025"
-  },
-  {
-    "experiment": "Sage-SFT-v2-Reshuffled",
-    "checkpoint": "hf-1786",
-    "step": 1786,
-    "benchmark": "AIME24/25/26",
-    "score": 33.02,
-    "samples": 30,
-    "protocol": "sandbox_free · Think 模式 · avg@32 · 30 题",
-    "variant": "AIME 2026"
-  },
-  {
-    "experiment": "Sage-SFT-v2-Reshuffled",
-    "checkpoint": "hf-1786",
-    "step": 1786,
-    "benchmark": "C-Eval",
-    "score": 77.71,
-    "samples": 1346,
-    "protocol": "sandbox_free · Think 模式 · 1,346 题"
-  },
-  {
-    "experiment": "Sage-SFT-v2-Reshuffled",
-    "checkpoint": "hf-1786",
-    "step": 1786,
-    "benchmark": "DeepSearchQA",
-    "score": 5.0,
-    "samples": 100,
-    "protocol": "AgentCompass (naive_search_agent) · compact100 · 100 题"
-  },
-  {
-    "experiment": "Sage-SFT-v2-Reshuffled",
-    "checkpoint": "hf-1786",
-    "step": 1786,
-    "benchmark": "GPQA Diamond",
-    "score": 37.37,
-    "samples": 198,
-    "protocol": "sandbox_free · Think 模式 · 198 题"
-  },
-  {
-    "experiment": "Sage-SFT-v2-Reshuffled",
-    "checkpoint": "hf-1786",
-    "step": 1786,
-    "benchmark": "GraphWalks 128k",
-    "score": 30.33,
-    "samples": 750,
-    "protocol": "sandbox_free · Think 模式 · F1 · 750 题"
-  },
-  {
-    "experiment": "Sage-SFT-v2-Reshuffled",
-    "checkpoint": "hf-1786",
-    "step": 1786,
-    "benchmark": "HMMT Feb 2026",
-    "score": 15.06,
-    "samples": 33,
-    "protocol": "sandbox_free · Think 模式 · avg@32 · 33 题"
-  },
-  {
-    "experiment": "Sage-SFT-v2-Reshuffled",
-    "checkpoint": "hf-1786",
-    "step": 1786,
-    "benchmark": "HMMT Feb 25",
-    "score": 13.02,
-    "samples": 30,
-    "protocol": "sandbox_free · Think 模式 · avg@32 · 30 题"
-  },
-  {
-    "experiment": "Sage-SFT-v2-Reshuffled",
-    "checkpoint": "hf-1786",
-    "step": 1786,
-    "benchmark": "HMMT Nov 25",
-    "score": 14.48,
-    "samples": 30,
-    "protocol": "sandbox_free · Think 模式 · avg@32 · 30 题"
-  },
-  {
-    "experiment": "Sage-SFT-v2-Reshuffled",
-    "checkpoint": "hf-1786",
-    "step": 1786,
-    "benchmark": "IFBench",
-    "score": 18.0,
-    "samples": 300,
-    "protocol": "sandbox_free · Think 模式 · prompt_level_loose · 300 题"
-  },
-  {
-    "experiment": "Sage-SFT-v2-Reshuffled",
-    "checkpoint": "hf-1786",
-    "step": 1786,
-    "benchmark": "IFEval",
-    "score": 37.34,
-    "samples": 541,
-    "protocol": "sandbox_free · Think 模式 · prompt_level_strict · 541 题"
-  },
-  {
-    "experiment": "Sage-SFT-v2-Reshuffled",
-    "checkpoint": "hf-1786",
-    "step": 1786,
-    "benchmark": "IMO-AnswerBench",
-    "score": 4.0,
-    "samples": 400,
-    "protocol": "sandbox_free · Think 模式 · 400 题"
-  },
-  {
-    "experiment": "Sage-SFT-v2-Reshuffled",
-    "checkpoint": "hf-1786",
-    "step": 1786,
-    "benchmark": "IMO-ProofBench",
-    "score": 7.14,
-    "samples": 60,
-    "protocol": "sandbox_free · Think 模式 · score_0_1 · 60 题"
-  },
-  {
-    "experiment": "Sage-SFT-v2-Reshuffled",
-    "checkpoint": "hf-1786",
-    "step": 1786,
-    "benchmark": "LongBench v2",
-    "score": 20.08,
-    "samples": 503,
-    "protocol": "sandbox_free · Think 模式 · 503 题"
-  },
-  {
-    "experiment": "Sage-SFT-v2-Reshuffled",
-    "checkpoint": "hf-1786",
-    "step": 1786,
-    "benchmark": "MMLU-Pro",
-    "score": 61.05,
-    "samples": 12032,
-    "protocol": "sandbox_free · Think 模式 · 12,032 题"
-  },
-  {
-    "experiment": "Sage-SFT-v2-Reshuffled",
-    "checkpoint": "hf-1786",
-    "step": 1786,
-    "benchmark": "MMLU-Redux",
-    "score": 80.69,
-    "samples": 5330,
-    "protocol": "sandbox_free · Think 模式 · 5,330 题"
-  },
-  {
-    "experiment": "Sage-SFT-v2-Reshuffled",
-    "checkpoint": "hf-1786",
-    "step": 1786,
-    "benchmark": "Multi-IF",
-    "score": 24.98,
-    "samples": 4501,
-    "protocol": "sandbox_free · Think 模式 · overall · 4,501 题"
-  },
-  {
-    "experiment": "Sage-SFT-v2-Reshuffled",
-    "checkpoint": "hf-1786",
-    "step": 1786,
-    "benchmark": "MultiChallenge",
-    "score": 18.05,
-    "samples": 266,
-    "protocol": "sandbox_free · Think 模式 · 266 题"
-  },
-  {
-    "experiment": "Sage-SFT-v2-Reshuffled",
-    "checkpoint": "hf-1786",
-    "step": 1786,
-    "benchmark": "RBench",
-    "score": 33.59,
-    "samples": 2188,
-    "protocol": "sandbox_free · Think 模式 · 2,188 题"
-  },
-  {
-    "experiment": "Sage-SFT-v2-Reshuffled",
-    "checkpoint": "hf-1786",
-    "step": 1786,
-    "benchmark": "SWE-Bench Pro Verified",
-    "score": 14.17,
-    "samples": 120,
-    "protocol": "AgentCompass (mini_swe_agent) · 分层 120 题"
-  },
-  {
-    "experiment": "Sage-SFT-v2-Reshuffled",
-    "checkpoint": "hf-1786",
-    "step": 1786,
-    "benchmark": "SciCode",
-    "score": 6.51,
-    "samples": 80,
-    "protocol": "AgentCompass (scicode_tool_use) · subproblem_correctness · 80 题 / 338 子题"
-  }
-]
+{
+  "updated_at": "2026-12-10T22:05:00+08:00",
+  "records": [
+    {
+      "experiment": "NCP-Midtrain-Base",
+      "checkpoint": "midtrain-hf-22000",
+      "step": 0,
+      "benchmark": "AA-LCR",
+      "score": 6.0,
+      "samples": 100,
+      "protocol": "sandbox_free · Think 模式 · 100 题 · midtrain step-22000"
+    },
+    {
+      "experiment": "NCP-Midtrain-Base",
+      "checkpoint": "midtrain-hf-22000",
+      "step": 0,
+      "benchmark": "AIME24/25/26",
+      "score": 40.83,
+      "samples": 30,
+      "protocol": "sandbox_free · Think 模式 · avg@32 · 30 题 · midtrain step-22000",
+      "variant": "AIME 2024"
+    },
+    {
+      "experiment": "NCP-Midtrain-Base",
+      "checkpoint": "midtrain-hf-22000",
+      "step": 0,
+      "benchmark": "AIME24/25/26",
+      "score": 35.83,
+      "samples": 30,
+      "protocol": "sandbox_free · Think 模式 · avg@32 · 30 题 · midtrain step-22000",
+      "variant": "AIME 2025"
+    },
+    {
+      "experiment": "NCP-Midtrain-Base",
+      "checkpoint": "midtrain-hf-22000",
+      "step": 0,
+      "benchmark": "AIME24/25/26",
+      "score": 35.62,
+      "samples": 30,
+      "protocol": "sandbox_free · Think 模式 · avg@32 · 30 题 · midtrain step-22000",
+      "variant": "AIME 2026"
+    },
+    {
+      "experiment": "NCP-Midtrain-Base",
+      "checkpoint": "midtrain-hf-22000",
+      "step": 0,
+      "benchmark": "C-Eval",
+      "score": 74.07,
+      "samples": 1346,
+      "protocol": "sandbox_free · Think 模式 · 1,346 题 · midtrain step-22000"
+    },
+    {
+      "experiment": "NCP-Midtrain-Base",
+      "checkpoint": "midtrain-hf-22000",
+      "step": 0,
+      "benchmark": "DeepSearchQA",
+      "score": 2.0,
+      "samples": 100,
+      "protocol": "AgentCompass (naive_search_agent) · compact100 · 100 题 · midtrain step-22000"
+    },
+    {
+      "experiment": "NCP-Midtrain-Base",
+      "checkpoint": "midtrain-hf-22000",
+      "step": 0,
+      "benchmark": "GPQA Diamond",
+      "score": 44.95,
+      "samples": 198,
+      "protocol": "sandbox_free · Think 模式 · 198 题 · midtrain step-22000"
+    },
+    {
+      "experiment": "NCP-Midtrain-Base",
+      "checkpoint": "midtrain-hf-22000",
+      "step": 0,
+      "benchmark": "GraphWalks 128k",
+      "score": 35.97,
+      "samples": 750,
+      "protocol": "sandbox_free · Think 模式 · F1 · 750 题 · midtrain step-22000"
+    },
+    {
+      "experiment": "NCP-Midtrain-Base",
+      "checkpoint": "midtrain-hf-22000",
+      "step": 0,
+      "benchmark": "HMMT Feb 2026",
+      "score": 21.31,
+      "samples": 33,
+      "protocol": "sandbox_free · Think 模式 · avg@32 · 33 题 · midtrain step-22000"
+    },
+    {
+      "experiment": "NCP-Midtrain-Base",
+      "checkpoint": "midtrain-hf-22000",
+      "step": 0,
+      "benchmark": "HMMT Feb 25",
+      "score": 18.96,
+      "samples": 30,
+      "protocol": "sandbox_free · Think 模式 · avg@32 · 30 题 · midtrain step-22000"
+    },
+    {
+      "experiment": "NCP-Midtrain-Base",
+      "checkpoint": "midtrain-hf-22000",
+      "step": 0,
+      "benchmark": "HMMT Nov 25",
+      "score": 23.75,
+      "samples": 30,
+      "protocol": "sandbox_free · Think 模式 · avg@32 · 30 题 · midtrain step-22000"
+    },
+    {
+      "experiment": "NCP-Midtrain-Base",
+      "checkpoint": "midtrain-hf-22000",
+      "step": 0,
+      "benchmark": "IFBench",
+      "score": 20.0,
+      "samples": 300,
+      "protocol": "sandbox_free · Think 模式 · prompt_level_loose · 300 题 · midtrain step-22000"
+    },
+    {
+      "experiment": "NCP-Midtrain-Base",
+      "checkpoint": "midtrain-hf-22000",
+      "step": 0,
+      "benchmark": "IFEval",
+      "score": 40.85,
+      "samples": 541,
+      "protocol": "sandbox_free · Think 模式 · prompt_level_strict · 541 题 · midtrain step-22000"
+    },
+    {
+      "experiment": "NCP-Midtrain-Base",
+      "checkpoint": "midtrain-hf-22000",
+      "step": 0,
+      "benchmark": "IMO-AnswerBench",
+      "score": 21.0,
+      "samples": 400,
+      "protocol": "sandbox_free · Think 模式 · 400 题 · midtrain step-22000"
+    },
+    {
+      "experiment": "NCP-Midtrain-Base",
+      "checkpoint": "midtrain-hf-22000",
+      "step": 0,
+      "benchmark": "IMO-ProofBench",
+      "score": 12.38,
+      "samples": 60,
+      "protocol": "sandbox_free · Think 模式 · score_0_1 · 60 题 · midtrain step-22000"
+    },
+    {
+      "experiment": "NCP-Midtrain-Base",
+      "checkpoint": "midtrain-hf-22000",
+      "step": 0,
+      "benchmark": "LongBench v2",
+      "score": 18.09,
+      "samples": 503,
+      "protocol": "sandbox_free · Think 模式 · 503 题 · midtrain step-22000"
+    },
+    {
+      "experiment": "NCP-Midtrain-Base",
+      "checkpoint": "midtrain-hf-22000",
+      "step": 0,
+      "benchmark": "MMLU-Pro",
+      "score": 63.41,
+      "samples": 12032,
+      "protocol": "sandbox_free · Think 模式 · 12,032 题 · midtrain step-22000"
+    },
+    {
+      "experiment": "NCP-Midtrain-Base",
+      "checkpoint": "midtrain-hf-22000",
+      "step": 0,
+      "benchmark": "MMLU-Redux",
+      "score": 77.69,
+      "samples": 5330,
+      "protocol": "sandbox_free · Think 模式 · 5,330 题 · midtrain step-22000"
+    },
+    {
+      "experiment": "NCP-Midtrain-Base",
+      "checkpoint": "midtrain-hf-22000",
+      "step": 0,
+      "benchmark": "Multi-IF",
+      "score": 24.06,
+      "samples": 4501,
+      "protocol": "sandbox_free · Think 模式 · overall · 4,501 题 · midtrain step-22000"
+    },
+    {
+      "experiment": "NCP-Midtrain-Base",
+      "checkpoint": "midtrain-hf-22000",
+      "step": 0,
+      "benchmark": "MultiChallenge",
+      "score": 16.17,
+      "samples": 266,
+      "protocol": "sandbox_free · Think 模式 · 266 题 · midtrain step-22000"
+    },
+    {
+      "experiment": "NCP-Midtrain-Base",
+      "checkpoint": "midtrain-hf-22000",
+      "step": 0,
+      "benchmark": "RBench",
+      "score": 42.82,
+      "samples": 2188,
+      "protocol": "sandbox_free · Think 模式 · 2,188 题 · midtrain step-22000"
+    },
+    {
+      "experiment": "NCP-Midtrain-Base",
+      "checkpoint": "midtrain-hf-22000",
+      "step": 0,
+      "benchmark": "SWE-Bench Pro Verified",
+      "score": 19.17,
+      "samples": 120,
+      "protocol": "AgentCompass (mini_swe_agent) · 分层 120 题 · midtrain step-22000"
+    },
+    {
+      "experiment": "NCP-Midtrain-Base",
+      "checkpoint": "midtrain-hf-22000",
+      "step": 0,
+      "benchmark": "SciCode",
+      "score": 9.17,
+      "samples": 80,
+      "protocol": "AgentCompass (scicode_tool_use) · subproblem_correctness · 80 题 / 338 子题 · midtrain step-22000"
+    },
+    {
+      "experiment": "NCP-Midtrain-Base",
+      "checkpoint": "midtrain-hf-22000",
+      "step": 0,
+      "benchmark": "SuperGPQA",
+      "score": 36.85,
+      "samples": 26529,
+      "protocol": "sandbox_free · Think 模式 · 26,529 题 · midtrain step-22000"
+    },
+    {
+      "experiment": "NCP-Midtrain-Base (No-Think)",
+      "checkpoint": "midtrain-hf-22000",
+      "step": 0,
+      "benchmark": "AA-LCR",
+      "score": 8.0,
+      "samples": 100,
+      "protocol": "sandbox_free · Think 模式 · 100 题 · No-Think · midtrain step-22000"
+    },
+    {
+      "experiment": "NCP-Midtrain-Base (No-Think)",
+      "checkpoint": "midtrain-hf-22000",
+      "step": 0,
+      "benchmark": "AIME24/25/26",
+      "score": 5.0,
+      "samples": 30,
+      "protocol": "sandbox_free · Think 模式 · avg@32 · 30 题 · No-Think · midtrain step-22000",
+      "variant": "AIME 2024"
+    },
+    {
+      "experiment": "NCP-Midtrain-Base (No-Think)",
+      "checkpoint": "midtrain-hf-22000",
+      "step": 0,
+      "benchmark": "AIME24/25/26",
+      "score": 4.06,
+      "samples": 30,
+      "protocol": "sandbox_free · Think 模式 · avg@32 · 30 题 · No-Think · midtrain step-22000",
+      "variant": "AIME 2025"
+    },
+    {
+      "experiment": "NCP-Midtrain-Base (No-Think)",
+      "checkpoint": "midtrain-hf-22000",
+      "step": 0,
+      "benchmark": "AIME24/25/26",
+      "score": 3.65,
+      "samples": 30,
+      "protocol": "sandbox_free · Think 模式 · avg@32 · 30 题 · No-Think · midtrain step-22000",
+      "variant": "AIME 2026"
+    },
+    {
+      "experiment": "NCP-Midtrain-Base (No-Think)",
+      "checkpoint": "midtrain-hf-22000",
+      "step": 0,
+      "benchmark": "C-Eval",
+      "score": 69.47,
+      "samples": 1346,
+      "protocol": "sandbox_free · Think 模式 · 1,346 题 · No-Think · midtrain step-22000"
+    },
+    {
+      "experiment": "NCP-Midtrain-Base (No-Think)",
+      "checkpoint": "midtrain-hf-22000",
+      "step": 0,
+      "benchmark": "GPQA Diamond",
+      "score": 32.32,
+      "samples": 198,
+      "protocol": "sandbox_free · Think 模式 · 198 题 · No-Think · midtrain step-22000"
+    },
+    {
+      "experiment": "NCP-Midtrain-Base (No-Think)",
+      "checkpoint": "midtrain-hf-22000",
+      "step": 0,
+      "benchmark": "HMMT Feb 2026",
+      "score": 1.14,
+      "samples": 33,
+      "protocol": "sandbox_free · Think 模式 · avg@32 · 33 题 · No-Think · midtrain step-22000"
+    },
+    {
+      "experiment": "NCP-Midtrain-Base (No-Think)",
+      "checkpoint": "midtrain-hf-22000",
+      "step": 0,
+      "benchmark": "HMMT Feb 25",
+      "score": 1.15,
+      "samples": 30,
+      "protocol": "sandbox_free · Think 模式 · avg@32 · 30 题 · No-Think · midtrain step-22000"
+    },
+    {
+      "experiment": "NCP-Midtrain-Base (No-Think)",
+      "checkpoint": "midtrain-hf-22000",
+      "step": 0,
+      "benchmark": "HMMT Nov 25",
+      "score": 1.77,
+      "samples": 30,
+      "protocol": "sandbox_free · Think 模式 · avg@32 · 30 题 · No-Think · midtrain step-22000"
+    },
+    {
+      "experiment": "NCP-Midtrain-Base (No-Think)",
+      "checkpoint": "midtrain-hf-22000",
+      "step": 0,
+      "benchmark": "IFBench",
+      "score": 24.67,
+      "samples": 300,
+      "protocol": "sandbox_free · Think 模式 · prompt_level_loose · 300 题 · No-Think · midtrain step-22000"
+    },
+    {
+      "experiment": "NCP-Midtrain-Base (No-Think)",
+      "checkpoint": "midtrain-hf-22000",
+      "step": 0,
+      "benchmark": "IFEval",
+      "score": 60.81,
+      "samples": 541,
+      "protocol": "sandbox_free · Think 模式 · prompt_level_strict · 541 题 · No-Think · midtrain step-22000"
+    },
+    {
+      "experiment": "NCP-Midtrain-Base (No-Think)",
+      "checkpoint": "midtrain-hf-22000",
+      "step": 0,
+      "benchmark": "IMO-AnswerBench",
+      "score": 2.5,
+      "samples": 400,
+      "protocol": "sandbox_free · Think 模式 · 400 题 · No-Think · midtrain step-22000"
+    },
+    {
+      "experiment": "NCP-Midtrain-Base (No-Think)",
+      "checkpoint": "midtrain-hf-22000",
+      "step": 0,
+      "benchmark": "IMO-ProofBench",
+      "score": 4.05,
+      "samples": 60,
+      "protocol": "sandbox_free · Think 模式 · score_0_1 · 60 题 · No-Think · midtrain step-22000"
+    },
+    {
+      "experiment": "NCP-Midtrain-Base (No-Think)",
+      "checkpoint": "midtrain-hf-22000",
+      "step": 0,
+      "benchmark": "LongBench v2",
+      "score": 29.82,
+      "samples": 503,
+      "protocol": "sandbox_free · Think 模式 · 503 题 · No-Think · midtrain step-22000"
+    },
+    {
+      "experiment": "NCP-Midtrain-Base (No-Think)",
+      "checkpoint": "midtrain-hf-22000",
+      "step": 0,
+      "benchmark": "MMLU-Pro",
+      "score": 54.32,
+      "samples": 12032,
+      "protocol": "sandbox_free · Think 模式 · 12,032 题 · No-Think · midtrain step-22000"
+    },
+    {
+      "experiment": "NCP-Midtrain-Base (No-Think)",
+      "checkpoint": "midtrain-hf-22000",
+      "step": 0,
+      "benchmark": "MMLU-Redux",
+      "score": 76.14,
+      "samples": 5330,
+      "protocol": "sandbox_free · Think 模式 · 5,330 题 · No-Think · midtrain step-22000"
+    },
+    {
+      "experiment": "NCP-Midtrain-Base (No-Think)",
+      "checkpoint": "midtrain-hf-22000",
+      "step": 0,
+      "benchmark": "RBench",
+      "score": 35.51,
+      "samples": 2188,
+      "protocol": "sandbox_free · Think 模式 · 2,188 题 · No-Think · midtrain step-22000"
+    },
+    {
+      "experiment": "NCP-Midtrain-Base (No-Think)",
+      "checkpoint": "midtrain-hf-22000",
+      "step": 0,
+      "benchmark": "SuperGPQA",
+      "score": 26.79,
+      "samples": 26529,
+      "protocol": "sandbox_free · Think 模式 · 26,529 题 · No-Think · midtrain step-22000"
+    },
+    {
+      "experiment": "Sage-SFT-v2-Reshuffled",
+      "checkpoint": "hf-1786",
+      "step": 1786,
+      "benchmark": "AA-LCR",
+      "score": 17.0,
+      "samples": 100,
+      "protocol": "sandbox_free · Think 模式 · 100 题"
+    },
+    {
+      "experiment": "Sage-SFT-v2-Reshuffled",
+      "checkpoint": "hf-1786",
+      "step": 1786,
+      "benchmark": "AIME24/25/26",
+      "score": 33.65,
+      "samples": 30,
+      "protocol": "sandbox_free · Think 模式 · avg@32 · 30 题",
+      "variant": "AIME 2024"
+    },
+    {
+      "experiment": "Sage-SFT-v2-Reshuffled",
+      "checkpoint": "hf-1786",
+      "step": 1786,
+      "benchmark": "AIME24/25/26",
+      "score": 27.92,
+      "samples": 30,
+      "protocol": "sandbox_free · Think 模式 · avg@32 · 30 题",
+      "variant": "AIME 2025"
+    },
+    {
+      "experiment": "Sage-SFT-v2-Reshuffled",
+      "checkpoint": "hf-1786",
+      "step": 1786,
+      "benchmark": "AIME24/25/26",
+      "score": 33.02,
+      "samples": 30,
+      "protocol": "sandbox_free · Think 模式 · avg@32 · 30 题",
+      "variant": "AIME 2026"
+    },
+    {
+      "experiment": "Sage-SFT-v2-Reshuffled",
+      "checkpoint": "hf-1786",
+      "step": 1786,
+      "benchmark": "C-Eval",
+      "score": 77.71,
+      "samples": 1346,
+      "protocol": "sandbox_free · Think 模式 · 1,346 题"
+    },
+    {
+      "experiment": "Sage-SFT-v2-Reshuffled",
+      "checkpoint": "hf-1786",
+      "step": 1786,
+      "benchmark": "DeepSearchQA",
+      "score": 5.0,
+      "samples": 100,
+      "protocol": "AgentCompass (naive_search_agent) · compact100 · 100 题"
+    },
+    {
+      "experiment": "Sage-SFT-v2-Reshuffled",
+      "checkpoint": "hf-1786",
+      "step": 1786,
+      "benchmark": "GPQA Diamond",
+      "score": 37.37,
+      "samples": 198,
+      "protocol": "sandbox_free · Think 模式 · 198 题"
+    },
+    {
+      "experiment": "Sage-SFT-v2-Reshuffled",
+      "checkpoint": "hf-1786",
+      "step": 1786,
+      "benchmark": "GraphWalks 128k",
+      "score": 30.33,
+      "samples": 750,
+      "protocol": "sandbox_free · Think 模式 · F1 · 750 题"
+    },
+    {
+      "experiment": "Sage-SFT-v2-Reshuffled",
+      "checkpoint": "hf-1786",
+      "step": 1786,
+      "benchmark": "HMMT Feb 2026",
+      "score": 15.06,
+      "samples": 33,
+      "protocol": "sandbox_free · Think 模式 · avg@32 · 33 题"
+    },
+    {
+      "experiment": "Sage-SFT-v2-Reshuffled",
+      "checkpoint": "hf-1786",
+      "step": 1786,
+      "benchmark": "HMMT Feb 25",
+      "score": 13.02,
+      "samples": 30,
+      "protocol": "sandbox_free · Think 模式 · avg@32 · 30 题"
+    },
+    {
+      "experiment": "Sage-SFT-v2-Reshuffled",
+      "checkpoint": "hf-1786",
+      "step": 1786,
+      "benchmark": "HMMT Nov 25",
+      "score": 14.48,
+      "samples": 30,
+      "protocol": "sandbox_free · Think 模式 · avg@32 · 30 题"
+    },
+    {
+      "experiment": "Sage-SFT-v2-Reshuffled",
+      "checkpoint": "hf-1786",
+      "step": 1786,
+      "benchmark": "IFBench",
+      "score": 18.0,
+      "samples": 300,
+      "protocol": "sandbox_free · Think 模式 · prompt_level_loose · 300 题"
+    },
+    {
+      "experiment": "Sage-SFT-v2-Reshuffled",
+      "checkpoint": "hf-1786",
+      "step": 1786,
+      "benchmark": "IFEval",
+      "score": 37.34,
+      "samples": 541,
+      "protocol": "sandbox_free · Think 模式 · prompt_level_strict · 541 题"
+    },
+    {
+      "experiment": "Sage-SFT-v2-Reshuffled",
+      "checkpoint": "hf-1786",
+      "step": 1786,
+      "benchmark": "IMO-AnswerBench",
+      "score": 4.0,
+      "samples": 400,
+      "protocol": "sandbox_free · Think 模式 · 400 题"
+    },
+    {
+      "experiment": "Sage-SFT-v2-Reshuffled",
+      "checkpoint": "hf-1786",
+      "step": 1786,
+      "benchmark": "IMO-ProofBench",
+      "score": 7.14,
+      "samples": 60,
+      "protocol": "sandbox_free · Think 模式 · score_0_1 · 60 题"
+    },
+    {
+      "experiment": "Sage-SFT-v2-Reshuffled",
+      "checkpoint": "hf-1786",
+      "step": 1786,
+      "benchmark": "LongBench v2",
+      "score": 20.08,
+      "samples": 503,
+      "protocol": "sandbox_free · Think 模式 · 503 题"
+    },
+    {
+      "experiment": "Sage-SFT-v2-Reshuffled",
+      "checkpoint": "hf-1786",
+      "step": 1786,
+      "benchmark": "MMLU-Pro",
+      "score": 61.05,
+      "samples": 12032,
+      "protocol": "sandbox_free · Think 模式 · 12,032 题"
+    },
+    {
+      "experiment": "Sage-SFT-v2-Reshuffled",
+      "checkpoint": "hf-1786",
+      "step": 1786,
+      "benchmark": "MMLU-Redux",
+      "score": 80.69,
+      "samples": 5330,
+      "protocol": "sandbox_free · Think 模式 · 5,330 题"
+    },
+    {
+      "experiment": "Sage-SFT-v2-Reshuffled",
+      "checkpoint": "hf-1786",
+      "step": 1786,
+      "benchmark": "Multi-IF",
+      "score": 24.98,
+      "samples": 4501,
+      "protocol": "sandbox_free · Think 模式 · overall · 4,501 题"
+    },
+    {
+      "experiment": "Sage-SFT-v2-Reshuffled",
+      "checkpoint": "hf-1786",
+      "step": 1786,
+      "benchmark": "MultiChallenge",
+      "score": 18.05,
+      "samples": 266,
+      "protocol": "sandbox_free · Think 模式 · 266 题"
+    },
+    {
+      "experiment": "Sage-SFT-v2-Reshuffled",
+      "checkpoint": "hf-1786",
+      "step": 1786,
+      "benchmark": "RBench",
+      "score": 33.59,
+      "samples": 2188,
+      "protocol": "sandbox_free · Think 模式 · 2,188 题"
+    },
+    {
+      "experiment": "Sage-SFT-v2-Reshuffled",
+      "checkpoint": "hf-1786",
+      "step": 1786,
+      "benchmark": "SWE-Bench Pro Verified",
+      "score": 14.17,
+      "samples": 120,
+      "protocol": "AgentCompass (mini_swe_agent) · 分层 120 题"
+    },
+    {
+      "experiment": "Sage-SFT-v2-Reshuffled",
+      "checkpoint": "hf-1786",
+      "step": 1786,
+      "benchmark": "SciCode",
+      "score": 6.51,
+      "samples": 80,
+      "protocol": "AgentCompass (scicode_tool_use) · subproblem_correctness · 80 题 / 338 子题"
+    }
+  ]
+}

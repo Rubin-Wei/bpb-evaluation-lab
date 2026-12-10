@@ -5,75 +5,219 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <title>后训练评测 · 下游看板</title>
-  <link rel="stylesheet" href="./posttrain/dashboard.css?v=4">
-  <script src="./posttrain/dashboard.js?v=4" defer></script>
+  <link rel="stylesheet" href="./posttrain/dashboard.css?v=5">
+  <script src="./posttrain/dashboard.js?v=5" defer></script>
 </head>
 <body>
   <header class="site-header">
-    <nav class="header-content" aria-label="看板导航">
-      <a id="back" class="back" href="./">← 下游看板</a>
-      <a href="https://github.com/Rubin-Wei/bpb-evaluation-lab/blob/master/posttrain/METHODOLOGY.md" target="_blank" rel="noopener noreferrer">评测口径 ↗</a>
-    </nav>
+    <div class="header-content">
+      <div class="header-left">
+        <a id="brand-link" class="brand" href="./">
+          <span class="brand-icon" aria-hidden="true"></span>
+          <span>下游看板</span>
+        </a>
+        <nav class="top-nav" aria-label="看板导航">
+          <a href="#overview" data-route="#overview">BPB</a>
+          <a href="#formal" data-route="#formal">预训练评测</a>
+          <a href="#midtrain" data-route="#midtrain">中训练评测</a>
+          <a href="#posttrain" data-route="#posttrain" class="is-active" aria-current="page">后训练评测</a>
+          <a href="#contamination" data-route="#contamination">评测集污染分析</a>
+          <a href="#pretraining" data-route="#pretraining">预训练数据集分类情况</a>
+        </nav>
+      </div>
+      <div class="header-right">
+        <span class="site-meta">同一站点 · 持续更新</span>
+        <a class="methodology-link" href="https://github.com/Rubin-Wei/bpb-evaluation-lab/blob/master/posttrain/METHODOLOGY.md" target="_blank" rel="noopener noreferrer">评测口径 ↗</a>
+      </div>
+    </div>
   </header>
+
   <main class="dashboard">
-    <div class="page-heading">
-      <h1>后训练评测</h1>
-      <p>按训练 step 查看每项基准的 checkpoint 成绩及官方基线。</p>
+    <section class="hero">
+      <div class="hero-main">
+        <p class="eyebrow">POSTTRAINING / DOWNSTREAM</p>
+        <h1>后训练评测</h1>
+        <p class="hero-subtitle">从知识推理、指令遵循到代码工程与 Agent 能力，沿训练过程对照官方与自有基线观察模型能力。</p>
+      </div>
+      <div class="sync-status">
+        <p class="sync-badge"><span class="sync-dot" aria-hidden="true"></span>自动同步</p>
+        <p class="sync-detail">评测期间每 30 分钟上传 · 每 2 分钟检查网页更新</p>
+        <p class="sync-time">数据更新于 <span id="data-updated-at">—</span></p>
+      </div>
+    </section>
+
+    <section id="kpi-strip" class="kpi-strip" aria-label="评测概览">
+      <div class="kpi-card">
+        <p class="kpi-label">正式基准</p>
+        <p class="kpi-value"><strong id="kpi-bench-count">53</strong> <span>项</span></p>
+        <p id="kpi-bench-note" class="kpi-note">56 个评测口径 · AIME/HLE 拆项展示</p>
+      </div>
+      <div class="kpi-card">
+        <p class="kpi-label">完整结果记录</p>
+        <p class="kpi-value"><strong id="kpi-filled-count">—</strong> <span id="kpi-total-cells">/ —</span></p>
+        <p class="kpi-note">checkpoint / 基线 × benchmark</p>
+      </div>
+      <div class="kpi-card">
+        <p class="kpi-label">能力领域</p>
+        <p class="kpi-value"><strong id="kpi-cat-count">4</strong> <span>类</span></p>
+        <p class="kpi-note">按 benchmark 能力归类</p>
+      </div>
+      <div class="kpi-card">
+        <p class="kpi-label">基线对照</p>
+        <p class="kpi-value"><strong id="kpi-baseline-count">4</strong> <span>组</span></p>
+        <p class="kpi-note">2 组官方模型卡 + 2 组自有自测</p>
+      </div>
+    </section>
+
+    <div class="tab-bar" role="tablist" aria-label="后训练看板视图">
+      <button id="tab-matrix" class="tab-button is-active" type="button" role="tab" aria-selected="true" aria-controls="panel-matrix">成绩矩阵</button>
+      <button id="tab-trends" class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="panel-trends">单项趋势与对照</button>
+      <button id="tab-protocol" class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="panel-protocol">评测协议</button>
     </div>
 
-    <p id="load-status" class="panel" role="status">正在加载基准数据…</p>
-    <div id="content" class="workspace" hidden>
-      <aside class="sidebar" aria-label="图表系列">
-        <section class="panel" aria-labelledby="experiment-heading">
-          <h2 id="experiment-heading">训练实验</h2>
-          <div class="import-actions">
-            <button id="import-checkpoints" type="button">导入 checkpoint</button>
-            <input id="checkpoint-file" type="file" accept=".json,application/json" hidden>
-            <button id="clear-checkpoints" class="text-button" type="button" hidden>清空</button>
+    <p id="load-status" class="panel load-panel" role="status">正在加载后训练基准与评测数据…</p>
+
+    <div id="workspace" hidden>
+      <!-- Tab 1: 成绩矩阵 -->
+      <section id="panel-matrix" class="tab-panel" role="tabpanel" aria-labelledby="tab-matrix">
+        <p class="matrix-intro">
+          只展示完整题集、成功退出并通过结果校验的成绩。未完成项保留状态，不填零。Avg 按可换算成百分制的主指标基准等权平均，分母为已完成且有有效主分的项数（零分计入）。AIME（2024/2025/2026）与 HLE（AA-HLE-Diamond / 无工具）按独立行拆项展示。表格 Overall Avg 按完整范围计算，不随搜索或状态筛选变化；完成范围不同的模型均分仅供参考。
+        </p>
+
+        <div id="matrix-categories" class="category-pills" role="group" aria-label="按能力领域筛选"></div>
+
+        <div class="matrix-toolbar panel">
+          <div class="toolbar-fields">
+            <label>
+              <span>搜索 benchmark</span>
+              <input id="matrix-search" type="search" placeholder="如 GPQA、MMLU、SWE-bench、MBPP+" autocomplete="off">
+            </label>
+            <label>
+              <span>模型类型</span>
+              <select id="matrix-model-type">
+                <option value="all">全部模型与基线</option>
+                <option value="ncp_official">NCP + 官方模型卡</option>
+                <option value="ncp_self">NCP + 自有自测基线</option>
+                <option value="ncp">仅 NCP Checkpoint</option>
+                <option value="official">仅官方模型卡</option>
+                <option value="self">仅自有自测基线</option>
+              </select>
+            </label>
+            <label>
+              <span>结果状态</span>
+              <select id="matrix-status">
+                <option value="all">全部状态</option>
+                <option value="scored">仅看已有成绩</option>
+                <option value="checkpoint">已有 NCP Checkpoint 成绩</option>
+                <option value="official">官方模型卡有分</option>
+                <option value="self">自有自测基线有分</option>
+                <option value="missing">暂无任何成绩</option>
+              </select>
+            </label>
           </div>
-          <p id="checkpoint-status" class="checkpoint-status" role="status">暂无 checkpoint 成绩。</p>
-          <div id="experiment-filters" class="series-list"></div>
-          <a class="format-link" href="https://github.com/Rubin-Wei/bpb-evaluation-lab#导入-checkpoint-成绩" target="_blank" rel="noopener noreferrer">查看 JSON 格式 ↗</a>
-        </section>
-
-        <section class="panel" aria-labelledby="self-baseline-heading">
-          <h2 id="self-baseline-heading">自有基线</h2>
-          <div id="self-baseline-filters" class="series-list"></div>
-        </section>
-
-        <section class="panel" aria-labelledby="baseline-heading">
-          <h2 id="baseline-heading">官方基线</h2>
-          <div id="baseline-filters" class="series-list"></div>
-        </section>
-      </aside>
-
-      <section class="explorer" aria-labelledby="explorer-heading">
-        <div class="explorer-heading">
-          <h2 id="explorer-heading">逐项看能力</h2>
-          <p id="match-count" role="status"></p>
+          <div class="toolbar-actions">
+            <button id="import-checkpoints" class="btn-secondary" type="button">导入本地 JSON</button>
+            <input id="checkpoint-file" type="file" accept=".json,application/json" hidden>
+            <button id="reset-checkpoints" class="btn-ghost" type="button" hidden>恢复线上数据</button>
+            <button id="export-csv" class="btn-secondary" type="button">导出 CSV ↓</button>
+          </div>
         </div>
 
-        <div class="toolbar" role="group" aria-label="筛选基准">
-          <label>搜索 benchmark
-            <input id="search" type="search" placeholder="例如 MMLU、GPQA、AIME" autocomplete="off">
-          </label>
-          <label>能力领域
-            <select id="category"><option value="">全部领域</option></select>
-          </label>
-          <label>分数覆盖
-            <select id="availability">
-              <option value="">全部基准</option>
-              <option value="scored">仅看已有分数</option>
-              <option value="checkpoint">已有 checkpoint 成绩</option>
-              <option value="self">已有自有基线</option>
-              <option value="both">两条基线均有分数</option>
-              <option value="base">Base 基线有分数</option>
-              <option value="post">后训练版基线有分数</option>
-              <option value="missing">暂无官方基线</option>
-            </select>
-          </label>
+        <p id="checkpoint-status" class="checkpoint-banner" role="status" hidden></p>
+
+        <details id="column-picker" class="panel column-picker">
+          <summary>
+            <span>选择 checkpoint 与基线</span>
+            <span id="column-summary-count" class="column-summary-count">0 / 0</span>
+          </summary>
+          <div class="column-picker-body">
+            <div class="column-picker-actions">
+              <button id="cols-select-all" class="btn-mini" type="button">全选</button>
+              <button id="cols-baselines-only" class="btn-mini" type="button">仅看基线</button>
+              <button id="cols-reset" class="btn-mini" type="button">重置默认</button>
+            </div>
+            <div id="column-picker-groups" class="column-groups"></div>
+          </div>
+        </details>
+
+        <div class="matrix-section-head">
+          <h2>Benchmark × 模型</h2>
+          <p id="matrix-row-count" class="matrix-row-count" role="status"></p>
         </div>
-        <div id="benchmarks"></div>
+
+        <section class="panel matrix-card" aria-label="后训练评测成绩矩阵">
+          <div class="matrix-card-head">
+            <h3>后训练评测成绩矩阵</h3>
+            <span id="matrix-card-meta" class="matrix-card-meta"></span>
+          </div>
+          <div class="matrix-scroll">
+            <table id="matrix-table" class="matrix-table">
+              <thead id="matrix-thead"></thead>
+              <tbody id="matrix-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <!-- Tab 2: 单项趋势与对照 -->
+      <section id="panel-trends" class="tab-panel" role="tabpanel" aria-labelledby="tab-trends" hidden>
+        <div class="trends-layout">
+          <aside class="sidebar" aria-label="图表系列">
+            <section class="panel" aria-labelledby="experiment-heading">
+              <h2 id="experiment-heading">训练实验（散点）</h2>
+              <div class="import-actions">
+                <button id="import-checkpoints-trends" class="btn-secondary" type="button">导入本地 JSON</button>
+                <button id="reset-checkpoints-trends" class="btn-ghost" type="button" hidden>恢复线上数据</button>
+              </div>
+              <p id="trends-checkpoint-status" class="checkpoint-status" role="status">暂无 checkpoint 成绩。</p>
+              <div id="experiment-filters" class="series-list"></div>
+              <a class="format-link" href="https://github.com/Rubin-Wei/bpb-evaluation-lab#导入-checkpoint-成绩" target="_blank" rel="noopener noreferrer">查看 JSON 格式 ↗</a>
+            </section>
+
+            <section class="panel" aria-labelledby="self-baseline-heading">
+              <h2 id="self-baseline-heading">自有基线（横向虚线）</h2>
+              <div id="self-baseline-filters" class="series-list"></div>
+            </section>
+
+            <section class="panel" aria-labelledby="official-baseline-heading">
+              <h2 id="official-baseline-heading">官方模型卡基线（横向虚线）</h2>
+              <div id="official-baseline-filters" class="series-list"></div>
+            </section>
+          </aside>
+
+          <section class="explorer" aria-labelledby="explorer-heading">
+            <div class="explorer-heading">
+              <h2 id="explorer-heading">逐项趋势与基线对照</h2>
+              <p id="match-count" role="status"></p>
+            </div>
+
+            <div class="toolbar panel" role="group" aria-label="筛选基准">
+              <label>搜索 benchmark
+                <input id="search" type="search" placeholder="例如 MMLU、GPQA、AIME、MBPP+" autocomplete="off">
+              </label>
+              <label>能力领域
+                <select id="category"><option value="">全部领域</option></select>
+              </label>
+              <label>分数覆盖
+                <select id="availability">
+                  <option value="">全部基准</option>
+                  <option value="scored">仅看已有分数</option>
+                  <option value="checkpoint">已有 checkpoint 成绩</option>
+                  <option value="self">已有自有基线</option>
+                  <option value="official">已有官方模型卡基线</option>
+                  <option value="both_official">两组官方均有分数</option>
+                  <option value="missing">暂无任何基线</option>
+                </select>
+              </label>
+            </div>
+            <div id="benchmarks"></div>
+          </section>
+        </div>
+      </section>
+
+      <!-- Tab 3: 评测协议 -->
+      <section id="panel-protocol" class="tab-panel" role="tabpanel" aria-labelledby="tab-protocol" hidden>
+        <div id="protocol-content" class="protocol-grid"></div>
       </section>
     </div>
   </main>
