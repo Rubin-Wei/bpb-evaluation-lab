@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T04:20:41+08:00",
+  "updated_at": "2026-12-11T04:22:43+08:00",
   "records": [
     {
       "experiment": "NCP-Midtrain-Base",
@@ -858,8 +858,8 @@
       "benchmark": "Terminal-Bench 2.0",
       "samples": 89,
       "score": null,
-      "status": "running",
-      "protocol": "AgentCompass (claude_code) · 89 题 · 进行中 (74/89)"
+      "status": "incomplete",
+      "protocol": "AgentCompass (claude_code) · 89 题 · 未完整完成"
     },
     {
       "experiment": "Sage-SFT-full-v3-cleaned (Claude Code)",
@@ -868,8 +868,8 @@
       "benchmark": "Workspace-Bench-Lite",
       "samples": 100,
       "score": null,
-      "status": "pending",
-      "protocol": "AgentCompass (claude_code) · Lite · 100 题 · 等待调度 (RUNNING)"
+      "status": "incomplete",
+      "protocol": "AgentCompass (claude_code) · Lite · 100 题 · 未完整完成"
     },
     {
       "experiment": "Sage-SFT-full-v3-cleaned (Claude Code)",
@@ -898,8 +898,8 @@
       "benchmark": "Terminal-Bench 2.0",
       "samples": 89,
       "score": null,
-      "status": "running",
-      "protocol": "AgentCompass (claude_code) · 89 题 · 进行中 (84/89)"
+      "status": "incomplete",
+      "protocol": "AgentCompass (claude_code) · 89 题 · 未完整完成"
     },
     {
       "experiment": "Sage-SFT-full-v3-cleaned (Claude Code)",
@@ -908,8 +908,8 @@
       "benchmark": "Workspace-Bench-Lite",
       "samples": 100,
       "score": null,
-      "status": "pending",
-      "protocol": "AgentCompass (claude_code) · Lite · 100 题 · 等待调度 (RUNNING)"
+      "status": "incomplete",
+      "protocol": "AgentCompass (claude_code) · Lite · 100 题 · 未完整完成"
     },
     {
       "experiment": "Sage-SFT-v2-Reshuffled",
