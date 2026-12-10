@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T07:24:58+08:00",
+  "updated_at": "2026-12-11T07:41:10+08:00",
   "records": [
     {
       "experiment": "NCP-Midtrain-Base",
@@ -445,6 +445,16 @@
       "status": "completed",
       "samples": 50,
       "protocol": "FP32 SSM · No-Think 模式 · ultrafast · 50 题 · 截断率 0.0% (trunc=0.0%)"
+    },
+    {
+      "experiment": "NCP-Midtrain-Base (No-Think, FP32)",
+      "checkpoint": "midtrain-hf-22000",
+      "step": 0,
+      "benchmark": "SWE-Bench Pro Verified",
+      "score": 5.0,
+      "status": "completed",
+      "samples": 20,
+      "protocol": "FP32 SSM · No-Think 模式 · ultrafast · 20 题 · 截断率 0.0% (trunc=0.0%) · 轮数/上下文上限=14/20题"
     },
     {
       "experiment": "Qwen3.5-9B-Base (No-Think, FP32)",

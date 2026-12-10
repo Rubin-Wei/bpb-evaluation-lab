@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T04:58:22+08:00",
+  "updated_at": "2026-12-11T07:41:10+08:00",
   "models": {
     "self_post": {
       "label": "Qwen3.5-9B (自测)",
@@ -395,7 +395,13 @@
       "metric": "resolve_rate",
       "unit": "%",
       "note": "OpenBMB 对照表中的 Terminal-Bench 采用 2.1。",
-      "runs": []
+      "runs": [
+        {
+          "source": "ncp_eval",
+          "self_post": 25.0,
+          "protocol": "FP32 SSM · Think 模式 · ultrafast · 20 题 · 截断率 0.0% (trunc=0.0%) · 轮数/上下文上限=3/20题"
+        }
+      ]
     },
     {
       "name": "SWE-bench Pro",
