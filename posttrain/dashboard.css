@@ -294,9 +294,9 @@ h1, h2, h3, h4, p, dl, dd, figure { margin: 0; }
 }
 .toolbar-fields {
   display: grid;
-  grid-template-columns: minmax(210px, 1.4fr) repeat(2, minmax(170px, 1fr));
+  grid-template-columns: minmax(190px, 1.25fr) repeat(3, minmax(150px, 1fr));
   gap: 12px;
-  flex: 1 1 560px;
+  flex: 1 1 680px;
 }
 .toolbar-fields label, .toolbar label {
   display: grid;
@@ -527,6 +527,21 @@ h1, h2, h3, h4, p, dl, dd, figure { margin: 0; }
 }
 .matrix-table tr.avg-row:hover td,
 .matrix-table tr.avg-row:hover td.sticky-col { background: #f1f5f9; }
+.matrix-table thead th.is-diff-baseline,
+.matrix-table tbody td.is-diff-baseline { background: #f0f6ff; }
+.matrix-table tbody tr:hover td.is-diff-baseline { background: #e6f0ff; }
+.matrix-table tr.avg-row td.is-diff-baseline { background: #eaf2ff; }
+.baseline-badge {
+  display: inline-block;
+  margin-left: 5px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #dbeafe;
+  color: #1d4ed8;
+  font-size: .66rem;
+  font-weight: 600;
+  vertical-align: middle;
+}
 
 .col-title { display: block; color: var(--ink); font-weight: 700; font-size: .83rem; }
 .col-sub { display: block; margin-top: 2px; color: var(--muted); font-size: .71rem; font-weight: 400; }
@@ -578,17 +593,33 @@ h1, h2, h3, h4, p, dl, dd, figure { margin: 0; }
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
+.cell-score-wrap {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 4px;
+}
 .cell-score {
-  display: block;
+  display: inline-block;
   font-size: .96rem;
   font-weight: 700;
   color: var(--ink);
   line-height: 1.25;
 }
 .cell-score.is-empty {
+  display: block;
   color: var(--muted);
   font-weight: 500;
 }
+.cell-diff {
+  font-size: .74rem;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.cell-diff.is-pos { color: #0f9d58; }
+.cell-diff.is-neg { color: #dc2626; }
+.cell-diff.is-zero { color: var(--muted); }
 .cell-state {
   display: block;
   margin-top: 2px;
@@ -835,6 +866,10 @@ h1, h2, h3, h4, p, dl, dd, figure { margin: 0; }
 .protocol-table th { background: var(--surface-alt); color: var(--muted); font-weight: 600; }
 
 /* Responsive */
+@media (max-width: 1120px) {
+  .toolbar-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 @media (max-width: 1080px) {
   .header-content, .dashboard { width: calc(100% - 32px); }
   .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }

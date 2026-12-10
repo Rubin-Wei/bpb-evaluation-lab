@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <title>后训练评测 · 下游看板</title>
-  <link rel="stylesheet" href="./posttrain/dashboard.css?v=5">
-  <script src="./posttrain/dashboard.js?v=5" defer></script>
+  <link rel="stylesheet" href="./posttrain/dashboard.css?v=6">
+  <script src="./posttrain/dashboard.js?v=6" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -112,6 +112,12 @@
                 <option value="official">官方模型卡有分</option>
                 <option value="self">自有自测基线有分</option>
                 <option value="missing">暂无任何成绩</option>
+              </select>
+            </label>
+            <label>
+              <span>对比基线</span>
+              <select id="matrix-diff-baseline">
+                <option value="">不对比</option>
               </select>
             </label>
           </div>

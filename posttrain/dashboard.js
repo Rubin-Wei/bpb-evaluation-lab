@@ -593,6 +593,7 @@
     const visibleColumns = new Set();
     let activeTab = 'matrix';
     let matrixCategory = '';
+    let diffBaselineId = '';
     let importVersion = 0;
 
     // Trends tab state
@@ -607,6 +608,7 @@
     const matrixSearch = byId('matrix-search');
     const matrixModelType = byId('matrix-model-type');
     const matrixStatus = byId('matrix-status');
+    const matrixDiffBaseline = byId('matrix-diff-baseline');
     const fileInput = byId('checkpoint-file');
 
     function resetDefaultVisibleColumns() {
@@ -698,6 +700,46 @@
       byId('column-summary-count').textContent = checkedCount + ' / ' + cols.length;
     }
 
+    function renderDiffBaselineOptions() {
+      const cols = allColumnsOrdered();
+      if (diffBaselineId && !cols.some((c) => c.id === diffBaselineId)) {
+        diffBaselineId = '';
+      }
+      matrixDiffBaseline.replaceChildren();
+      const noneOpt = element('option', '', '不对比');
+      noneOpt.value = '';
+      matrixDiffBaseline.append(noneOpt);
+
+      const groups = [
+        { title: '自有自测基线', items: cols.filter((c) => c.kind === 'baseline' && c.group === 'self') },
+        { title: '官方模型卡（Qwen3.5-9B）', items: cols.filter((c) => c.kind === 'baseline' && c.group === 'official') },
+        { title: 'NCP Checkpoint', items: cols.filter((c) => c.kind === 'checkpoint') },
+      ];
+      for (const group of groups) {
+        if (!group.items.length) continue;
+        const optgroup = element('optgroup');
+        optgroup.label = group.title;
+        for (const col of group.items) {
+          const opt = element('option', '', col.label);
+          opt.value = col.id;
+          optgroup.append(opt);
+        }
+        matrixDiffBaseline.append(optgroup);
+      }
+      matrixDiffBaseline.value = diffBaselineId;
+    }
+
+    function createDiffBadge(value, baseValue) {
+      const delta = Math.round((value - baseValue) * 100) / 100;
+      if (delta > 0) {
+        return element('span', 'cell-diff is-pos', '+' + scoreFormat.format(delta));
+      }
+      if (delta < 0) {
+        return element('span', 'cell-diff is-neg', '-' + scoreFormat.format(Math.abs(delta)));
+      }
+      return element('span', 'cell-diff is-zero', '0.00');
+    }
+
     function filterColumnsForMatrix() {
       const type = matrixModelType.value;
       return allColumnsOrdered().filter((col) => {
@@ -771,6 +813,9 @@
     function renderMatrix() {
       const cols = filterColumnsForMatrix();
       const rows = filterMeasuresForMatrix(cols);
+      const diffBaseCol = diffBaselineId
+        ? allColumnsOrdered().find((c) => c.id === diffBaselineId) ?? null
+        : null;
 
       const thead = byId('matrix-thead');
       const tbody = byId('matrix-tbody');
@@ -780,13 +825,16 @@
       const headRow = element('tr');
       headRow.append(element('th', 'sticky-col', 'Benchmark / 指标'));
       for (const col of cols) {
-        const th = element('th');
+        const isBaseCol = Boolean(diffBaseCol && col.id === diffBaseCol.id);
+        const th = element('th', isBaseCol ? 'is-diff-baseline' : '');
         const completedCount = measures.filter((m) => {
           const cell = col.cells.get(m.id);
           return cell && cell.status === 'completed' && Number.isFinite(cell.score);
         }).length;
+        const titleSpan = element('span', 'col-title', col.shortLabel);
+        if (isBaseCol) titleSpan.append(element('span', 'baseline-badge', '对比基线'));
         th.append(
-          element('span', 'col-title', col.shortLabel),
+          titleSpan,
           element('span', 'col-sub', col.subLabel),
           element('span', 'col-coverage', completedCount + '/' + measures.length + ' 完成'),
         );
@@ -800,12 +848,19 @@
         const firstTd = element('td', 'sticky-col');
         firstTd.append(element('div', 'avg-title', title), element('div', 'avg-sub', subtitle));
         tr.append(firstTd);
+        const baseAvgInfo = diffBaseCol ? computeAverage(diffBaseCol, scopeMeasures) : null;
         for (const col of cols) {
+          const isBaseCol = Boolean(diffBaseCol && col.id === diffBaseCol.id);
           const { avg, count, total } = computeAverage(col, scopeMeasures);
-          const td = element('td', 'score-cell');
+          const td = element('td', 'score-cell' + (isBaseCol ? ' is-diff-baseline' : ''));
           if (avg !== null) {
+            const wrap = element('div', 'cell-score-wrap');
+            wrap.append(element('strong', 'cell-score', scoreFormat.format(avg) + '%'));
+            if (diffBaseCol && !isBaseCol && baseAvgInfo && baseAvgInfo.avg !== null) {
+              wrap.append(createDiffBadge(avg, baseAvgInfo.avg));
+            }
             td.append(
-              element('strong', 'cell-score', scoreFormat.format(avg) + '%'),
+              wrap,
               element('span', 'cell-state ok', '已完成 ' + count + '/' + total),
             );
           } else {
@@ -845,17 +900,30 @@
           firstTd.append(btn, sub);
           tr.append(firstTd);
 
+          const baseCell = diffBaseCol ? diffBaseCol.cells.get(m.id) : null;
+          const baseScore = baseCell && baseCell.status === 'completed' && Number.isFinite(baseCell.score)
+            ? baseCell.score
+            : null;
+
           for (const col of cols) {
+            const isBaseCol = Boolean(diffBaseCol && col.id === diffBaseCol.id);
             const cell = col.cells.get(m.id);
-            const td = element('td', 'score-cell');
+            const td = element('td', 'score-cell' + (isBaseCol ? ' is-diff-baseline' : ''));
             if (cell && cell.status === 'completed' && Number.isFinite(cell.score)) {
               const titleParts = [col.label + ' · ' + m.label + ': ' + scoreFormat.format(cell.score) + '%'];
+              const wrap = element('div', 'cell-score-wrap');
+              wrap.append(element('strong', 'cell-score', scoreFormat.format(cell.score) + '%'));
+              if (diffBaseCol && !isBaseCol && baseScore !== null) {
+                const badge = createDiffBadge(cell.score, baseScore);
+                wrap.append(badge);
+                titleParts.push('对比 ' + diffBaseCol.label + ': ' + badge.textContent);
+              }
               if (cell.samples !== undefined) titleParts.push('题数: ' + cell.samples);
               if (cell.sourceLabel) titleParts.push('来源: ' + cell.sourceLabel);
               if (cell.protocol) titleParts.push('口径: ' + cell.protocol);
               td.title = titleParts.join('\n');
               td.append(
-                element('strong', 'cell-score', scoreFormat.format(cell.score) + '%'),
+                wrap,
                 element('span', 'cell-state ok', STATUS_TEXT.completed),
               );
             } else {
@@ -995,6 +1063,7 @@
       resetDefaultVisibleColumns();
       updateHeaderAndKpis();
       renderColumnPicker();
+      renderDiffBaselineOptions();
       renderMatrix();
       renderTrendsSidebar();
       trendCheckpoints = selectedCheckpoints(activeParsed.experiments, selectedExperiments);
@@ -1066,6 +1135,10 @@
     matrixSearch.addEventListener('input', renderMatrix);
     matrixModelType.addEventListener('change', renderMatrix);
     matrixStatus.addEventListener('change', renderMatrix);
+    matrixDiffBaseline.addEventListener('change', () => {
+      diffBaselineId = matrixDiffBaseline.value;
+      renderMatrix();
+    });
     byId('export-csv').addEventListener('click', exportCsv);
 
     byId('cols-select-all').addEventListener('click', () => {
@@ -1143,11 +1216,11 @@
   }
 
   Promise.all([
-    fetch('./posttrain/baselines.json?v=5', { credentials: 'omit', cache: 'no-store' }).then((r) => {
+    fetch('./posttrain/baselines.json?v=6', { credentials: 'omit', cache: 'no-store' }).then((r) => {
       if (!r.ok) throw new Error('baselines');
       return r.json();
     }),
-    fetch('./posttrain/checkpoints.json?v=5', { credentials: 'omit', cache: 'no-store' })
+    fetch('./posttrain/checkpoints.json?v=6', { credentials: 'omit', cache: 'no-store' })
       .then((r) => (r.ok ? r.json() : { updated_at: null, records: [] }))
       .catch(() => ({ updated_at: null, records: [] })),
   ])
