@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T14:26:27+08:00",
+  "updated_at": "2026-12-11T15:00:01+08:00",
   "records": [
     {
       "experiment": "NCP-Midtrain-Base",
@@ -1098,10 +1098,21 @@
       "checkpoint": "ep2-hf-3208",
       "step": 3208,
       "benchmark": "AIME24/25/26",
-      "score": 26.67,
+      "score": 33.44,
       "status": "completed",
       "samples": 30,
-      "protocol": "FP32 SSM · Think 模式 · ultrafast · 30 题 · n=16 · 截断率 66.5% (trunc=66.5%)",
+      "protocol": "FP32 SSM · Think 模式 · fast · 30 题 · n=32 · 截断率 60.6% (trunc=60.6%)",
+      "variant": "AIME 2024"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-cleaned (FP32)",
+      "checkpoint": "ep2-hf-3208",
+      "step": 3208,
+      "benchmark": "AIME24/25/26",
+      "score": 26.15,
+      "status": "completed",
+      "samples": 30,
+      "protocol": "FP32 SSM · Think 模式 · fast · 30 题 · n=32 · 截断率 67.2% (trunc=67.2%)",
       "variant": "AIME 2025"
     },
     {
@@ -1113,6 +1124,16 @@
       "status": "completed",
       "samples": 4441,
       "protocol": "FP32 SSM · Think 模式 · fast · 4441 题 · 截断率 1.2% (trunc=1.2%) · 轮数/上下文上限=93/4441题"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-cleaned (FP32)",
+      "checkpoint": "ep2-hf-3208",
+      "step": 3208,
+      "benchmark": "BigCodeBench",
+      "score": 23.0,
+      "status": "completed",
+      "samples": 100,
+      "protocol": "FP32 SSM · Think 模式 · fast · 100 题 · 截断率 29.0% (trunc=29.0%)"
     },
     {
       "experiment": "Sage-SFT-full-v3-cleaned (FP32)",
@@ -1143,6 +1164,16 @@
       "status": "completed",
       "samples": 25,
       "protocol": "FP32 SSM · Think 模式 · fast · 25 题 · 截断率 92.0% (trunc=92.0%)"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-cleaned (FP32)",
+      "checkpoint": "ep2-hf-3208",
+      "step": 3208,
+      "benchmark": "LCB-Pro 25Q2(Medium)",
+      "score": 0.0,
+      "status": "completed",
+      "samples": 25,
+      "protocol": "FP32 SSM · Think 模式 · fast · 25 题 · 截断率 100.0% (trunc=100.0%)"
     },
     {
       "experiment": "Sage-SFT-full-v3-cleaned (FP32)",
