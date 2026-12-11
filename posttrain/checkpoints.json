@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T13:49:59+08:00",
+  "updated_at": "2026-12-11T14:22:56+08:00",
   "records": [
     {
       "experiment": "NCP-Midtrain-Base",
@@ -1109,10 +1109,10 @@
       "checkpoint": "ep2-hf-3208",
       "step": 3208,
       "benchmark": "BFCL V4",
-      "score": 23.88,
+      "score": 52.08,
       "status": "completed",
-      "samples": 800,
-      "protocol": "FP32 SSM · Think 模式 · ultrafast · 800 题 · 截断率 1.4% (trunc=1.4%) · 轮数/上下文上限=93/800题"
+      "samples": 4441,
+      "protocol": "FP32 SSM · Think 模式 · fast · 4441 题 · 截断率 1.2% (trunc=1.2%) · 轮数/上下文上限=93/4441题"
     },
     {
       "experiment": "Sage-SFT-full-v3-cleaned (FP32)",
@@ -1138,6 +1138,16 @@
       "experiment": "Sage-SFT-full-v3-cleaned (FP32)",
       "checkpoint": "ep2-hf-3208",
       "step": 3208,
+      "benchmark": "LCB-Pro 25Q2(Easy)",
+      "score": 4.0,
+      "status": "completed",
+      "samples": 25,
+      "protocol": "FP32 SSM · Think 模式 · fast · 25 题 · 截断率 92.0% (trunc=92.0%)"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-cleaned (FP32)",
+      "checkpoint": "ep2-hf-3208",
+      "step": 3208,
       "benchmark": "LeetCode",
       "score": 35.0,
       "status": "completed",
@@ -1149,20 +1159,20 @@
       "checkpoint": "ep2-hf-3208",
       "step": 3208,
       "benchmark": "LiveCodeBench v6",
-      "score": 32.0,
+      "score": 32.67,
       "status": "completed",
-      "samples": 50,
-      "protocol": "FP32 SSM · Think 模式 · ultrafast · 50 题 · 截断率 66.0% (trunc=66.0%)"
+      "samples": 150,
+      "protocol": "FP32 SSM · Think 模式 · fast · 150 题 · 截断率 60.0% (trunc=60.0%)"
     },
     {
       "experiment": "Sage-SFT-full-v3-uncleaned (Claude Code, FP32)",
       "checkpoint": "ep1-hf-1500",
       "step": 1500,
       "benchmark": "SWE-Bench Pro Verified",
-      "score": 10.0,
+      "score": 6.0,
       "status": "completed",
-      "samples": 20,
-      "protocol": "FP32 SSM · Think 模式 · ultrafast · 20 题 · Claude Code · 截断率 2.0% (trunc=2.0%) · 轮数/上下文上限=6/20题"
+      "samples": 50,
+      "protocol": "FP32 SSM · Think 模式 · fast · 50 题 · Claude Code · 截断率 2.0%–2.0% (trunc=2.0%–2.0%) · 结束原因记录覆盖=11378/11380轮 · 轮数/上下文上限=13/50题"
     },
     {
       "experiment": "Sage-SFT-full-v3-uncleaned (Claude Code, FP32)",
