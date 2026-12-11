@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T15:00:01+08:00",
+  "updated_at": "2026-12-11T15:40:35+08:00",
   "records": [
     {
       "experiment": "NCP-Midtrain-Base",
@@ -1119,6 +1119,17 @@
       "experiment": "Sage-SFT-full-v3-cleaned (FP32)",
       "checkpoint": "ep2-hf-3208",
       "step": 3208,
+      "benchmark": "AIME24/25/26",
+      "score": 28.44,
+      "status": "completed",
+      "samples": 30,
+      "protocol": "FP32 SSM · Think 模式 · fast · 30 题 · n=32 · 截断率 63.9% (trunc=63.9%)",
+      "variant": "AIME 2026"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-cleaned (FP32)",
+      "checkpoint": "ep2-hf-3208",
+      "step": 3208,
       "benchmark": "BFCL V4",
       "score": 52.08,
       "status": "completed",
@@ -1194,6 +1205,16 @@
       "status": "completed",
       "samples": 150,
       "protocol": "FP32 SSM · Think 模式 · fast · 150 题 · 截断率 60.0% (trunc=60.0%)"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-cleaned (FP32)",
+      "checkpoint": "ep2-hf-3208",
+      "step": 3208,
+      "benchmark": "LongBench v2",
+      "score": 23.66,
+      "status": "completed",
+      "samples": 503,
+      "protocol": "FP32 SSM · Think 模式 · fast · 503 题 · 截断率 20.3% (trunc=20.3%)"
     },
     {
       "experiment": "Sage-SFT-full-v3-cleaned (FP32)",
