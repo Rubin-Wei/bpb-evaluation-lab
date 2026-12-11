@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T09:56:10+08:00",
+  "updated_at": "2026-12-11T09:58:50+08:00",
   "records": [
     {
       "experiment": "NCP-Midtrain-Base",
@@ -433,7 +433,7 @@
       "score": 5.83,
       "status": "completed",
       "samples": 30,
-      "protocol": "FP32 SSM · No-Think 模式 · ultrafast · 30 题 · n=16 · 截断率 0.0% (trunc=0.0%)",
+      "protocol": "FP32 SSM · No-Think 模式 · ultrafast · 30 题 · midtrain step-22000 · n=16 · 截断率 0.0% (trunc=0.0%)",
       "variant": "AIME 2025"
     },
     {
@@ -444,7 +444,7 @@
       "score": 2.5,
       "status": "completed",
       "samples": 800,
-      "protocol": "FP32 SSM · No-Think 模式 · ultrafast · 800 题 · 截断率 0.0% (trunc=0.0%) · 轮数/上下文上限=738/800题"
+      "protocol": "FP32 SSM · No-Think 模式 · ultrafast · 800 题 · midtrain step-22000 · 截断率 0.0% (trunc=0.0%) · 轮数/上下文上限=738/800题"
     },
     {
       "experiment": "NCP-Midtrain-Base (No-Think, FP32)",
@@ -454,7 +454,7 @@
       "score": 0.19,
       "status": "completed",
       "samples": 33,
-      "protocol": "FP32 SSM · No-Think 模式 · ultrafast · 33 题 · n=16 · 截断率 0.0% (trunc=0.0%)"
+      "protocol": "FP32 SSM · No-Think 模式 · ultrafast · 33 题 · midtrain step-22000 · n=16 · 截断率 0.0% (trunc=0.0%)"
     },
     {
       "experiment": "NCP-Midtrain-Base (No-Think, FP32)",
@@ -464,7 +464,7 @@
       "score": 25.67,
       "status": "completed",
       "samples": 300,
-      "protocol": "FP32 SSM · No-Think 模式 · ultrafast · 300 题 · 截断率 7.7% (trunc=7.7%)"
+      "protocol": "FP32 SSM · No-Think 模式 · ultrafast · 300 题 · midtrain step-22000 · 截断率 7.7% (trunc=7.7%)"
     },
     {
       "experiment": "NCP-Midtrain-Base (No-Think, FP32)",
@@ -474,7 +474,7 @@
       "score": 38.89,
       "status": "completed",
       "samples": 180,
-      "protocol": "FP32 SSM · No-Think 模式 · ultrafast · 180 题 · 截断率 1.1% (trunc=1.1%)"
+      "protocol": "FP32 SSM · No-Think 模式 · ultrafast · 180 题 · midtrain step-22000 · 截断率 1.1% (trunc=1.1%)"
     },
     {
       "experiment": "NCP-Midtrain-Base (No-Think, FP32)",
@@ -484,7 +484,7 @@
       "score": 28.0,
       "status": "completed",
       "samples": 50,
-      "protocol": "FP32 SSM · No-Think 模式 · ultrafast · 50 题 · 截断率 0.0% (trunc=0.0%)"
+      "protocol": "FP32 SSM · No-Think 模式 · ultrafast · 50 题 · midtrain step-22000 · 截断率 0.0% (trunc=0.0%)"
     },
     {
       "experiment": "NCP-Midtrain-Base (No-Think, FP32)",
@@ -494,7 +494,7 @@
       "score": 5.0,
       "status": "completed",
       "samples": 20,
-      "protocol": "FP32 SSM · No-Think 模式 · ultrafast · 20 题 · 截断率 0.0% (trunc=0.0%) · 轮数/上下文上限=14/20题"
+      "protocol": "FP32 SSM · No-Think 模式 · ultrafast · 20 题 · midtrain step-22000 · 截断率 0.0% (trunc=0.0%) · 轮数/上下文上限=14/20题"
     },
     {
       "experiment": "NCP-Midtrain-Base (No-Think, FP32)",
@@ -504,7 +504,7 @@
       "score": 5.0,
       "status": "completed",
       "samples": 20,
-      "protocol": "FP32 SSM · No-Think 模式 · ultrafast · 20 题 · 截断率 0.0% (trunc=0.0%) · 轮数/上下文上限=11/20题"
+      "protocol": "FP32 SSM · No-Think 模式 · ultrafast · 20 题 · midtrain step-22000 · 截断率 0.0% (trunc=0.0%) · 轮数/上下文上限=11/20题"
     },
     {
       "experiment": "Sage-SFT-full-v3-cleaned",
@@ -1052,6 +1052,16 @@
       "status": "completed",
       "samples": 50,
       "protocol": "FP32 SSM · Think 模式 · ultrafast · 50 题 · 截断率 58.0% (trunc=58.0%)"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-uncleaned (Claude Code, FP32)",
+      "checkpoint": "ep1-hf-1500",
+      "step": 1500,
+      "benchmark": "SWE-Bench Pro Verified",
+      "score": 10.0,
+      "status": "completed",
+      "samples": 20,
+      "protocol": "FP32 SSM · Think 模式 · ultrafast · 20 题 · Claude Code · 截断率 2.0% (trunc=2.0%) · 轮数/上下文上限=6/20题"
     },
     {
       "experiment": "Sage-SFT-full-v3-uncleaned (FP32)",
