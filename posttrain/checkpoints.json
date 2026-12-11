@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T07:41:10+08:00",
+  "updated_at": "2026-12-11T08:12:53+08:00",
   "records": [
     {
       "experiment": "NCP-Midtrain-Base",
@@ -455,6 +455,16 @@
       "status": "completed",
       "samples": 20,
       "protocol": "FP32 SSM · No-Think 模式 · ultrafast · 20 题 · 截断率 0.0% (trunc=0.0%) · 轮数/上下文上限=14/20题"
+    },
+    {
+      "experiment": "NCP-Midtrain-Base (No-Think, FP32)",
+      "checkpoint": "midtrain-hf-22000",
+      "step": 0,
+      "benchmark": "Terminal-Bench 2.0",
+      "score": 5.0,
+      "status": "completed",
+      "samples": 20,
+      "protocol": "FP32 SSM · No-Think 模式 · ultrafast · 20 题 · 截断率 0.0% (trunc=0.0%) · 轮数/上下文上限=11/20题"
     },
     {
       "experiment": "Qwen3.5-9B-Base (No-Think, FP32)",
@@ -1022,6 +1032,56 @@
       "score": null,
       "status": "incomplete",
       "protocol": "AgentCompass (claude_code) · Lite · 100 题 · 未完整完成"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-cleaned (FP32)",
+      "checkpoint": "ep1-hf-1500",
+      "step": 1500,
+      "benchmark": "IFBench",
+      "score": 20.67,
+      "status": "completed",
+      "samples": 300,
+      "protocol": "FP32 SSM · Think 模式 · ultrafast · 300 题 · 截断率 12.0% (trunc=12.0%)"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-cleaned (FP32)",
+      "checkpoint": "ep1-hf-1500",
+      "step": 1500,
+      "benchmark": "LeetCode",
+      "score": 28.89,
+      "status": "completed",
+      "samples": 180,
+      "protocol": "FP32 SSM · Think 模式 · ultrafast · 180 题 · 截断率 66.1% (trunc=66.1%)"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-uncleaned (FP32)",
+      "checkpoint": "ep1-hf-1500",
+      "step": 1500,
+      "benchmark": "IFBench",
+      "score": 21.33,
+      "status": "completed",
+      "samples": 300,
+      "protocol": "FP32 SSM · Think 模式 · ultrafast · 300 题 · 截断率 17.3% (trunc=17.3%)"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-uncleaned (FP32)",
+      "checkpoint": "ep1-hf-1500",
+      "step": 1500,
+      "benchmark": "LeetCode",
+      "score": 30.0,
+      "status": "completed",
+      "samples": 180,
+      "protocol": "FP32 SSM · Think 模式 · ultrafast · 180 题 · 截断率 64.4% (trunc=64.4%)"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-uncleaned (FP32)",
+      "checkpoint": "ep1-hf-1500",
+      "step": 1500,
+      "benchmark": "LiveCodeBench v6",
+      "score": 22.0,
+      "status": "completed",
+      "samples": 50,
+      "protocol": "FP32 SSM · Think 模式 · ultrafast · 50 题 · 截断率 60.0% (trunc=60.0%)"
     },
     {
       "experiment": "Sage-SFT-v2-Reshuffled",
