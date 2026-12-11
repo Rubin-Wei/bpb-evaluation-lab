@@ -33,7 +33,7 @@ async function show(){
   pendingSnapshot=null;frame.onload=null;frame.srcdoc='';frame.style.display='none';$('landing').style.display='block';
   let html;
   if(board==='posttrain'){
-   const response=await fetch('./posttrain.html?v=6',{credentials:'omit'});
+   const response=await fetch('./posttrain.html?v=8',{credentials:'omit'});
    if(!response.ok)throw new Error('download');
    html=await response.text();
    if(ticket!==generation)return;

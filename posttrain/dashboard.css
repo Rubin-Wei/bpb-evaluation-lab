@@ -469,8 +469,12 @@ h1, h2, h3, h4, p, dl, dd, figure { margin: 0; }
 .matrix-card-head h3 { font-size: .98rem; font-weight: 700; }
 .matrix-card-meta { font-size: .78rem; color: var(--muted); }
 .matrix-scroll {
-  overflow-x: auto;
+  position: relative;
+  overflow: auto;
   max-width: 100%;
+  max-height: clamp(420px, calc(100vh - 200px), 78vh);
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
 }
 .matrix-table {
   width: 100%;
@@ -484,35 +488,48 @@ h1, h2, h3, h4, p, dl, dd, figure { margin: 0; }
   border-bottom: 1px solid var(--border);
   vertical-align: middle;
 }
+.matrix-table thead th:not(.sticky-col),
+.matrix-table tbody td:not(.sticky-col) {
+  min-width: 136px;
+}
 .matrix-table thead th {
   position: sticky;
   top: 0;
-  z-index: 2;
+  z-index: 4;
   background: #f8fafc;
   color: var(--ink-soft);
   font-size: .8rem;
   font-weight: 600;
   text-align: right;
   white-space: nowrap;
+  border-bottom: 0;
+  box-shadow: inset 0 -1px 0 var(--border-strong), 0 2px 6px rgba(15, 23, 42, .04);
 }
 .matrix-table thead th.sticky-col {
+  position: sticky;
+  top: 0;
   left: 0;
-  z-index: 4;
+  z-index: 6;
   text-align: left;
+  width: 260px;
+  min-width: 260px;
+  max-width: 280px;
+  background: #f8fafc;
+  box-shadow:
+    inset -1px 0 0 var(--border-strong),
+    inset 0 -1px 0 var(--border-strong),
+    2px 2px 6px rgba(15, 23, 42, .05);
 }
 .matrix-table tbody td.sticky-col {
   position: sticky;
   left: 0;
-  z-index: 1;
+  z-index: 2;
   background: var(--surface);
   text-align: left;
-  min-width: 240px;
-  max-width: 300px;
-  box-shadow: 1px 0 0 var(--border);
-}
-.matrix-table thead th.sticky-col {
-  min-width: 240px;
-  box-shadow: 1px 0 0 var(--border);
+  width: 260px;
+  min-width: 260px;
+  max-width: 280px;
+  box-shadow: inset -1px 0 0 var(--border-strong), 2px 0 6px rgba(15, 23, 42, .04);
 }
 .matrix-table tbody tr:hover td { background: #f8fbff; }
 .matrix-table tbody tr:hover td.sticky-col { background: #f1f6ff; }
@@ -893,8 +910,17 @@ h1, h2, h3, h4, p, dl, dd, figure { margin: 0; }
   .kpi-strip { grid-template-columns: minmax(0, 1fr); }
   .kpi-card + .kpi-card { border-left: 0; border-top: 1px solid var(--border); }
   .sidebar, .grid, .toolbar { grid-template-columns: minmax(0, 1fr); }
+  .matrix-scroll { max-height: 70vh; }
   .matrix-table tbody td.sticky-col,
-  .matrix-table thead th.sticky-col { min-width: 170px; }
+  .matrix-table thead th.sticky-col {
+    width: 176px;
+    min-width: 176px;
+    max-width: 190px;
+  }
+  .matrix-table thead th:not(.sticky-col),
+  .matrix-table tbody td:not(.sticky-col) {
+    min-width: 118px;
+  }
 }
 
 /* FP32 SSM self-evaluated Qwen baselines. */
