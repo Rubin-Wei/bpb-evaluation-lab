@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T13:23:10+08:00",
+  "updated_at": "2026-12-11T13:49:59+08:00",
   "records": [
     {
       "experiment": "NCP-Midtrain-Base",
@@ -1013,6 +1013,26 @@
       "protocol": "FP32 SSM · Think 模式 · ultrafast · 20 题 · Claude Code · 截断率 4.2% (trunc=4.2%) · 轮数/上下文上限=2/20题"
     },
     {
+      "experiment": "Sage-SFT-full-v3-cleaned (Claude Code, FP32)",
+      "checkpoint": "ep2-hf-3208",
+      "step": 3208,
+      "benchmark": "SWE-Bench Pro Verified",
+      "score": 10.0,
+      "status": "completed",
+      "samples": 20,
+      "protocol": "FP32 SSM · Think 模式 · ultrafast · 20 题 · Claude Code · 截断率 3.7% (trunc=3.7%) · 轮数/上下文上限=3/20题"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-cleaned (Claude Code, FP32)",
+      "checkpoint": "ep2-hf-3208",
+      "step": 3208,
+      "benchmark": "Terminal-Bench 2.0",
+      "score": 5.0,
+      "status": "completed",
+      "samples": 20,
+      "protocol": "FP32 SSM · Think 模式 · ultrafast · 20 题 · Claude Code · 截断率 4.7% (trunc=4.7%) · 轮数/上下文上限=3/20题"
+    },
+    {
       "experiment": "Sage-SFT-full-v3-cleaned (FP32)",
       "checkpoint": "ep1-hf-1500",
       "step": 1500,
@@ -1112,7 +1132,7 @@
       "score": 21.0,
       "status": "completed",
       "samples": 300,
-      "protocol": "FP32 SSM · Think 模式 · ultrafast · 300 题 · 截断率 16.7% (trunc=16.7%)"
+      "protocol": "FP32 SSM · Think 模式 · fast · 300 题 · 截断率 16.7% (trunc=16.7%)"
     },
     {
       "experiment": "Sage-SFT-full-v3-cleaned (FP32)",
@@ -1122,7 +1142,7 @@
       "score": 35.0,
       "status": "completed",
       "samples": 180,
-      "protocol": "FP32 SSM · Think 模式 · ultrafast · 180 题 · 截断率 58.3% (trunc=58.3%)"
+      "protocol": "FP32 SSM · Think 模式 · fast · 180 题 · 截断率 58.3% (trunc=58.3%)"
     },
     {
       "experiment": "Sage-SFT-full-v3-cleaned (FP32)",
@@ -1211,6 +1231,26 @@
       "experiment": "Sage-SFT-full-v3-uncleaned (FP32)",
       "checkpoint": "ep1-hf-1500",
       "step": 1500,
+      "benchmark": "C-Eval",
+      "score": 73.55,
+      "status": "completed",
+      "samples": 1346,
+      "protocol": "FP32 SSM · Think 模式 · fast · 1346 题 · 截断率 1.5% (trunc=1.5%)"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-uncleaned (FP32)",
+      "checkpoint": "ep1-hf-1500",
+      "step": 1500,
+      "benchmark": "GPQA Diamond",
+      "score": 32.32,
+      "status": "completed",
+      "samples": 198,
+      "protocol": "FP32 SSM · Think 模式 · fast · 198 题 · 截断率 13.6% (trunc=13.6%)"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-uncleaned (FP32)",
+      "checkpoint": "ep1-hf-1500",
+      "step": 1500,
       "benchmark": "GraphWalks 128k",
       "score": 24.75,
       "status": "completed",
@@ -1236,6 +1276,26 @@
       "status": "completed",
       "samples": 300,
       "protocol": "FP32 SSM · Think 模式 · fast · 300 题 · 截断率 17.3% (trunc=17.3%)"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-uncleaned (FP32)",
+      "checkpoint": "ep1-hf-1500",
+      "step": 1500,
+      "benchmark": "IFEval",
+      "score": 48.61,
+      "status": "completed",
+      "samples": 541,
+      "protocol": "FP32 SSM · Think 模式 · fast · 541 题 · 截断率 9.1% (trunc=9.1%)"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-uncleaned (FP32)",
+      "checkpoint": "ep1-hf-1500",
+      "step": 1500,
+      "benchmark": "IMO-AnswerBench",
+      "score": 3.5,
+      "status": "completed",
+      "samples": 400,
+      "protocol": "FP32 SSM · Think 模式 · fast · 400 题 · 截断率 86.8% (trunc=86.8%)"
     },
     {
       "experiment": "Sage-SFT-full-v3-uncleaned (FP32)",
