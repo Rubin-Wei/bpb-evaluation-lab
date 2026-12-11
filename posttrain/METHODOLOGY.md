@@ -22,6 +22,21 @@
 - **均分计算**：矩阵顶部 `Overall Avg` 对全部 56 个评测口径中「已完成且有有效主分」的项做等权平均，分制统一换算为 `0–100`；未收录或运行中项不计入分母，也不填零。
 - **Bench 清单更新**：本版剔除 4 项已废弃基准（`NL2Repo-Bench`、`Workspace-Bench`、`HMMT Nov 2026`、`AA-briefcase v1.1`），新增 4 项代码基准（`MBPP+`、`HumanEval+`、`BigCodeBench`、`LeetCode`）。
 
+## 新增 FP32 SSM 自测基线与训练评测
+
+本轮 Qwen 结果作为两列独立自有基线及趋势图横向虚线接入：
+
+| 模型 | 基线字段 | 思考模式 |
+| --- | --- | --- |
+| Qwen3.5-9B (Think, FP32) | `self_post_fp32` | Think |
+| Qwen3.5-9B-Base (No-Think, FP32) | `self_base_fp32_nothink` | No-Think |
+
+FP32 指 SSM 循环状态，模型权重仍为 BF16。原有官方成绩与历史 Think 自测成绩保留，新增基线不进入训练 checkpoint 散点。各模型口径分别保存在 `runs[].protocols[基线字段]`，避免把历史、Think 与 No-Think 的样本量和截断率混用。
+
+NCP 中训练底座及 Sage SFT 结果作为训练评测写入 checkpoint 系列：底座使用 step 0，SFT 使用实际后训练步数 1500 / 3208；Claude Code 与其他 harness 使用独立实验名。先完成全部六模型 ultrafast，再增量晋升 fast；实际档位、题量、重复采样数及截断率以每项口径为准。只展示通过完整校验的分数，基础设施失败与进行中项目不填零。
+
+下文四列成绩表为历史基线参考；本轮 FP32 的最新结果见看板新增基线列及逐项悬停口径。
+
 ## 逐项分数与口径
 
 ### 知识、数学与科学推理

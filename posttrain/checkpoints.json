@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T08:44:46+08:00",
+  "updated_at": "2026-12-11T09:31:51+08:00",
   "records": [
     {
       "experiment": "NCP-Midtrain-Base",
@@ -465,87 +465,6 @@
       "status": "completed",
       "samples": 20,
       "protocol": "FP32 SSM · No-Think 模式 · ultrafast · 20 题 · 截断率 0.0% (trunc=0.0%) · 轮数/上下文上限=11/20题"
-    },
-    {
-      "experiment": "Qwen3.5-9B-Base (No-Think, FP32)",
-      "checkpoint": "base",
-      "step": 0,
-      "benchmark": "AIME24/25/26",
-      "score": 82.92,
-      "status": "completed",
-      "samples": 30,
-      "protocol": "FP32 SSM · No-Think 模式 · ultrafast · 30 题 · n=16 · 截断率 5.4% (trunc=5.4%)",
-      "variant": "AIME 2025"
-    },
-    {
-      "experiment": "Qwen3.5-9B-Base (No-Think, FP32)",
-      "checkpoint": "base",
-      "step": 0,
-      "benchmark": "BFCL V4",
-      "score": 21.62,
-      "status": "completed",
-      "samples": 800,
-      "protocol": "FP32 SSM · No-Think 模式 · ultrafast · 800 题 · 截断率 0.0% (trunc=0.0%) · 轮数/上下文上限=404/800题 · 响应记录覆盖=796/800题"
-    },
-    {
-      "experiment": "Qwen3.5-9B-Base (No-Think, FP32)",
-      "checkpoint": "base",
-      "step": 0,
-      "benchmark": "HMMT Feb 2026",
-      "score": 67.8,
-      "status": "completed",
-      "samples": 33,
-      "protocol": "FP32 SSM · No-Think 模式 · ultrafast · 33 题 · n=16 · 截断率 10.6% (trunc=10.6%)"
-    },
-    {
-      "experiment": "Qwen3.5-9B-Base (No-Think, FP32)",
-      "checkpoint": "base",
-      "step": 0,
-      "benchmark": "IFBench",
-      "score": 25.33,
-      "status": "completed",
-      "samples": 300,
-      "protocol": "FP32 SSM · No-Think 模式 · ultrafast · 300 题 · 截断率 0.0% (trunc=0.0%)"
-    },
-    {
-      "experiment": "Qwen3.5-9B-Base (No-Think, FP32)",
-      "checkpoint": "base",
-      "step": 0,
-      "benchmark": "LeetCode",
-      "score": 45.56,
-      "status": "completed",
-      "samples": 180,
-      "protocol": "FP32 SSM · No-Think 模式 · ultrafast · 180 题 · 截断率 0.0% (trunc=0.0%)"
-    },
-    {
-      "experiment": "Qwen3.5-9B-Base (No-Think, FP32)",
-      "checkpoint": "base",
-      "step": 0,
-      "benchmark": "LiveCodeBench v6",
-      "score": 58.0,
-      "status": "completed",
-      "samples": 50,
-      "protocol": "FP32 SSM · No-Think 模式 · ultrafast · 50 题 · 截断率 20.0% (trunc=20.0%)"
-    },
-    {
-      "experiment": "Qwen3.5-9B-Base (No-Think, FP32)",
-      "checkpoint": "base",
-      "step": 0,
-      "benchmark": "SWE-Bench Pro Verified",
-      "score": 10.0,
-      "status": "completed",
-      "samples": 20,
-      "protocol": "FP32 SSM · No-Think 模式 · ultrafast · 20 题 · 截断率 0.0% (trunc=0.0%) · 轮数/上下文上限=6/20题"
-    },
-    {
-      "experiment": "Qwen3.5-9B-Base (No-Think, FP32)",
-      "checkpoint": "base",
-      "step": 0,
-      "benchmark": "Terminal-Bench 2.0",
-      "score": 5.0,
-      "status": "completed",
-      "samples": 20,
-      "protocol": "FP32 SSM · No-Think 模式 · ultrafast · 20 题 · 截断率 0.0% (trunc=0.0%) · 轮数/上下文上限=6/20题"
     },
     {
       "experiment": "Sage-SFT-full-v3-cleaned",
@@ -1043,6 +962,16 @@
       "samples": 30,
       "protocol": "FP32 SSM · Think 模式 · ultrafast · 30 题 · n=16 · 截断率 73.3% (trunc=73.3%)",
       "variant": "AIME 2025"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-cleaned (FP32)",
+      "checkpoint": "ep1-hf-1500",
+      "step": 1500,
+      "benchmark": "BFCL V4",
+      "score": 21.25,
+      "status": "completed",
+      "samples": 800,
+      "protocol": "FP32 SSM · Think 模式 · ultrafast · 800 题 · 截断率 1.9% (trunc=1.9%) · 轮数/上下文上限=98/800题"
     },
     {
       "experiment": "Sage-SFT-full-v3-cleaned (FP32)",

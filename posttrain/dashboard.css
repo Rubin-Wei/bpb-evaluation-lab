@@ -896,3 +896,7 @@ h1, h2, h3, h4, p, dl, dd, figure { margin: 0; }
   .matrix-table tbody td.sticky-col,
   .matrix-table thead th.sticky-col { min-width: 170px; }
 }
+
+/* FP32 SSM self-evaluated Qwen baselines. */
+.model-self_post_fp32 { --series-color: #be185d; }
+.model-self_base_fp32_nothink { --series-color: #0369a1; }

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T07:41:10+08:00",
+  "updated_at": "2026-12-11T09:31:51+08:00",
   "models": {
     "self_post": {
       "label": "Qwen3.5-9B (自测)",
@@ -24,6 +24,18 @@
       "short": "Qwen3.5-9B (OpenBMB官方)",
       "group": "official",
       "description": "MiniCPM5-15B-A2.5B 官方对照表（OpenBMB 自测 Think 模式）"
+    },
+    "self_post_fp32": {
+      "label": "Qwen3.5-9B (Think, FP32)",
+      "short": "Qwen Think · FP32",
+      "group": "self",
+      "description": "本轮自测基线：Think 模式，SSM 循环状态 FP32、模型权重 BF16；采样档位与截断率见逐项口径"
+    },
+    "self_base_fp32_nothink": {
+      "label": "Qwen3.5-9B-Base (No-Think, FP32)",
+      "short": "Qwen Base No-Think · FP32",
+      "group": "self",
+      "description": "本轮自测基线：No-Think 模式，SSM 循环状态 FP32、模型权重 BF16；与历史 Think 基线分列"
     }
   },
   "categories": {
@@ -276,13 +288,21 @@
         {
           "source": "ncp_eval",
           "self_base": 41.0,
-          "self_post": 69.67,
-          "protocol": "FP32 SSM · Think 模式 · ultrafast · 300 题 · 截断率 5.7% (trunc=5.7%)",
+          "self_post": 67.67,
+          "protocol": "sandbox_free · Think 模式 · prompt_level_loose · 300 题",
           "previous_self_post": {
             "score": 67.67,
             "protocol": "sandbox_free · Think 模式 · prompt_level_loose · 300 题"
           },
-          "self_base_protocol": "sandbox_free · Think 模式 · prompt_level_loose · 300 题"
+          "self_base_protocol": "sandbox_free · Think 模式 · prompt_level_loose · 300 题",
+          "protocols": {
+            "self_post_fp32": "FP32 SSM · Think 模式 · ultrafast · 300 题 · 截断率 5.7% (trunc=5.7%)",
+            "self_post": "sandbox_free · Think 模式 · prompt_level_loose · 300 题",
+            "self_base": "sandbox_free · Think 模式 · prompt_level_loose · 300 题",
+            "self_base_fp32_nothink": "FP32 SSM · No-Think 模式 · ultrafast · 300 题 · 截断率 0.0% (trunc=0.0%)"
+          },
+          "self_post_fp32": 69.67,
+          "self_base_fp32_nothink": 25.33
         }
       ]
     },
@@ -371,8 +391,13 @@
         },
         {
           "source": "ncp_eval",
-          "self_post": 66.0,
-          "protocol": "FP32 SSM · Think 模式 · ultrafast · 50 题 · 截断率 28.0% (trunc=28.0%)"
+          "protocol": "自有自测基线，详见各模型口径",
+          "protocols": {
+            "self_post_fp32": "FP32 SSM · Think 模式 · ultrafast · 50 题 · 截断率 28.0% (trunc=28.0%)",
+            "self_base_fp32_nothink": "FP32 SSM · No-Think 模式 · ultrafast · 50 题 · 截断率 20.0% (trunc=20.0%)"
+          },
+          "self_post_fp32": 66.0,
+          "self_base_fp32_nothink": 58.0
         }
       ]
     },
@@ -398,8 +423,13 @@
       "runs": [
         {
           "source": "ncp_eval",
-          "self_post": 25.0,
-          "protocol": "FP32 SSM · Think 模式 · ultrafast · 20 题 · 截断率 0.0% (trunc=0.0%) · 轮数/上下文上限=3/20题"
+          "protocol": "自有自测基线，详见各模型口径",
+          "protocols": {
+            "self_post_fp32": "FP32 SSM · Think 模式 · ultrafast · 20 题 · 截断率 0.0% (trunc=0.0%) · 轮数/上下文上限=3/20题",
+            "self_base_fp32_nothink": "FP32 SSM · No-Think 模式 · ultrafast · 20 题 · 截断率 0.0% (trunc=0.0%) · 轮数/上下文上限=6/20题"
+          },
+          "self_post_fp32": 25.0,
+          "self_base_fp32_nothink": 5.0
         }
       ]
     },
@@ -533,8 +563,13 @@
         },
         {
           "source": "ncp_eval",
-          "self_post": 54.38,
-          "protocol": "FP32 SSM · Think 模式 · ultrafast · 800 题 · 截断率 0.0% (trunc=0.0%) · 轮数/上下文上限=15/800题"
+          "protocol": "自有自测基线，详见各模型口径",
+          "protocols": {
+            "self_post_fp32": "FP32 SSM · Think 模式 · ultrafast · 800 题 · 截断率 0.0% (trunc=0.0%) · 轮数/上下文上限=15/800题",
+            "self_base_fp32_nothink": "FP32 SSM · No-Think 模式 · ultrafast · 800 题 · 截断率 0.0% (trunc=0.0%) · 轮数/上下文上限=404/800题 · 响应记录覆盖=796/800题"
+          },
+          "self_post_fp32": 54.38,
+          "self_base_fp32_nothink": 21.62
         }
       ]
     },
@@ -615,13 +650,21 @@
             {
               "source": "ncp_eval",
               "self_base": 83.65,
-              "self_post": 87.29,
-              "protocol": "FP32 SSM · Think 模式 · ultrafast · 30 题 · n=16 · 截断率 7.7% (trunc=7.7%)",
+              "self_post": 62.4,
+              "protocol": "sandbox_free · Think 模式 · avg@32 · 30 题",
               "previous_self_post": {
                 "score": 62.4,
                 "protocol": "sandbox_free · Think 模式 · avg@32 · 30 题"
               },
-              "self_base_protocol": "sandbox_free · Think 模式 · avg@32 · 30 题"
+              "self_base_protocol": "sandbox_free · Think 模式 · avg@32 · 30 题",
+              "protocols": {
+                "self_post_fp32": "FP32 SSM · Think 模式 · ultrafast · 30 题 · n=16 · 截断率 7.7% (trunc=7.7%)",
+                "self_post": "sandbox_free · Think 模式 · avg@32 · 30 题",
+                "self_base": "sandbox_free · Think 模式 · avg@32 · 30 题",
+                "self_base_fp32_nothink": "FP32 SSM · No-Think 模式 · ultrafast · 30 题 · n=16 · 截断率 5.4% (trunc=5.4%)"
+              },
+              "self_post_fp32": 87.29,
+              "self_base_fp32_nothink": 82.92
             }
           ]
         },
@@ -659,13 +702,21 @@
         {
           "source": "ncp_eval",
           "self_base": 70.08,
-          "self_post": 69.7,
-          "protocol": "FP32 SSM · Think 模式 · ultrafast · 33 题 · n=16 · 截断率 15.0% (trunc=15.0%)",
+          "self_post": 42.8,
+          "protocol": "sandbox_free · Think 模式 · avg@32 · 33 题",
           "previous_self_post": {
             "score": 42.8,
             "protocol": "sandbox_free · Think 模式 · avg@32 · 33 题"
           },
-          "self_base_protocol": "sandbox_free · Think 模式 · avg@32 · 33 题"
+          "self_base_protocol": "sandbox_free · Think 模式 · avg@32 · 33 题",
+          "protocols": {
+            "self_post_fp32": "FP32 SSM · Think 模式 · ultrafast · 33 题 · n=16 · 截断率 15.0% (trunc=15.0%)",
+            "self_post": "sandbox_free · Think 模式 · avg@32 · 33 题",
+            "self_base": "sandbox_free · Think 模式 · avg@32 · 33 题",
+            "self_base_fp32_nothink": "FP32 SSM · No-Think 模式 · ultrafast · 33 题 · n=16 · 截断率 10.6% (trunc=10.6%)"
+          },
+          "self_post_fp32": 69.7,
+          "self_base_fp32_nothink": 67.8
         }
       ]
     },
@@ -839,13 +890,21 @@
         {
           "source": "ncp_eval",
           "self_base": 19.17,
-          "self_post": 30.0,
-          "protocol": "FP32 SSM · Think 模式 · ultrafast · 20 题 · 截断率 0.0% (trunc=0.0%) · 轮数/上下文上限=1/20题",
+          "self_post": 35.0,
+          "protocol": "AgentCompass (mini_swe_agent) · 分层 120 题",
           "previous_self_post": {
             "score": 35.0,
             "protocol": "AgentCompass (mini_swe_agent) · 分层 120 题"
           },
-          "self_base_protocol": "AgentCompass (mini_swe_agent) · 分层 120 题"
+          "self_base_protocol": "AgentCompass (mini_swe_agent) · 分层 120 题",
+          "protocols": {
+            "self_post_fp32": "FP32 SSM · Think 模式 · ultrafast · 20 题 · 截断率 0.0% (trunc=0.0%) · 轮数/上下文上限=1/20题",
+            "self_post": "AgentCompass (mini_swe_agent) · 分层 120 题",
+            "self_base": "AgentCompass (mini_swe_agent) · 分层 120 题",
+            "self_base_fp32_nothink": "FP32 SSM · No-Think 模式 · ultrafast · 20 题 · 截断率 0.0% (trunc=0.0%) · 轮数/上下文上限=6/20题"
+          },
+          "self_post_fp32": 30.0,
+          "self_base_fp32_nothink": 10.0
         }
       ]
     },
@@ -917,8 +976,13 @@
       "runs": [
         {
           "source": "ncp_eval",
-          "self_post": 67.78,
-          "protocol": "FP32 SSM · Think 模式 · ultrafast · 180 题 · 截断率 30.0% (trunc=30.0%)"
+          "protocol": "自有自测基线，详见各模型口径",
+          "protocols": {
+            "self_post_fp32": "FP32 SSM · Think 模式 · ultrafast · 180 题 · 截断率 30.0% (trunc=30.0%)",
+            "self_base_fp32_nothink": "FP32 SSM · No-Think 模式 · ultrafast · 180 题 · 截断率 0.0% (trunc=0.0%)"
+          },
+          "self_post_fp32": 67.78,
+          "self_base_fp32_nothink": 45.56
         }
       ]
     }

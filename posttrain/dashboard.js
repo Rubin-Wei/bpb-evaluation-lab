@@ -237,7 +237,7 @@
           cells.set(m.id, {
             score: run[modelId],
             status: 'completed',
-            protocol: run.protocol,
+            protocol: run.protocols?.[modelId] ?? run[modelId + '_protocol'] ?? run.protocol,
             sourceLabel: src?.label ?? run.source,
             sourceUrl: src?.url,
           });
@@ -437,7 +437,8 @@
       if (run) {
         const caption = element('p', 'baseline-meta');
         caption.append(sourceLink(sources[run.source]));
-        if (run.protocol) caption.append(' · ' + run.protocol);
+        const protocol = run.protocols?.[modelId] ?? run[modelId + '_protocol'] ?? run.protocol;
+        if (protocol) caption.append(' · ' + protocol);
         row.append(caption);
       }
       legend.append(row);
@@ -1003,7 +1004,7 @@
 
         const benchMeasures = benchmark.variants ?? [benchmark];
         const hasPoints = benchMeasures.some((m) => trendCheckpoints.results.has(m));
-        const hasSelf = ['self_post', 'self_base'].some((id) => hasModelScore(benchmark, id));
+        const hasSelf = modelEntries.some(([id, meta]) => meta.group === 'self' && hasModelScore(benchmark, id));
         const hasOfficial = ['qwen_official', 'openbmb_official'].some((id) => hasModelScore(benchmark, id));
         const bothOfficial = hasModelScore(benchmark, 'qwen_official') && hasModelScore(benchmark, 'openbmb_official');
 
