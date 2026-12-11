@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T12:14:16+08:00",
+  "updated_at": "2026-12-11T12:16:33+08:00",
   "records": [
     {
       "experiment": "NCP-Midtrain-Base",
@@ -1083,6 +1083,16 @@
       "samples": 30,
       "protocol": "FP32 SSM · Think 模式 · ultrafast · 30 题 · n=16 · 截断率 66.5% (trunc=66.5%)",
       "variant": "AIME 2025"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-cleaned (FP32)",
+      "checkpoint": "ep2-hf-3208",
+      "step": 3208,
+      "benchmark": "BFCL V4",
+      "score": 23.88,
+      "status": "completed",
+      "samples": 800,
+      "protocol": "FP32 SSM · Think 模式 · ultrafast · 800 题 · 截断率 1.4% (trunc=1.4%) · 轮数/上下文上限=93/800题"
     },
     {
       "experiment": "Sage-SFT-full-v3-cleaned (FP32)",
