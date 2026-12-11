@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T11:23:44+08:00",
+  "updated_at": "2026-12-11T11:42:11+08:00",
   "records": [
     {
       "experiment": "NCP-Midtrain-Base",
@@ -1077,6 +1077,17 @@
       "experiment": "Sage-SFT-full-v3-cleaned (FP32)",
       "checkpoint": "ep2-hf-3208",
       "step": 3208,
+      "benchmark": "AIME24/25/26",
+      "score": 26.67,
+      "status": "completed",
+      "samples": 30,
+      "protocol": "FP32 SSM · Think 模式 · ultrafast · 30 题 · n=16 · 截断率 66.5% (trunc=66.5%)",
+      "variant": "AIME 2025"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-cleaned (FP32)",
+      "checkpoint": "ep2-hf-3208",
+      "step": 3208,
       "benchmark": "IFBench",
       "score": 21.0,
       "status": "completed",
@@ -1139,10 +1150,10 @@
       "checkpoint": "ep1-hf-1500",
       "step": 1500,
       "benchmark": "BFCL V4",
-      "score": 47.0,
+      "score": 64.54,
       "status": "completed",
-      "samples": 800,
-      "protocol": "FP32 SSM · Think 模式 · ultrafast · 800 题 · 截断率 0.5% (trunc=0.5%) · 轮数/上下文上限=86/800题"
+      "samples": 4441,
+      "protocol": "FP32 SSM · Think 模式 · fast · 4441 题 · 截断率 0.6% (trunc=0.6%) · 轮数/上下文上限=86/4441题"
     },
     {
       "experiment": "Sage-SFT-full-v3-uncleaned (FP32)",
@@ -1178,6 +1189,26 @@
       "experiment": "Sage-SFT-full-v3-uncleaned (FP32)",
       "checkpoint": "ep1-hf-1500",
       "step": 1500,
+      "benchmark": "LCB-Pro 25Q2(Easy)",
+      "score": 8.0,
+      "status": "completed",
+      "samples": 25,
+      "protocol": "FP32 SSM · Think 模式 · fast · 25 题 · 截断率 88.0% (trunc=88.0%)"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-uncleaned (FP32)",
+      "checkpoint": "ep1-hf-1500",
+      "step": 1500,
+      "benchmark": "LCB-Pro 25Q2(Medium)",
+      "score": 0.0,
+      "status": "completed",
+      "samples": 25,
+      "protocol": "FP32 SSM · Think 模式 · fast · 25 题 · 截断率 100.0% (trunc=100.0%)"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-uncleaned (FP32)",
+      "checkpoint": "ep1-hf-1500",
+      "step": 1500,
       "benchmark": "LeetCode",
       "score": 30.0,
       "status": "completed",
@@ -1193,6 +1224,16 @@
       "status": "completed",
       "samples": 150,
       "protocol": "FP32 SSM · Think 模式 · fast · 150 题 · 截断率 58.7% (trunc=58.7%)"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-uncleaned (FP32)",
+      "checkpoint": "ep1-hf-1500",
+      "step": 1500,
+      "benchmark": "SciCode",
+      "score": 8.28,
+      "status": "completed",
+      "samples": 80,
+      "protocol": "FP32 SSM · Think 模式 · fast · 80 题 · subproblem_correctness · 截断率 28.8% (trunc=28.8%)"
     },
     {
       "experiment": "Sage-SFT-v2-Reshuffled",
