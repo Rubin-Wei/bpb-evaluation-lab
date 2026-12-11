@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T15:40:35+08:00",
+  "updated_at": "2026-12-11T16:04:58+08:00",
   "records": [
     {
       "experiment": "NCP-Midtrain-Base",
@@ -1145,6 +1145,16 @@
       "status": "completed",
       "samples": 100,
       "protocol": "FP32 SSM · Think 模式 · fast · 100 题 · 截断率 29.0% (trunc=29.0%)"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-cleaned (FP32)",
+      "checkpoint": "ep2-hf-3208",
+      "step": 3208,
+      "benchmark": "GraphWalks 128k",
+      "score": 31.35,
+      "status": "completed",
+      "samples": 150,
+      "protocol": "FP32 SSM · Think 模式 · fast · 150 题 · 截断率 3.3% (trunc=3.3%)"
     },
     {
       "experiment": "Sage-SFT-full-v3-cleaned (FP32)",
