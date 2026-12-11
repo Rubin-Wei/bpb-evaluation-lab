@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T16:04:58+08:00",
+  "updated_at": "2026-12-11T20:47:05+08:00",
   "records": [
     {
       "experiment": "NCP-Midtrain-Base",
@@ -1688,6 +1688,66 @@
       "status": "completed",
       "samples": 40,
       "protocol": "AgentCompass (claude_code) · Think 模式 · Lite · 暂停断点已评均分 (40/100 scored, fin=49/100, err=14, infra_fatal=8)"
+    },
+    {
+      "experiment": "通用SFT-interns2 (vLLM-NCP)",
+      "checkpoint": "hf-1454",
+      "step": 1454,
+      "benchmark": "LCB-Pro 25Q2(Easy)",
+      "score": 28.0,
+      "status": "completed",
+      "samples": 25,
+      "protocol": "vLLM-NCP · FP32 SSM · Think · Qwen官方采样(temp=0.6,pp=0.0) · fast · 25题 · 截断率 24.00%"
+    },
+    {
+      "experiment": "通用SFT-interns2 (vLLM-NCP)",
+      "checkpoint": "hf-1454",
+      "step": 1454,
+      "benchmark": "LeetCode",
+      "score": 36.67,
+      "status": "completed",
+      "samples": 180,
+      "protocol": "vLLM-NCP · FP32 SSM · Think · Qwen官方采样(temp=0.6,pp=0.0) · fast · 180题 · 截断率 47.22%"
+    },
+    {
+      "experiment": "通用SFT-interns2 (vLLM-NCP)",
+      "checkpoint": "hf-1454",
+      "step": 1454,
+      "benchmark": "LiveCodeBench v6",
+      "score": 44.0,
+      "status": "completed",
+      "samples": 150,
+      "protocol": "vLLM-NCP · FP32 SSM · Think · Qwen官方采样(temp=0.6,pp=0.0) · fast · 150题 · 截断率 29.33%"
+    },
+    {
+      "experiment": "通用SFT-interns2全量 (vLLM-NCP)",
+      "checkpoint": "hf-5536",
+      "step": 5536,
+      "benchmark": "LCB-Pro 25Q2(Easy)",
+      "score": 24.0,
+      "status": "completed",
+      "samples": 25,
+      "protocol": "vLLM-NCP · FP32 SSM · Think · Qwen官方采样(temp=0.6,pp=0.0) · fast · 25题 · 截断率 28.00%"
+    },
+    {
+      "experiment": "通用SFT-interns2全量 (vLLM-NCP)",
+      "checkpoint": "hf-5536",
+      "step": 5536,
+      "benchmark": "LeetCode",
+      "score": 47.22,
+      "status": "completed",
+      "samples": 180,
+      "protocol": "vLLM-NCP · FP32 SSM · Think · Qwen官方采样(temp=0.6,pp=0.0) · fast · 180题 · 截断率 36.67%"
+    },
+    {
+      "experiment": "通用SFT-interns2全量 (vLLM-NCP)",
+      "checkpoint": "hf-5536",
+      "step": 5536,
+      "benchmark": "LiveCodeBench v6",
+      "score": 36.0,
+      "status": "completed",
+      "samples": 150,
+      "protocol": "vLLM-NCP · FP32 SSM · Think · Qwen官方采样(temp=0.6,pp=0.0) · fast · 150题 · 截断率 42.67%"
     }
   ]
 }
