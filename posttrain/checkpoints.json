@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T09:58:50+08:00",
+  "updated_at": "2026-12-11T10:08:35+08:00",
   "records": [
     {
       "experiment": "NCP-Midtrain-Base",
@@ -991,6 +991,16 @@
       "score": null,
       "status": "incomplete",
       "protocol": "AgentCompass (claude_code) · Lite · 100 题 · 未完整完成"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-cleaned (Claude Code, FP32)",
+      "checkpoint": "ep1-hf-1500",
+      "step": 1500,
+      "benchmark": "Terminal-Bench 2.0",
+      "score": 5.0,
+      "status": "completed",
+      "samples": 20,
+      "protocol": "FP32 SSM · Think 模式 · ultrafast · 20 题 · Claude Code · 截断率 4.2% (trunc=4.2%) · 轮数/上下文上限=2/20题"
     },
     {
       "experiment": "Sage-SFT-full-v3-cleaned (FP32)",
