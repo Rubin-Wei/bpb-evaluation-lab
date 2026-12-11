@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T21:17:31+08:00",
+  "updated_at": "2026-12-11T21:47:50+08:00",
   "records": [
     {
       "experiment": "NCP-Midtrain-Base",
@@ -1715,6 +1715,26 @@
       "experiment": "通用SFT-interns2 (vLLM-NCP)",
       "checkpoint": "hf-1454",
       "step": 1454,
+      "benchmark": "C-Eval",
+      "score": 76.23,
+      "status": "completed",
+      "samples": 1346,
+      "protocol": "vLLM-NCP · FP32 SSM · Think · Qwen官方采样(temp=1.0,pp=1.5) · fast · 1346题 · 截断率 0.45%"
+    },
+    {
+      "experiment": "通用SFT-interns2 (vLLM-NCP)",
+      "checkpoint": "hf-1454",
+      "step": 1454,
+      "benchmark": "GPQA Diamond",
+      "score": 60.61,
+      "status": "completed",
+      "samples": 198,
+      "protocol": "vLLM-NCP · FP32 SSM · Think · Qwen官方采样(temp=1.0,pp=1.5) · fast · 198题 · 截断率 3.54%"
+    },
+    {
+      "experiment": "通用SFT-interns2 (vLLM-NCP)",
+      "checkpoint": "hf-1454",
+      "step": 1454,
       "benchmark": "HMMT Feb 2026",
       "score": 68.75,
       "status": "completed",
@@ -1772,6 +1792,16 @@
       "protocol": "vLLM-NCP · FP32 SSM · Think · Qwen官方采样(temp=0.6,pp=0.0) · fast · 378题 · 截断率 5.03%"
     },
     {
+      "experiment": "通用SFT-interns2 (vLLM-NCP)",
+      "checkpoint": "hf-1454",
+      "step": 1454,
+      "benchmark": "SciCode",
+      "score": 19.82,
+      "status": "completed",
+      "samples": 80,
+      "protocol": "vLLM-NCP · FP32 SSM · Think · Qwen官方采样(temp=0.6,pp=0.0 · 无工具生成 · subproblem_correctness) · fast · 80题 · 截断率 30.77%"
+    },
+    {
       "experiment": "通用SFT-interns2全量 (vLLM-NCP)",
       "checkpoint": "hf-5536",
       "step": 5536,
@@ -1792,6 +1822,26 @@
       "samples": 30,
       "protocol": "vLLM-NCP · FP32 SSM · Think · Qwen官方采样(temp=1.0,pp=1.5) · fast · 30题 · n=32 · 截断率 5.52%",
       "variant": "AIME 2026"
+    },
+    {
+      "experiment": "通用SFT-interns2全量 (vLLM-NCP)",
+      "checkpoint": "hf-5536",
+      "step": 5536,
+      "benchmark": "C-Eval",
+      "score": 75.41,
+      "status": "completed",
+      "samples": 1346,
+      "protocol": "vLLM-NCP · FP32 SSM · Think · Qwen官方采样(temp=1.0,pp=1.5) · fast · 1346题 · 截断率 0.74%"
+    },
+    {
+      "experiment": "通用SFT-interns2全量 (vLLM-NCP)",
+      "checkpoint": "hf-5536",
+      "step": 5536,
+      "benchmark": "GPQA Diamond",
+      "score": 57.07,
+      "status": "completed",
+      "samples": 198,
+      "protocol": "vLLM-NCP · FP32 SSM · Think · Qwen官方采样(temp=1.0,pp=1.5) · fast · 198题 · 截断率 7.58%"
     },
     {
       "experiment": "通用SFT-interns2全量 (vLLM-NCP)",
