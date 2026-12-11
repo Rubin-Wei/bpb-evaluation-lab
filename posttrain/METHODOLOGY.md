@@ -37,6 +37,14 @@ NCP 中训练底座及 Sage SFT 结果作为训练评测写入 checkpoint 系列
 
 下文四列成绩表为历史基线参考；本轮 FP32 的最新结果见看板新增基线列及逐项悬停口径。
 
+## Claude Code Harness 对照评测
+
+除主线 `mini_swe_agent` 外，工作区还对 Fast 档 4 项容器基准（`SWE-Bench Pro Verified`、`SkillsBench`、`Terminal-Bench 2.0`、`Workspace-Bench-Lite`）补充了 `AgentCompass (claude_code)` 对照评测（Think 模式）：
+
+- **自有对照基线列（`self_post_claude_code`）**：`Qwen3.5-9B (自测, Claude Code)` 独立写入 `baselines.json`，不覆盖原有基线。
+- **NCP 训练实验列**：`NCP-Midtrain-Base (Claude Code)`（`midtrain-hf-22000`, `step=0`）与 `Sage-SFT-v2-Reshuffled (Claude Code)`（`hf-1786`, `step=1786`）写入 `checkpoints.json`。
+- **计分与断点口径**：完整跑完且含 `model_fatal`（如超出单轮输出长度或多模态 400）的基准按 `model_fatal=0` 计入全量分母（`passed_sum / total`）；纯 `infra_fatal` 或人工暂停断点基准按已评子集均值接入，并在每条 `protocol` 注明实测题数与 `fatal` 拆分。
+
 ## 逐项分数与口径
 
 ### 知识、数学与科学推理

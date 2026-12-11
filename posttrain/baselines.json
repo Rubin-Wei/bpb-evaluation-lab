@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T09:31:51+08:00",
+  "updated_at": "2026-12-11T09:56:10+08:00",
   "models": {
     "self_post": {
       "label": "Qwen3.5-9B (自测)",
@@ -36,6 +36,12 @@
       "short": "Qwen Base No-Think · FP32",
       "group": "self",
       "description": "本轮自测基线：No-Think 模式，SSM 循环状态 FP32、模型权重 BF16；与历史 Think 基线分列"
+    },
+    "self_post_claude_code": {
+      "label": "Qwen3.5-9B (自测, Claude Code)",
+      "short": "Qwen · Claude Code",
+      "group": "self",
+      "description": "本工作区 AgentCompass (claude_code) Harness · Think 模式自测 Qwen3.5-9B；实测题数与 fatal 口径见逐项 protocol"
     }
   },
   "categories": {
@@ -426,10 +432,12 @@
           "protocol": "自有自测基线，详见各模型口径",
           "protocols": {
             "self_post_fp32": "FP32 SSM · Think 模式 · ultrafast · 20 题 · 截断率 0.0% (trunc=0.0%) · 轮数/上下文上限=3/20题",
-            "self_base_fp32_nothink": "FP32 SSM · No-Think 模式 · ultrafast · 20 题 · 截断率 0.0% (trunc=0.0%) · 轮数/上下文上限=6/20题"
+            "self_base_fp32_nothink": "FP32 SSM · No-Think 模式 · ultrafast · 20 题 · 截断率 0.0% (trunc=0.0%) · 轮数/上下文上限=6/20题",
+            "self_post_claude_code": "AgentCompass (claude_code) · Think 模式 · 已评子集均分 (78/89, err=28, infra_fatal=11, model_fatal=0)"
           },
           "self_post_fp32": 25.0,
-          "self_base_fp32_nothink": 5.0
+          "self_base_fp32_nothink": 5.0,
+          "self_post_claude_code": 24.36
         }
       ]
     },
@@ -507,7 +515,16 @@
       "category": "agent",
       "metric": "score",
       "unit": "%",
-      "runs": []
+      "runs": [
+        {
+          "source": "ncp_eval",
+          "protocol": "AgentCompass (claude_code) · Think 模式 · v1.1 · 已评子集均分 (81/87, err=13, infra_fatal=6, model_fatal=0)",
+          "protocols": {
+            "self_post_claude_code": "AgentCompass (claude_code) · Think 模式 · v1.1 · 已评子集均分 (81/87, err=13, infra_fatal=6, model_fatal=0)"
+          },
+          "self_post_claude_code": 8.5
+        }
+      ]
     },
     {
       "name": "WideSearch",
@@ -525,7 +542,12 @@
         {
           "source": "ncp_eval",
           "self_post": 42.17,
-          "protocol": "AgentCompass (mini_swe_agent) · Lite · 100 题"
+          "protocol": "AgentCompass (mini_swe_agent) · Lite · 100 题",
+          "protocols": {
+            "self_post": "AgentCompass (mini_swe_agent) · Lite · 100 题",
+            "self_post_claude_code": "AgentCompass (claude_code) · Think 模式 · Lite · 暂停断点已评均分 (91/100 scored, fin=99/100, err=2, infra_fatal=6)"
+          },
+          "self_post_claude_code": 41.5
         }
       ]
     },
@@ -901,10 +923,12 @@
             "self_post_fp32": "FP32 SSM · Think 模式 · ultrafast · 20 题 · 截断率 0.0% (trunc=0.0%) · 轮数/上下文上限=1/20题",
             "self_post": "AgentCompass (mini_swe_agent) · 分层 120 题",
             "self_base": "AgentCompass (mini_swe_agent) · 分层 120 题",
-            "self_base_fp32_nothink": "FP32 SSM · No-Think 模式 · ultrafast · 20 题 · 截断率 0.0% (trunc=0.0%) · 轮数/上下文上限=6/20题"
+            "self_base_fp32_nothink": "FP32 SSM · No-Think 模式 · ultrafast · 20 题 · 截断率 0.0% (trunc=0.0%) · 轮数/上下文上限=6/20题",
+            "self_post_claude_code": "AgentCompass (claude_code) · Think 模式 · 分层 120 题 (120/120, PASS, err=8, fatal=0)"
           },
           "self_post_fp32": 30.0,
-          "self_base_fp32_nothink": 10.0
+          "self_base_fp32_nothink": 10.0,
+          "self_post_claude_code": 12.5
         }
       ]
     },

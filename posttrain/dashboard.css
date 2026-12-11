@@ -926,3 +926,6 @@ h1, h2, h3, h4, p, dl, dd, figure { margin: 0; }
 /* FP32 SSM self-evaluated Qwen baselines. */
 .model-self_post_fp32 { --series-color: #be185d; }
 .model-self_base_fp32_nothink { --series-color: #0369a1; }
+
+/* Claude Code harness self-evaluated Qwen3.5-9B baseline. */
+.model-self_post_claude_code { --series-color: #7c3aed; }

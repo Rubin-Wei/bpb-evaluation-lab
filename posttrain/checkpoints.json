@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T09:31:51+08:00",
+  "updated_at": "2026-12-11T09:56:10+08:00",
   "records": [
     {
       "experiment": "NCP-Midtrain-Base",
@@ -219,6 +219,46 @@
       "score": 36.85,
       "samples": 26529,
       "protocol": "sandbox_free · Think 模式 · 26,529 题 · midtrain step-22000"
+    },
+    {
+      "experiment": "NCP-Midtrain-Base (Claude Code)",
+      "checkpoint": "midtrain-hf-22000",
+      "step": 0,
+      "benchmark": "SWE-Bench Pro Verified",
+      "score": 8.33,
+      "status": "completed",
+      "samples": 120,
+      "protocol": "AgentCompass (claude_code) · Think 模式 · 分层 120 题 · midtrain step-22000 · model_fatal 计 0 全量口径 (10/120, 已评 ref=9.62% [104/120], err=66, model_fatal=15, infra_fatal=1)"
+    },
+    {
+      "experiment": "NCP-Midtrain-Base (Claude Code)",
+      "checkpoint": "midtrain-hf-22000",
+      "step": 0,
+      "benchmark": "SkillsBench",
+      "score": 1.97,
+      "status": "completed",
+      "samples": 87,
+      "protocol": "AgentCompass (claude_code) · Think 模式 · v1.1 · midtrain step-22000 · model_fatal 计 0 全量口径 (1.71/87, 已评 ref=3.42% [50/87], err=42, model_fatal=35, infra_fatal=2)"
+    },
+    {
+      "experiment": "NCP-Midtrain-Base (Claude Code)",
+      "checkpoint": "midtrain-hf-22000",
+      "step": 0,
+      "benchmark": "Terminal-Bench 2.0",
+      "score": 2.33,
+      "status": "completed",
+      "samples": 86,
+      "protocol": "AgentCompass (claude_code) · Think 模式 · midtrain step-22000 · 已评子集均分 (86/89, err=75, infra_fatal=3, model_fatal=0)"
+    },
+    {
+      "experiment": "NCP-Midtrain-Base (Claude Code)",
+      "checkpoint": "midtrain-hf-22000",
+      "step": 0,
+      "benchmark": "Workspace-Bench-Lite",
+      "score": 11.87,
+      "status": "completed",
+      "samples": 45,
+      "protocol": "AgentCompass (claude_code) · Think 模式 · Lite · midtrain step-22000 · 暂停断点已评均分 (45/100 scored, fin=57/100, err=25, infra_fatal=11)"
     },
     {
       "experiment": "NCP-Midtrain-Base (No-Think)",
@@ -1283,6 +1323,46 @@
       "score": 6.51,
       "samples": 80,
       "protocol": "AgentCompass (scicode_tool_use) · subproblem_correctness · 80 题 / 338 子题"
+    },
+    {
+      "experiment": "Sage-SFT-v2-Reshuffled (Claude Code)",
+      "checkpoint": "hf-1786",
+      "step": 1786,
+      "benchmark": "SWE-Bench Pro Verified",
+      "score": 15.0,
+      "status": "completed",
+      "samples": 120,
+      "protocol": "AgentCompass (claude_code) · Think 模式 · 分层 120 题 · model_fatal 计 0 全量口径 (18/120, 已评 ref=17.65% [102/120], err=74, model_fatal=17, infra_fatal=1)"
+    },
+    {
+      "experiment": "Sage-SFT-v2-Reshuffled (Claude Code)",
+      "checkpoint": "hf-1786",
+      "step": 1786,
+      "benchmark": "SkillsBench",
+      "score": 2.3,
+      "status": "completed",
+      "samples": 87,
+      "protocol": "AgentCompass (claude_code) · Think 模式 · v1.1 · model_fatal 计 0 全量口径 (2.0/87, 已评 ref=3.57% [56/87], err=50, model_fatal=26, infra_fatal=5)"
+    },
+    {
+      "experiment": "Sage-SFT-v2-Reshuffled (Claude Code)",
+      "checkpoint": "hf-1786",
+      "step": 1786,
+      "benchmark": "Terminal-Bench 2.0",
+      "score": 12.5,
+      "status": "completed",
+      "samples": 40,
+      "protocol": "AgentCompass (claude_code) · Think 模式 · 暂停断点已评均分 (5/40 scored, fin=43/89, err=35, infra_fatal=3)"
+    },
+    {
+      "experiment": "Sage-SFT-v2-Reshuffled (Claude Code)",
+      "checkpoint": "hf-1786",
+      "step": 1786,
+      "benchmark": "Workspace-Bench-Lite",
+      "score": 17.35,
+      "status": "completed",
+      "samples": 40,
+      "protocol": "AgentCompass (claude_code) · Think 模式 · Lite · 暂停断点已评均分 (40/100 scored, fin=49/100, err=14, infra_fatal=8)"
     }
   ]
 }
