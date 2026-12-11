@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T11:42:11+08:00",
+  "updated_at": "2026-12-11T12:14:16+08:00",
   "records": [
     {
       "experiment": "NCP-Midtrain-Base",
@@ -1088,6 +1088,16 @@
       "experiment": "Sage-SFT-full-v3-cleaned (FP32)",
       "checkpoint": "ep2-hf-3208",
       "step": 3208,
+      "benchmark": "HMMT Feb 2026",
+      "score": 14.58,
+      "status": "completed",
+      "samples": 33,
+      "protocol": "FP32 SSM · Think 模式 · ultrafast · 33 题 · n=16 · 截断率 80.9% (trunc=80.9%)"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-cleaned (FP32)",
+      "checkpoint": "ep2-hf-3208",
+      "step": 3208,
       "benchmark": "IFBench",
       "score": 21.0,
       "status": "completed",
@@ -1133,6 +1143,17 @@
       "status": "completed",
       "samples": 20,
       "protocol": "FP32 SSM · Think 模式 · ultrafast · 20 题 · Claude Code · 截断率 2.9%–3.0% (trunc=2.9%–3.0%) · 结束原因记录覆盖=2404/2405轮 · 轮数/上下文上限=3/20题"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-uncleaned (FP32)",
+      "checkpoint": "ep1-hf-1500",
+      "step": 1500,
+      "benchmark": "AIME24/25/26",
+      "score": 24.9,
+      "status": "completed",
+      "samples": 30,
+      "protocol": "FP32 SSM · Think 模式 · fast · 30 题 · n=32 · 截断率 69.5% (trunc=69.5%)",
+      "variant": "AIME 2024"
     },
     {
       "experiment": "Sage-SFT-full-v3-uncleaned (FP32)",
