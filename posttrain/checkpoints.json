@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T11:41:51+08:00",
+  "updated_at": "2026-12-12T12:11:53+08:00",
   "records": [
     {
       "experiment": "InternS2-1454-AutoBench-High-v1 (vLLM-NCP)",
@@ -57,6 +57,26 @@
       "experiment": "InternS2-1454-AutoBench-High-v1 (vLLM-NCP)",
       "checkpoint": "hf-99",
       "step": 99,
+      "benchmark": "IFBench",
+      "score": 32.33,
+      "status": "completed",
+      "samples": 300,
+      "protocol": "vLLM-NCP · FP32 SSM · Think · Qwen官方采样(temp=1.0,pp=1.5) · fast · 300题 · 截断率 8.67%"
+    },
+    {
+      "experiment": "InternS2-1454-AutoBench-High-v1 (vLLM-NCP)",
+      "checkpoint": "hf-99",
+      "step": 99,
+      "benchmark": "IFEval",
+      "score": 55.82,
+      "status": "completed",
+      "samples": 541,
+      "protocol": "vLLM-NCP · FP32 SSM · Think · Qwen官方采样(temp=1.0,pp=1.5) · fast · 541题 · 截断率 3.51%"
+    },
+    {
+      "experiment": "InternS2-1454-AutoBench-High-v1 (vLLM-NCP)",
+      "checkpoint": "hf-99",
+      "step": 99,
       "benchmark": "LCB-Pro 25Q2(Easy)",
       "score": 16.0,
       "status": "completed",
@@ -107,6 +127,26 @@
       "experiment": "InternS2-1454-AutoBench-High-v1 (vLLM-NCP)",
       "checkpoint": "hf-99",
       "step": 99,
+      "benchmark": "MMLU-Redux",
+      "score": 83.62,
+      "status": "completed",
+      "samples": 5330,
+      "protocol": "vLLM-NCP · FP32 SSM · Think · Qwen官方采样(temp=1.0,pp=1.5) · fast · 5330题 · 截断率 0.19%"
+    },
+    {
+      "experiment": "InternS2-1454-AutoBench-High-v1 (vLLM-NCP)",
+      "checkpoint": "hf-99",
+      "step": 99,
+      "benchmark": "RBench",
+      "score": 46.62,
+      "status": "completed",
+      "samples": 2188,
+      "protocol": "vLLM-NCP · FP32 SSM · Think · Qwen官方采样(temp=1.0,pp=1.5) · fast · 2188题 · 截断率 12.11% · RBench-EN=48.35 / RBench-ZH=44.88"
+    },
+    {
+      "experiment": "InternS2-1454-AutoBench-High-v1 (vLLM-NCP)",
+      "checkpoint": "hf-99",
+      "step": 99,
       "benchmark": "SciCode",
       "score": 17.75,
       "status": "completed",
@@ -123,6 +163,27 @@
       "samples": 30,
       "protocol": "vLLM-NCP · FP32 SSM · Think · Qwen官方采样(temp=1.0,pp=1.5) · fast · 30题 · n=32 · 截断率 12.08%",
       "variant": "AIME 2024"
+    },
+    {
+      "experiment": "InternS2-1454-AutoBench-High-v1 (vLLM-NCP)",
+      "checkpoint": "hf-297",
+      "step": 297,
+      "benchmark": "AIME24/25/26",
+      "score": 66.46,
+      "status": "completed",
+      "samples": 30,
+      "protocol": "vLLM-NCP · FP32 SSM · Think · Qwen官方采样(temp=1.0,pp=1.5) · fast · 30题 · n=32 · 截断率 12.50%",
+      "variant": "AIME 2026"
+    },
+    {
+      "experiment": "InternS2-1454-AutoBench-High-v1 (vLLM-NCP)",
+      "checkpoint": "hf-297",
+      "step": 297,
+      "benchmark": "HMMT Feb 2026",
+      "score": 58.71,
+      "status": "completed",
+      "samples": 33,
+      "protocol": "vLLM-NCP · FP32 SSM · Think · Qwen官方采样(temp=1.0,pp=1.5) · fast · 33题 · n=32 · 截断率 23.58%"
     },
     {
       "experiment": "InternS2-1454-AutoBench-High-v1 (vLLM-NCP)",
@@ -168,6 +229,77 @@
       "experiment": "InternS2-1454-AutoBench-High-v1 (vLLM-NCP)",
       "checkpoint": "hf-297",
       "step": 297,
+      "benchmark": "MBPP+",
+      "score": 64.81,
+      "status": "completed",
+      "samples": 378,
+      "protocol": "vLLM-NCP · FP32 SSM · Think · Qwen官方采样(temp=0.6,pp=0.0) · fast · 378题 · 截断率 4.76%"
+    },
+    {
+      "experiment": "InternS2-1454-AutoBench-High-v1 (vLLM-NCP)",
+      "checkpoint": "hf-297",
+      "step": 297,
+      "benchmark": "SciCode",
+      "score": 19.82,
+      "status": "completed",
+      "samples": 80,
+      "protocol": "vLLM-NCP · FP32 SSM · Think · Qwen官方采样(temp=0.6,pp=0.0 · 无工具生成 · subproblem_correctness) · fast · 80题 · 截断率 22.78%"
+    },
+    {
+      "experiment": "InternS2-1454-AutoBench-High-v1 (vLLM-NCP)",
+      "checkpoint": "hf-394",
+      "step": 394,
+      "benchmark": "AIME24/25/26",
+      "score": 62.5,
+      "status": "completed",
+      "samples": 30,
+      "protocol": "vLLM-NCP · FP32 SSM · Think · Qwen官方采样(temp=1.0,pp=1.5) · fast · 30题 · n=32 · 截断率 13.44%",
+      "variant": "AIME 2024"
+    },
+    {
+      "experiment": "InternS2-1454-AutoBench-High-v1 (vLLM-NCP)",
+      "checkpoint": "hf-394",
+      "step": 394,
+      "benchmark": "LCB-Pro 25Q2(Easy)",
+      "score": 20.0,
+      "status": "completed",
+      "samples": 25,
+      "protocol": "vLLM-NCP · FP32 SSM · Think · Qwen官方采样(temp=0.6,pp=0.0) · fast · 25题 · 截断率 72.00%"
+    },
+    {
+      "experiment": "InternS2-1454-AutoBench-High-v1 (vLLM-NCP)",
+      "checkpoint": "hf-394",
+      "step": 394,
+      "benchmark": "LeetCode",
+      "score": 45.0,
+      "status": "completed",
+      "samples": 180,
+      "protocol": "vLLM-NCP · FP32 SSM · Think · Qwen官方采样(temp=0.6,pp=0.0) · fast · 180题 · 截断率 42.78%"
+    },
+    {
+      "experiment": "InternS2-1454-AutoBench-High-v1 (vLLM-NCP)",
+      "checkpoint": "hf-394",
+      "step": 394,
+      "benchmark": "LiveCodeBench v6",
+      "score": 45.33,
+      "status": "completed",
+      "samples": 150,
+      "protocol": "vLLM-NCP · FP32 SSM · Think · Qwen官方采样(temp=0.6,pp=0.0) · fast · 150题 · 截断率 40.67%"
+    },
+    {
+      "experiment": "InternS2-1454-AutoBench-High-v1 (vLLM-NCP)",
+      "checkpoint": "hf-394",
+      "step": 394,
+      "benchmark": "LongBench v2",
+      "score": 40.16,
+      "status": "completed",
+      "samples": 503,
+      "protocol": "vLLM-NCP · FP32 SSM · Think · Qwen官方采样(temp=1.0,pp=1.5) · fast · 503题 · 截断率 4.57%"
+    },
+    {
+      "experiment": "InternS2-1454-AutoBench-High-v1 (vLLM-NCP)",
+      "checkpoint": "hf-394",
+      "step": 394,
       "benchmark": "MBPP+",
       "score": 64.81,
       "status": "completed",
