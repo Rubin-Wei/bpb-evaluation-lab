@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T18:23:33+08:00",
+  "updated_at": "2026-12-12T18:27:06+08:00",
   "records": [
     {
       "experiment": "InternS2-1454-AutoBench-High-v1 (vLLM-NCP)",
@@ -680,6 +680,16 @@
       "samples": 30,
       "protocol": "vLLM-NCP · FP32 SSM · Think · Qwen官方采样(temp=1.0,pp=1.5) · fast · 30题 · n=32 · 截断率 46.46%",
       "variant": "AIME 2026"
+    },
+    {
+      "experiment": "InternS2-1454-Sage-v3-uncleaned (vLLM-NCP)",
+      "checkpoint": "ep1-hf-1500",
+      "step": 1500,
+      "benchmark": "GPQA Diamond",
+      "score": 32.83,
+      "status": "completed",
+      "samples": 198,
+      "protocol": "vLLM-NCP · FP32 SSM · Think · Qwen官方采样(temp=1.0,pp=1.5) · fast · 198题 · 截断率 35.35%"
     },
     {
       "experiment": "InternS2-1454-Sage-v3-uncleaned (vLLM-NCP)",
