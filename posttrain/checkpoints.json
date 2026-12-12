@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T14:11:58+08:00",
+  "updated_at": "2026-12-12T14:12:35+08:00",
   "records": [
     {
       "experiment": "InternS2-1454-AutoBench-High-v1 (vLLM-NCP)",
@@ -341,6 +341,16 @@
       "experiment": "InternS2-1454-AutoBench-High-v1 (vLLM-NCP)",
       "checkpoint": "hf-297",
       "step": 297,
+      "benchmark": "AutomationBench",
+      "status": "completed",
+      "score": 25.86,
+      "samples": 600,
+      "protocol": "vLLM-NCP · FP32 SSM · Think · 原生 AutomationBench 1.0.6 · 全集600题 · max_steps=50 · avg_score ×100 · 截断率 0.03%（原生中断标记4题，保留原分不补测）"
+    },
+    {
+      "experiment": "InternS2-1454-AutoBench-High-v1 (vLLM-NCP)",
+      "checkpoint": "hf-297",
+      "step": 297,
       "benchmark": "C-Eval",
       "score": 73.33,
       "status": "completed",
@@ -488,6 +498,16 @@
       "samples": 30,
       "protocol": "vLLM-NCP · FP32 SSM · Think · Qwen官方采样(temp=1.0,pp=1.5) · fast · 30题 · n=32 · 截断率 11.04%",
       "variant": "AIME 2026"
+    },
+    {
+      "experiment": "InternS2-1454-AutoBench-High-v1 (vLLM-NCP)",
+      "checkpoint": "hf-394",
+      "step": 394,
+      "benchmark": "AutomationBench",
+      "status": "completed",
+      "score": 28.09,
+      "samples": 600,
+      "protocol": "vLLM-NCP · FP32 SSM · Think · 原生 AutomationBench 1.0.6 · 全集600题 · max_steps=50 · avg_score ×100 · 截断率 0.07%（原生中断标记1题，保留原分不补测）"
     },
     {
       "experiment": "InternS2-1454-AutoBench-High-v1 (vLLM-NCP)",
