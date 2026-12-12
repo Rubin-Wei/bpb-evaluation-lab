@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T17:39:33+08:00",
+  "updated_at": "2026-12-12T17:57:16+08:00",
   "records": [
     {
       "experiment": "InternS2-1454-AutoBench-High-v1 (vLLM-NCP)",
@@ -669,6 +669,17 @@
       "samples": 30,
       "protocol": "vLLM-NCP · FP32 SSM · Think · Qwen官方采样(temp=1.0,pp=1.5) · fast · 30题 · n=32 · 截断率 40.10%",
       "variant": "AIME 2024"
+    },
+    {
+      "experiment": "InternS2-1454-Sage-v3-uncleaned (vLLM-NCP)",
+      "checkpoint": "ep1-hf-1500",
+      "step": 1500,
+      "benchmark": "AIME24/25/26",
+      "score": 40.83,
+      "status": "completed",
+      "samples": 30,
+      "protocol": "vLLM-NCP · FP32 SSM · Think · Qwen官方采样(temp=1.0,pp=1.5) · fast · 30题 · n=32 · 截断率 46.46%",
+      "variant": "AIME 2026"
     },
     {
       "experiment": "InternS2-1454-Sage-v3-uncleaned (vLLM-NCP)",
