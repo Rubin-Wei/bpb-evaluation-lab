@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T16:57:09+08:00",
+  "updated_at": "2026-12-12T17:27:08+08:00",
   "records": [
     {
       "experiment": "InternS2-1454-AutoBench-High-v1 (vLLM-NCP)",
@@ -653,6 +653,17 @@
       "experiment": "InternS2-1454-Sage-v3-uncleaned (vLLM-NCP)",
       "checkpoint": "ep1-hf-1500",
       "step": 1500,
+      "benchmark": "AIME24/25/26",
+      "score": 41.46,
+      "status": "completed",
+      "samples": 30,
+      "protocol": "vLLM-NCP · FP32 SSM · Think · Qwen官方采样(temp=1.0,pp=1.5) · fast · 30题 · n=32 · 截断率 40.10%",
+      "variant": "AIME 2024"
+    },
+    {
+      "experiment": "InternS2-1454-Sage-v3-uncleaned (vLLM-NCP)",
+      "checkpoint": "ep1-hf-1500",
+      "step": 1500,
       "benchmark": "LCB-Pro 25Q2(Easy)",
       "score": 12.0,
       "status": "completed",
@@ -698,6 +709,16 @@
       "status": "completed",
       "samples": 378,
       "protocol": "vLLM-NCP · FP32 SSM · Think · Qwen官方采样(temp=0.6,pp=0.0) · fast · 378题 · 截断率 12.96%"
+    },
+    {
+      "experiment": "InternS2-1454-Sage-v3-uncleaned (vLLM-NCP)",
+      "checkpoint": "ep1-hf-1500",
+      "step": 1500,
+      "benchmark": "SciCode",
+      "score": 13.91,
+      "status": "completed",
+      "samples": 80,
+      "protocol": "vLLM-NCP · FP32 SSM · Think · Qwen官方采样(temp=0.6,pp=0.0 · 无工具生成 · subproblem_correctness) · fast · 80题 · 截断率 55.03%"
     },
     {
       "experiment": "NCP-Midtrain-Base",
@@ -2462,6 +2483,16 @@
       "samples": 30,
       "protocol": "vLLM-NCP · FP32 SSM · Think · Qwen官方采样(temp=1.0,pp=1.5) · fast · 30题 · n=32 · 截断率 59.58%",
       "variant": "AIME 2026"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-uncleaned (vLLM-NCP)",
+      "checkpoint": "ep2-hf-3498",
+      "step": 3498,
+      "benchmark": "C-Eval",
+      "score": 73.55,
+      "status": "completed",
+      "samples": 1346,
+      "protocol": "vLLM-NCP · FP32 SSM · Think · Qwen官方采样(temp=1.0,pp=1.5) · fast · 1346题 · 截断率 1.63%"
     },
     {
       "experiment": "Sage-SFT-full-v3-uncleaned (vLLM-NCP)",
