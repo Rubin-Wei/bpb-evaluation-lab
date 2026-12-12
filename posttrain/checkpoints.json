@@ -1,6 +1,16 @@
 {
-  "updated_at": "2026-12-11T22:04:23+08:00",
+  "updated_at": "2026-12-12T10:34:02+08:00",
   "records": [
+    {
+      "experiment": "InternS2-1454-AutoBench-High-v1 (vLLM-NCP)",
+      "checkpoint": "hf-99",
+      "step": 99,
+      "benchmark": "LeetCode",
+      "score": 35.0,
+      "status": "completed",
+      "samples": 180,
+      "protocol": "vLLM-NCP · FP32 SSM · Think · Qwen官方采样(temp=0.6,pp=0.0) · fast · 180题 · 截断率 57.22%"
+    },
     {
       "experiment": "NCP-Midtrain-Base",
       "checkpoint": "midtrain-hf-22000",
