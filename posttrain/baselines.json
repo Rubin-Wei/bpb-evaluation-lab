@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T10:33:54+08:00",
+  "updated_at": "2026-12-12T11:03:52+08:00",
   "models": {
     "self_post": {
       "label": "Qwen3.5-9B (自测)",
@@ -389,9 +389,11 @@
           "self_post": 55.47,
           "protocol": "sandbox_free · Think 模式 · 503 题",
           "protocols": {
-            "self_base_vllm_nothink": "vLLM-NCP · FP32 SSM · No-Think · Qwen官方采样(temp=0.7,pp=1.5,top_p=0.8) · fast · 503题 · 截断率 0.00%"
+            "self_base_vllm_nothink": "vLLM-NCP · FP32 SSM · No-Think · Qwen官方采样(temp=0.7,pp=1.5,top_p=0.8) · fast · 503题 · 截断率 0.00%",
+            "self_post_vllm": "vLLM-NCP · FP32 SSM · Think · Qwen官方采样(temp=1.0,pp=1.5) · fast · 503题 · 截断率 0.40%"
           },
-          "self_base_vllm_nothink": 37.38
+          "self_base_vllm_nothink": 37.38,
+          "self_post_vllm": 55.67
         }
       ]
     },
@@ -417,11 +419,13 @@
           "protocols": {
             "self_post_fp32": "FP32 SSM · Think 模式 · ultrafast · 50 题 · 截断率 28.0% (trunc=28.0%)",
             "self_base_fp32_nothink": "FP32 SSM · No-Think 模式 · ultrafast · 50 题 · 截断率 20.0% (trunc=20.0%)",
-            "self_base_vllm_nothink": "vLLM-NCP · FP32 SSM · No-Think · Qwen官方采样(temp=0.6,pp=0.0,top_p=0.95) · fast · 150题 · 截断率 26.00%"
+            "self_base_vllm_nothink": "vLLM-NCP · FP32 SSM · No-Think · Qwen官方采样(temp=0.6,pp=0.0,top_p=0.95) · fast · 150题 · 截断率 26.00%",
+            "self_post_vllm": "vLLM-NCP · FP32 SSM · Think · Qwen官方采样(temp=0.6,pp=0.0) · fast · 150题 · 截断率 36.00%"
           },
           "self_post_fp32": 66.0,
           "self_base_fp32_nothink": 58.0,
-          "self_base_vllm_nothink": 52.0
+          "self_base_vllm_nothink": 52.0,
+          "self_post_vllm": 61.33
         }
       ]
     },
@@ -504,7 +508,13 @@
           "source": "ncp_eval",
           "self_base": 24.56,
           "self_post": 28.11,
-          "protocol": "AgentCompass (scicode_tool_use) · subproblem_correctness · 80 题 / 338 子题"
+          "protocol": "AgentCompass (scicode_tool_use) · subproblem_correctness · 80 题 / 338 子题",
+          "protocols": {
+            "self_post_vllm": "vLLM-NCP · FP32 SSM · Think · Qwen官方采样(temp=0.6,pp=0.0 · 无工具生成 · subproblem_correctness) · fast · 80题 · 截断率 3.25%",
+            "self_base_vllm_nothink": "vLLM-NCP · FP32 SSM · No-Think · Qwen官方采样(temp=0.6,pp=0.0,top_p=0.95 · 无工具生成 · subproblem_correctness) · fast · 80题 · 截断率 16.07%"
+          },
+          "self_post_vllm": 31.07,
+          "self_base_vllm_nothink": 19.82
         }
       ]
     },
@@ -673,7 +683,13 @@
               "source": "ncp_eval",
               "self_base": 85.21,
               "self_post": 70.83,
-              "protocol": "sandbox_free · Think 模式 · avg@32 · 30 题"
+              "protocol": "sandbox_free · Think 模式 · avg@32 · 30 题",
+              "protocols": {
+                "self_post_vllm": "vLLM-NCP · FP32 SSM · Think · Qwen官方采样(temp=1.0,pp=1.5) · fast · 30题 · n=32 · 截断率 4.90%",
+                "self_base_vllm_nothink": "vLLM-NCP · FP32 SSM · No-Think · Qwen官方采样(temp=1.0,pp=1.5,top_p=0.95) · fast · 30题 · n=32 · 截断率 1.46%"
+              },
+              "self_post_vllm": 89.27,
+              "self_base_vllm_nothink": 83.85
             }
           ]
         },
@@ -722,7 +738,11 @@
               "source": "ncp_eval",
               "self_base": 88.23,
               "self_post": 61.88,
-              "protocol": "sandbox_free · Think 模式 · avg@32 · 30 题"
+              "protocol": "sandbox_free · Think 模式 · avg@32 · 30 题",
+              "protocols": {
+                "self_base_vllm_nothink": "vLLM-NCP · FP32 SSM · No-Think · Qwen官方采样(temp=1.0,pp=1.5,top_p=0.95) · fast · 30题 · n=32 · 截断率 3.12%"
+              },
+              "self_base_vllm_nothink": 82.08
             }
           ]
         }
@@ -809,6 +829,15 @@
           "source": "openbmb",
           "openbmb_official": 66.7,
           "protocol": "25Q2 · Easy 子集 · Think 模式"
+        },
+        {
+          "source": "ncp_eval",
+          "protocols": {
+            "self_post_vllm": "vLLM-NCP · FP32 SSM · Think · Qwen官方采样(temp=0.6,pp=0.0) · fast · 25题 · 截断率 64.00%",
+            "self_base_vllm_nothink": "vLLM-NCP · FP32 SSM · No-Think · Qwen官方采样(temp=0.6,pp=0.0,top_p=0.95) · fast · 25题 · 截断率 44.00%"
+          },
+          "self_post_vllm": 32.0,
+          "self_base_vllm_nothink": 28.0
         }
       ]
     },
@@ -994,7 +1023,15 @@
       "category": "code",
       "metric": "pass@1",
       "unit": "%",
-      "runs": []
+      "runs": [
+        {
+          "source": "ncp_eval",
+          "protocols": {
+            "self_post_vllm": "vLLM-NCP · FP32 SSM · Think · Qwen官方采样(temp=0.6,pp=0.0) · fast · 378题 · 截断率 0.26%"
+          },
+          "self_post_vllm": 72.75
+        }
+      ]
     },
     {
       "name": "HumanEval+",
