@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T16:00:09+08:00",
+  "updated_at": "2026-12-12T16:12:04+08:00",
   "records": [
     {
       "experiment": "InternS2-1454-AutoBench-High-v1 (vLLM-NCP)",
@@ -1169,6 +1169,17 @@
       "experiment": "NCP-Midtrain-Base (No-Think, vLLM-NCP)",
       "checkpoint": "midtrain-hf-22000",
       "step": 0,
+      "benchmark": "AIME24/25/26",
+      "score": 3.02,
+      "status": "completed",
+      "samples": 30,
+      "protocol": "vLLM-NCP · FP32 SSM · No-Think · Qwen官方采样(temp=1.0,pp=1.5,top_p=0.95) · fast · 30题 · n=32 · 截断率 0.52% · midtrain step-22000",
+      "variant": "AIME 2026"
+    },
+    {
+      "experiment": "NCP-Midtrain-Base (No-Think, vLLM-NCP)",
+      "checkpoint": "midtrain-hf-22000",
+      "step": 0,
       "benchmark": "C-Eval",
       "score": 69.24,
       "status": "completed",
@@ -1184,6 +1195,36 @@
       "status": "completed",
       "samples": 198,
       "protocol": "vLLM-NCP · FP32 SSM · No-Think · Qwen官方采样(temp=1.0,pp=1.5,top_p=0.95) · fast · 198题 · 截断率 0.00% · midtrain step-22000"
+    },
+    {
+      "experiment": "NCP-Midtrain-Base (No-Think, vLLM-NCP)",
+      "checkpoint": "midtrain-hf-22000",
+      "step": 0,
+      "benchmark": "HMMT Feb 2026",
+      "score": 0.57,
+      "status": "completed",
+      "samples": 33,
+      "protocol": "vLLM-NCP · FP32 SSM · No-Think · Qwen官方采样(temp=1.0,pp=1.5,top_p=0.95) · fast · 33题 · n=32 · 截断率 0.00% · midtrain step-22000"
+    },
+    {
+      "experiment": "NCP-Midtrain-Base (No-Think, vLLM-NCP)",
+      "checkpoint": "midtrain-hf-22000",
+      "step": 0,
+      "benchmark": "IFBench",
+      "score": 25.67,
+      "status": "completed",
+      "samples": 300,
+      "protocol": "vLLM-NCP · FP32 SSM · No-Think · Qwen官方采样(temp=0.7,pp=1.5,top_p=0.8) · fast · 300题 · 截断率 0.33% · midtrain step-22000"
+    },
+    {
+      "experiment": "NCP-Midtrain-Base (No-Think, vLLM-NCP)",
+      "checkpoint": "midtrain-hf-22000",
+      "step": 0,
+      "benchmark": "IFEval",
+      "score": 64.33,
+      "status": "completed",
+      "samples": 541,
+      "protocol": "vLLM-NCP · FP32 SSM · No-Think · Qwen官方采样(temp=0.7,pp=1.5,top_p=0.8) · fast · 541题 · 截断率 0.74% · midtrain step-22000"
     },
     {
       "experiment": "NCP-Midtrain-Base (No-Think, vLLM-NCP)",
@@ -1214,6 +1255,56 @@
       "status": "completed",
       "samples": 150,
       "protocol": "vLLM-NCP · FP32 SSM · No-Think · Qwen官方采样(temp=0.6,pp=0.0,top_p=0.95) · fast · 150题 · 截断率 0.00% · midtrain step-22000"
+    },
+    {
+      "experiment": "NCP-Midtrain-Base (No-Think, vLLM-NCP)",
+      "checkpoint": "midtrain-hf-22000",
+      "step": 0,
+      "benchmark": "LongBench v2",
+      "score": 34.19,
+      "status": "completed",
+      "samples": 503,
+      "protocol": "vLLM-NCP · FP32 SSM · No-Think · Qwen官方采样(temp=0.7,pp=1.5,top_p=0.8) · fast · 503题 · 截断率 4.37% · midtrain step-22000"
+    },
+    {
+      "experiment": "NCP-Midtrain-Base (No-Think, vLLM-NCP)",
+      "checkpoint": "midtrain-hf-22000",
+      "step": 0,
+      "benchmark": "MBPP+",
+      "score": 60.58,
+      "status": "completed",
+      "samples": 378,
+      "protocol": "vLLM-NCP · FP32 SSM · No-Think · Qwen官方采样(temp=0.6,pp=0.0,top_p=0.95) · fast · 378题 · 截断率 0.53% · midtrain step-22000"
+    },
+    {
+      "experiment": "NCP-Midtrain-Base (No-Think, vLLM-NCP)",
+      "checkpoint": "midtrain-hf-22000",
+      "step": 0,
+      "benchmark": "MMLU-Redux",
+      "score": 76.81,
+      "status": "completed",
+      "samples": 5330,
+      "protocol": "vLLM-NCP · FP32 SSM · No-Think · Qwen官方采样(temp=1.0,pp=1.5,top_p=0.95) · fast · 5330题 · 截断率 0.00% · midtrain step-22000"
+    },
+    {
+      "experiment": "NCP-Midtrain-Base (No-Think, vLLM-NCP)",
+      "checkpoint": "midtrain-hf-22000",
+      "step": 0,
+      "benchmark": "RBench",
+      "score": 35.74,
+      "status": "completed",
+      "samples": 2188,
+      "protocol": "vLLM-NCP · FP32 SSM · No-Think · Qwen官方采样(temp=1.0,pp=1.5,top_p=0.95) · fast · 2188题 · 截断率 0.00% · RBench-EN=36.65 / RBench-ZH=34.83 · midtrain step-22000"
+    },
+    {
+      "experiment": "NCP-Midtrain-Base (No-Think, vLLM-NCP)",
+      "checkpoint": "midtrain-hf-22000",
+      "step": 0,
+      "benchmark": "SciCode",
+      "score": 15.68,
+      "status": "completed",
+      "samples": 80,
+      "protocol": "vLLM-NCP · FP32 SSM · No-Think · Qwen官方采样(temp=0.6,pp=0.0,top_p=0.95 · 无工具生成 · subproblem_correctness) · fast · 80题 · 截断率 1.48% · midtrain step-22000"
     },
     {
       "experiment": "Sage-SFT-full-v3-cleaned",
