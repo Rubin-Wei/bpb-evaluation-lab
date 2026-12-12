@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T12:01:04+08:00",
+  "updated_at": "2026-12-12T12:09:54+08:00",
   "models": {
     "self_post": {
       "label": "Qwen3.5-9B (自测)",
@@ -1059,9 +1059,11 @@
         {
           "source": "ncp_eval",
           "protocols": {
-            "self_post_vllm": "vLLM-NCP · FP32 SSM · Think · Qwen官方采样(temp=0.6,pp=0.0) · fast · 378题 · 截断率 0.26%"
+            "self_post_vllm": "vLLM-NCP · FP32 SSM · Think · Qwen官方采样(temp=0.6,pp=0.0) · fast · 378题 · 截断率 0.26%",
+            "self_base_vllm_nothink": "vLLM-NCP · FP32 SSM · No-Think · Qwen官方采样(temp=0.6,pp=0.0,top_p=0.95) · fast · 378题 · 截断率 1.32%"
           },
-          "self_post_vllm": 72.75
+          "self_post_vllm": 72.75,
+          "self_base_vllm_nothink": 59.79
         }
       ]
     },
