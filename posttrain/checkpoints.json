@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T14:12:35+08:00",
+  "updated_at": "2026-12-12T14:55:26+08:00",
   "records": [
     {
       "experiment": "InternS2-1454-AutoBench-High-v1 (vLLM-NCP)",
@@ -2133,6 +2133,26 @@
       "experiment": "Sage-SFT-full-v3-uncleaned (vLLM-NCP)",
       "checkpoint": "ep1-hf-1500",
       "step": 1500,
+      "benchmark": "IFBench",
+      "score": 22.33,
+      "status": "completed",
+      "samples": 300,
+      "protocol": "vLLM-NCP · FP32 SSM · Think · Qwen官方采样(temp=1.0,pp=1.5) · fast · 300题 · 截断率 10.33%"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-uncleaned (vLLM-NCP)",
+      "checkpoint": "ep1-hf-1500",
+      "step": 1500,
+      "benchmark": "IFEval",
+      "score": 49.35,
+      "status": "completed",
+      "samples": 541,
+      "protocol": "vLLM-NCP · FP32 SSM · Think · Qwen官方采样(temp=1.0,pp=1.5) · fast · 541题 · 截断率 1.85%"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-uncleaned (vLLM-NCP)",
+      "checkpoint": "ep1-hf-1500",
+      "step": 1500,
       "benchmark": "LCB-Pro 25Q2(Easy)",
       "score": 8.0,
       "status": "completed",
@@ -2178,6 +2198,26 @@
       "status": "completed",
       "samples": 378,
       "protocol": "vLLM-NCP · FP32 SSM · Think · Qwen官方采样(temp=0.6,pp=0.0) · fast · 378题 · 截断率 20.37%"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-uncleaned (vLLM-NCP)",
+      "checkpoint": "ep1-hf-1500",
+      "step": 1500,
+      "benchmark": "MMLU-Redux",
+      "score": 81.41,
+      "status": "completed",
+      "samples": 5330,
+      "protocol": "vLLM-NCP · FP32 SSM · Think · Qwen官方采样(temp=1.0,pp=1.5) · fast · 5330题 · 截断率 0.53%"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-uncleaned (vLLM-NCP)",
+      "checkpoint": "ep1-hf-1500",
+      "step": 1500,
+      "benchmark": "RBench",
+      "score": 29.66,
+      "status": "completed",
+      "samples": 2188,
+      "protocol": "vLLM-NCP · FP32 SSM · Think · Qwen官方采样(temp=1.0,pp=1.5) · fast · 2188题 · 截断率 34.78% · RBench-EN=30.62 / RBench-ZH=28.70"
     },
     {
       "experiment": "Sage-SFT-full-v3-uncleaned (vLLM-NCP)",
