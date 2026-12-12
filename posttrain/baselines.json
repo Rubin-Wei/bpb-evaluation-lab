@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T12:26:58+08:00",
+  "updated_at": "2026-12-12T14:12:25+08:00",
   "models": {
     "self_post": {
       "label": "Qwen3.5-9B (自测)",
@@ -556,6 +556,13 @@
           "source": "openbmb",
           "openbmb_official": 4.3,
           "protocol": "v1.0.6 · Think 模式"
+        },
+        {
+          "source": "ncp_eval",
+          "protocols": {
+            "self_post_vllm": "vLLM-NCP · 16 GPU · FP32 SSM · Think · AutomationBench 1.0.6 · 全集600题 · max_steps=50 · T=0,top_p=1,seed=42,max_tokens=8192 · avg_score ×100 · 截断率 0.12% · 含原生中断标记1题（保留原分，不补测）"
+          },
+          "self_post_vllm": 18.22
         }
       ]
     },
