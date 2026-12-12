@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T13:41:55+08:00",
+  "updated_at": "2026-12-12T14:07:03+08:00",
   "records": [
     {
       "experiment": "InternS2-1454-AutoBench-High-v1 (vLLM-NCP)",
@@ -2048,6 +2048,36 @@
       "samples": 30,
       "protocol": "vLLM-NCP · FP32 SSM · Think · Qwen官方采样(temp=1.0,pp=1.5) · fast · 30题 · n=32 · 截断率 64.79%",
       "variant": "AIME 2026"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-uncleaned (vLLM-NCP)",
+      "checkpoint": "ep1-hf-1500",
+      "step": 1500,
+      "benchmark": "C-Eval",
+      "score": 74.07,
+      "status": "completed",
+      "samples": 1346,
+      "protocol": "vLLM-NCP · FP32 SSM · Think · Qwen官方采样(temp=1.0,pp=1.5) · fast · 1346题 · 截断率 1.49%"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-uncleaned (vLLM-NCP)",
+      "checkpoint": "ep1-hf-1500",
+      "step": 1500,
+      "benchmark": "GPQA Diamond",
+      "score": 30.81,
+      "status": "completed",
+      "samples": 198,
+      "protocol": "vLLM-NCP · FP32 SSM · Think · Qwen官方采样(temp=1.0,pp=1.5) · fast · 198题 · 截断率 16.16%"
+    },
+    {
+      "experiment": "Sage-SFT-full-v3-uncleaned (vLLM-NCP)",
+      "checkpoint": "ep1-hf-1500",
+      "step": 1500,
+      "benchmark": "HMMT Feb 2026",
+      "score": 10.13,
+      "status": "completed",
+      "samples": 33,
+      "protocol": "vLLM-NCP · FP32 SSM · Think · Qwen官方采样(temp=1.0,pp=1.5) · fast · 33题 · n=32 · 截断率 83.33%"
     },
     {
       "experiment": "Sage-SFT-full-v3-uncleaned (vLLM-NCP)",
