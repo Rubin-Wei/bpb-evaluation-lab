@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T18:27:06+08:00",
+  "updated_at": "2026-12-12T18:57:18+08:00",
   "records": [
     {
       "experiment": "InternS2-1454-AutoBench-High-v1 (vLLM-NCP)",
@@ -685,6 +685,16 @@
       "experiment": "InternS2-1454-Sage-v3-uncleaned (vLLM-NCP)",
       "checkpoint": "ep1-hf-1500",
       "step": 1500,
+      "benchmark": "C-Eval",
+      "score": 71.47,
+      "status": "completed",
+      "samples": 1346,
+      "protocol": "vLLM-NCP · FP32 SSM · Think · Qwen官方采样(temp=1.0,pp=1.5) · fast · 1346题 · 截断率 2.53%"
+    },
+    {
+      "experiment": "InternS2-1454-Sage-v3-uncleaned (vLLM-NCP)",
+      "checkpoint": "ep1-hf-1500",
+      "step": 1500,
       "benchmark": "GPQA Diamond",
       "score": 32.83,
       "status": "completed",
@@ -760,6 +770,46 @@
       "status": "completed",
       "samples": 80,
       "protocol": "vLLM-NCP · FP32 SSM · Think · Qwen官方采样(temp=0.6,pp=0.0 · 无工具生成 · subproblem_correctness) · fast · 80题 · 截断率 55.03%"
+    },
+    {
+      "experiment": "InternS2-1454-Sage-v3-uncleaned (vLLM-NCP)",
+      "checkpoint": "ep2-hf-3498",
+      "step": 3498,
+      "benchmark": "LCB-Pro 25Q2(Easy)",
+      "score": 8.0,
+      "status": "completed",
+      "samples": 25,
+      "protocol": "vLLM-NCP · FP32 SSM · Think · Qwen官方采样(temp=0.6,pp=0.0) · fast · 25题 · 截断率 68.00%"
+    },
+    {
+      "experiment": "InternS2-1454-Sage-v3-uncleaned (vLLM-NCP)",
+      "checkpoint": "ep2-hf-3498",
+      "step": 3498,
+      "benchmark": "LeetCode",
+      "score": 32.78,
+      "status": "completed",
+      "samples": 180,
+      "protocol": "vLLM-NCP · FP32 SSM · Think · Qwen官方采样(temp=0.6,pp=0.0) · fast · 180题 · 截断率 60.00%"
+    },
+    {
+      "experiment": "InternS2-1454-Sage-v3-uncleaned (vLLM-NCP)",
+      "checkpoint": "ep2-hf-3498",
+      "step": 3498,
+      "benchmark": "LiveCodeBench v6",
+      "score": 33.33,
+      "status": "completed",
+      "samples": 150,
+      "protocol": "vLLM-NCP · FP32 SSM · Think · Qwen官方采样(temp=0.6,pp=0.0) · fast · 150题 · 截断率 55.33%"
+    },
+    {
+      "experiment": "InternS2-1454-Sage-v3-uncleaned (vLLM-NCP)",
+      "checkpoint": "ep2-hf-3498",
+      "step": 3498,
+      "benchmark": "MBPP+",
+      "score": 65.87,
+      "status": "completed",
+      "samples": 378,
+      "protocol": "vLLM-NCP · FP32 SSM · Think · Qwen官方采样(temp=0.6,pp=0.0) · fast · 378题 · 截断率 9.79%"
     },
     {
       "experiment": "NCP-Midtrain-Base",
